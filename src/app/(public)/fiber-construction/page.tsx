@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Wifi, Cable, Radar, Building2, Phone, Check, FileCheck, Snowflake } from "lucide-react";
 import { COMPANY } from "@/lib/constants";
@@ -81,6 +82,46 @@ const projects = [
   },
 ];
 
+// Our own job photos (cleaned copies; sources in marketing/photos/).
+const fieldPhotos = [
+  {
+    src: "/images/fiber/drill-roadside-setup.jpg",
+    alt: "Directional drill set up at a road corner with utility locate flags in the grass and two crew members in hi-vis",
+    caption: "Drill set up in the right-of-way, locates flagged before the head goes in.",
+    position: "object-[15%_50%]",
+  },
+  {
+    src: "/images/fiber/conduit-reels-roadside.jpg",
+    alt: "Reels of orange conduit on a trailer with three lines paying out along a road shoulder",
+    caption: "Three ducts paying out for a mainline pull.",
+    position: "object-center",
+  },
+  {
+    src: "/images/fiber/pedestal-open-conduits.jpg",
+    alt: "Open pedestal showing three orange conduits, tagged, with the drop cable coiled above",
+    caption: "Conduits stubbed up and tagged, drop coiled for the splicer.",
+    position: "object-center",
+  },
+  {
+    src: "/images/fiber/pedestals-woods.jpg",
+    alt: "Two green pedestals and a fiber marker post set at the edge of the woods with the ground backfilled",
+    caption: "Pedestals set and backfilled on a wooded lot.",
+    position: "object-center",
+  },
+  {
+    src: "/images/fiber/fiber-box-pole-barn.jpg",
+    alt: "Fiber box mounted on a pole barn wall with a conduit riser and a coil of slack",
+    caption: "A drop finished at the building: riser, box and slack.",
+    position: "object-top",
+  },
+  {
+    src: "/images/fiber/pedestal-woods-edge.jpg",
+    alt: "Pedestal set at the edge of a wooded lot with the ground graded around it",
+    caption: "Pedestal set, ground graded back.",
+    position: "object-center",
+  },
+];
+
 export default function FiberConstructionPage() {
   return (
     <div className="py-16 sm:py-20">
@@ -147,6 +188,33 @@ export default function FiberConstructionPage() {
               </p>
             </div>
           ))}
+        </div>
+
+        {/* From the field */}
+        <div className="mb-16">
+          <h2 className="text-2xl font-bold mb-2">
+            From the <span className="text-primary">Field</span>
+          </h2>
+          <p className="text-muted-foreground mb-8 max-w-2xl">
+            Our crews, our equipment, our jobs. Mainline in the right-of-way
+            down to the box on the building.
+          </p>
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+            {fieldPhotos.map((photo) => (
+              <figure key={photo.src} className="bg-card border border-border rounded-xl overflow-hidden">
+                <div className="relative aspect-[4/5]">
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    fill
+                    className={`object-cover ${photo.position}`}
+                    sizes="(max-width: 1024px) 50vw, 33vw"
+                  />
+                </div>
+                <figcaption className="p-3 sm:p-4 text-sm text-muted-foreground">{photo.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
         </div>
 
         {/* Track record */}

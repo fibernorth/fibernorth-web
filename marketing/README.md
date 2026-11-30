@@ -320,3 +320,7 @@ it persists.
 - **Input:** JSON-LD escaped, uploads JPEG/PNG/WEBP only + byte-checked, no overwrites, link counters rate-limited, lead history archives to leads/{id}/historyArchive when large.
 - **Backups are Bill's to enable** (PITR, delete protection, daily/weekly schedules) — commands in the Sept 26 chat; not yet confirmed done.
 - QA note: after the rules deploy, direct REST writes to CMS collections are denied; use the app's server actions.
+
+## Photos
+
+Cleaned job photos for ads, letters and the site live in `photos/` (index in `photos/README.md`).

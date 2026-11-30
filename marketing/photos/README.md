@@ -25,3 +25,8 @@ stripped. Nothing here is on the public site until it is copied into
 
 Before using one in public: photos 02, 04, 10 and 12 show another company's
 labels or logo, and several show a customer's house or yard.
+
+## Where they are used
+
+- Website: six are on `/fiber-construction` ("From the Field"), served from `public/images/fiber/`.
+- Ads: sized crops and copy are in `ads/` (see `ads/README.md`).

@@ -11,7 +11,7 @@ stripped. Nothing here is on the public site until it is copied into
 | File | What it shows | Good for |
 |---|---|---|
 | 01-conduit-reels-roadside | Reels of orange conduit on the trailer, three lines paying out along a road | Hero shot, contractor letters, "we run conduit by the mile" |
-| 02-handhole-marker-by-transformer | Handhole set flush, fiber marker post, lawn graded back, farm behind | Finished work on a rural property. The marker carries Point Broadband's logo |
+| 02-handhole-marker-by-transformer | Handhole set flush, fiber marker post, lawn graded back, farm behind | Finished work on a rural property |
 | 03-pedestal-woods-graded | Pedestal set at the edge of the woods, ground graded | Cleanup proof |
 | 04-pedestals-fall-lawn | Two pedestals and a marker in a lawn, fall color | Best-looking finished shot; social, website |
 | 05-house-box-pole-barn | Fiber box on a pole barn with the riser and slack coil | "Internet to the barn" for homeowners |
@@ -23,8 +23,10 @@ stripped. Nothing here is on the public site until it is copied into
 | 11-pedestals-woods-backfilled | Pedestals in the woods, backfilled | Wooded-lot work |
 | 12-pedestals-labeled | Two labeled pedestals and a marker, ground raked | Finished, labeled work |
 
-Before using one in public: photos 02, 04, 10 and 12 show another company's
-labels or logo, and several show a customer's house or yard.
+Customer labels are blurred (Bill, Nov 2026): the ISP logo on the marker in 02,
+the yellow network ID tags in 04, 10 and 12, and the asset tags in 08 and 11.
+Blur any customer label on new photos the same way. Several photos still show
+a customer's house or yard.
 
 ## Where they are used
 

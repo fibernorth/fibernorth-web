@@ -127,14 +127,14 @@ export function LeadQuotes({ lead }: { lead: Lead }) {
             // Sent quotes show what the customer got; later edits show apart.
             const sentTotal = sentTotalOf(q);
             const unsent = unsentChanges(q);
-            const t = quoteTrack(q, today);
+            const t = quoteTrack(q, today, lead);
             return (
               <li key={q.id} className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 text-sm">
                 <Link href={`/admin/quotes/${q.id}`} className="text-primary hover:underline font-medium">
                   {q.optionGroup && q.optionLabel ? `${q.optionLabel}: ` : ""}
                   {q.address || "No address yet"}
                 </Link>
-                <span className="text-muted-foreground capitalize">{status}</span>
+                <span className="text-muted-foreground capitalize">{t.bucket === "finished" ? "finished" : status}</span>
                 {isQuoteExpiredOn(q, today) && (
                   <span className="text-xs px-2 py-0.5 rounded-full bg-destructive/10 text-destructive font-medium">Expired</span>
                 )}

@@ -10,7 +10,7 @@ import { leadQuoteRollup, type QuoteForRollup } from "@/lib/proposal";
 import { historyTooBig, planHistoryArchive } from "@/lib/history-size";
 import { trashId, trashRecord } from "@/services/trash";
 import { writeAudit } from "@/services/audit";
-import { cleanBase, cleanLeadPatch, closeDeadLeadQuotes, saveLeadServer } from "@/services/lead-writes";
+import { cleanBase, cleanLeadPatch, closeDeadLeadQuotes, saveLeadServer, stampFinishedJobQuotes } from "@/services/lead-writes";
 import { findExistingLead } from "@/lib/assistant-logic";
 import { ACTIVITY_TYPES, LEAD_SOURCES, todayISO, type Lead, type LeadActivity } from "@/lib/leads";
 
@@ -418,10 +418,14 @@ export async function setLeadPrivate(
 }
 
 /**
- * One-time tidy (owners): close the open quotes still sitting on leads
- * already marked Lost or Not a lead. Reopening a lead brings its quotes back.
+ * Tidy (owners): make the stored quotes agree with their leads. Closes the
+ * open quotes on leads already Lost or Not a lead (Reopen brings them back),
+ * and stamps the quotes of finished jobs as finished.
  */
-export async function closeQuotesOnDeadLeads(authToken: string): Promise<{ leads: number; quotes: number }> {
+export async function closeQuotesOnDeadLeads(authToken: string): Promise<{ leads: number; quotes: number; finished: number }> {
   const caller = await verifyOwnerCaller(authToken);
-  return closeDeadLeadQuotes(getFirestore(initializeAdminApp()), caller.email || caller.uid);
+  const db = getFirestore(initializeAdminApp());
+  const closed = await closeDeadLeadQuotes(db, caller.email || caller.uid);
+  const finished = await stampFinishedJobQuotes(db);
+  return { ...closed, finished };
 }

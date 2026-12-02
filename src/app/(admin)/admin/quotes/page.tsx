@@ -25,7 +25,7 @@ import { bookWalkOnLead, recordJobOnLead, type LeadPatchSave } from "@/component
 import { saveLead } from "@/actions/leads";
 import { useAdminAccess } from "@/context/admin-access";
 import { visibleLeads, visibleQuotes } from "@/lib/roles";
-import type { Lead } from "@/lib/leads";
+import { STAGE_LABELS, type Lead, type LeadStage } from "@/lib/leads";
 import { indexLeads, leadOfQuote } from "@/lib/quote-links";
 import { matchesSearch, quoteHaystack } from "@/lib/quote-search";
 import { AttachQuoteToLead } from "@/components/admin/quote-attach-lead";
@@ -111,7 +111,12 @@ export default function AdminQuotesPage() {
   }, []);
   const [sort, setSort] = useState<"newest" | "oldest-sent">("newest");
 
-  const tracked = useMemo(() => data.map((q) => ({ q, t: quoteTrack(q, today) })), [data, today]);
+  // Each quote stands where its lead says: a finished job's quote is
+  // Finished, a dead lead's open quotes are closed (src/lib/quote-track.ts).
+  const tracked = useMemo(
+    () => data.map((q) => ({ q, t: quoteTrack(q, today, leadsReady ? linkOf(q).lead : null) })),
+    [data, today, leadsReady, linkOf]
+  );
   const counts = useMemo(() => {
     const c: Record<Filter, number> = { all: tracked.length, approval: 0, draft: 0, waiting: 0, opened: 0, accepted: 0, finished: 0, declined: 0, expired: 0 };
     for (const { q, t } of tracked) {
@@ -262,7 +267,7 @@ export default function AdminQuotesPage() {
         <h1 className="text-2xl font-bold">Quote Requests</h1>
         {data.length > 0 && (
           <span className="text-sm bg-primary/10 text-primary px-2.5 py-0.5 rounded-full">
-            {data.filter((q) => q.status === "new").length} new
+            {counts.draft} not sent
           </span>
         )}
         {anySent && (
@@ -470,16 +475,29 @@ export default function AdminQuotesPage() {
                       ? `${statusOn(quote, today)}${quote.version ? ` v${quote.version}` : ""}`
                       : "Open"}
                   </Link>
-                  <select
-                    value={quote.status}
-                    onChange={(e) => updateStatus(quote.id, e.target.value)}
-                    className={`text-xs px-2.5 py-1 rounded-full border-0 cursor-pointer ${statusColors[quote.status] || ""}`}
-                  >
-                    <option value="new">New</option>
-                    <option value="contacted">Contacted</option>
-                    <option value="quoted">Quoted</option>
-                    <option value="closed">Closed</option>
-                  </select>
+                  {leadsReady && linkOf(quote).lead ? (
+                    // On a lead: the lead's stage is the one status. Change it on the lead.
+                    <Link
+                      href={`/admin/leads?lead=${linkOf(quote).lead!.id}`}
+                      title="The lead's stage. Open the lead to change it."
+                      className="text-xs px-2.5 py-1 rounded-full bg-muted text-foreground hover:bg-muted/70 whitespace-nowrap"
+                    >
+                      Lead: {STAGE_LABELS[linkOf(quote).lead!.stage as LeadStage] ?? linkOf(quote).lead!.stage}
+                    </Link>
+                  ) : (
+                    // A website request not on a lead yet keeps its own status.
+                    <select
+                      value={quote.status}
+                      onChange={(e) => updateStatus(quote.id, e.target.value)}
+                      aria-label="Request status"
+                      className={`text-xs px-2.5 py-1 rounded-full border-0 cursor-pointer ${statusColors[quote.status] || ""}`}
+                    >
+                      <option value="new">New</option>
+                      <option value="contacted">Contacted</option>
+                      <option value="quoted">Quoted</option>
+                      <option value="closed">Closed</option>
+                    </select>
+                  )}
                   {isOwner ? (
                     <DeleteDialog
                       itemName={`quote from ${quote.name}`}

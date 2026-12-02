@@ -1,4 +1,4 @@
-import { localDateOf } from "@/lib/leads";
+import { STAGE_LABELS, localDateOf, type Lead, type LeadStage } from "@/lib/leads";
 import { businessDaysBetween } from "@/lib/business-days";
 import { quoteLastValidDay, statusOn } from "@/lib/proposal";
 import type { QuoteRequest } from "@/lib/types";
@@ -6,6 +6,13 @@ import type { QuoteRequest } from "@/lib/types";
 // Where a quote stands with the customer, for the Quotes page and the lead
 // card: sent when and how long ago, opened or not (first, last, how often),
 // and when it runs out. Pure, so both screens say the same thing.
+//
+// The lead decides, when there is one (Bill, Dec 2026: a finished job's quote
+// was still listed under Accepted). A quote never disagrees with its lead:
+// the job is done or paid -> its accepted quote is Finished; the lead is Lost
+// or Not a lead -> its open quotes are closed. This is worked out here from
+// the lead as it is now, so it holds even for records nobody went back and
+// stamped.
 
 export type QuoteBucket = "draft" | "waiting" | "opened" | "accepted" | "finished" | "declined" | "expired";
 
@@ -15,7 +22,7 @@ export const BUCKET_LABELS: Record<QuoteBucket, string> = {
   opened: "Opened",
   accepted: "Accepted",
   finished: "Finished",
-  declined: "Declined",
+  declined: "Declined or closed",
   expired: "Expired",
 };
 
@@ -35,20 +42,48 @@ export interface QuoteTrack {
   daysLeft: number | null;
   /** Sent 3+ business days ago and never opened: worth a call. */
   unopenedNudge: boolean;
+  /** Why the lead put it in this group ("Job done Oct 29", "Lead marked Lost"), or "". */
+  why: string;
 }
+
+/** The part of a lead that decides where its quotes stand. */
+export type QuoteLead = Pick<Lead, "stage"> & Partial<Pick<Lead, "jobDoneAt" | "paidAt" | "quoteId">>;
 
 type Q = Pick<
   QuoteRequest,
   "estimateStatus" | "version" | "sentAt" | "viewedAt" | "lastViewedAt" | "viewCount" | "expiresAt" | "createdAt"
 > &
-  Partial<Pick<QuoteRequest, "jobDoneAt">>;
+  Partial<Pick<QuoteRequest, "jobDoneAt" | "id" | "optionClosedAt">>;
 
-export function quoteTrack(q: Q, today: string): QuoteTrack {
+/**
+ * Whether the lead's finished job is this quote's job: the accepted quote,
+ * or the lead's own quote when none was accepted (a job sold by phone).
+ */
+function isFinishedJobQuote(q: Q, lead: QuoteLead | null | undefined): boolean {
+  if (!lead || lead.stage !== "won" || !(lead.jobDoneAt || lead.paidAt)) return false;
+  if (q.estimateStatus === "accepted") return true;
+  if (q.estimateStatus === "declined" || q.optionClosedAt) return false;
+  return Boolean(q.id && lead.quoteId === q.id && q.version);
+}
+
+export function quoteTrack(q: Q, today: string, lead?: QuoteLead | null): QuoteTrack {
   const sent = Boolean(q.version && q.estimateStatus && q.estimateStatus !== "draft" && q.sentAt);
   const status = statusOn(q, today);
+  const finished = Boolean(q.jobDoneAt) || isFinishedJobQuote(q, lead);
+  const leadClosed = !finished && status !== "accepted" && (lead?.stage === "lost" || lead?.stage === "not_a_lead");
+  const doneDay = q.jobDoneAt || lead?.jobDoneAt || "";
+  const why = finished
+    ? lead?.paidAt
+      ? `Job done and paid ${plainDayOrBlank(lead.paidAt)}`.trim()
+      : `Job done ${plainDayOrBlank(doneDay)}`.trim()
+    : leadClosed
+      ? `Lead marked ${STAGE_LABELS[lead!.stage as LeadStage] ?? lead!.stage}`
+      : "";
   // The job got done: Finished, whatever the quote's own state was.
-  const bucket: QuoteBucket = q.jobDoneAt
+  const bucket: QuoteBucket = finished
     ? "finished"
+    : leadClosed
+      ? "declined"
     : !sent
     ? "draft"
     : status === "accepted"
@@ -77,7 +112,12 @@ export function quoteTrack(q: Q, today: string): QuoteTrack {
     goodThrough,
     daysLeft,
     unopenedNudge: bucket === "waiting" && (sentAgo ?? 0) >= 3,
+    why,
   };
+}
+
+function plainDayOrBlank(d: string): string {
+  return /^\d{4}-\d{2}-\d{2}$/.test(d) ? plainDay(d) : "";
 }
 
 const plainDay = (d: string) =>
@@ -93,6 +133,7 @@ export function agoText(n: number | null): string {
 
 /** One line for a card: "Sent Sep 24 (3 business days ago) · Opened Sep 26, 3:04 AM · 3 opens". */
 export function trackLine(t: QuoteTrack): string {
+  if (t.why) return [t.why, ...(t.sentDay ? [`sent ${plainDay(t.sentDay)}`] : ["never sent"])].join(" · ");
   if (t.bucket === "draft") return t.requestAgo !== null ? `Not sent yet · request came in ${agoText(t.requestAgo)}` : "Not sent yet";
   const parts = [`Sent ${plainDay(t.sentDay)} (${agoText(t.sentAgo)})`];
   if (t.openedAt) {

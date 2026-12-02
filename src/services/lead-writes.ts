@@ -519,3 +519,28 @@ export async function closeDeadLeadQuotes(db: Firestore, by?: string): Promise<{
   }
   return { leads, quotes };
 }
+
+/**
+ * Finished jobs whose quote was never stamped done (jobs marked done before
+ * that was automatic): stamp it with the lead's done day, so the quote reads
+ * Finished everywhere. Returns how many quotes were stamped.
+ */
+export async function stampFinishedJobQuotes(db: Firestore): Promise<number> {
+  const won = await db.collection("leads").where("stage", "==", "won").get();
+  let stamped = 0;
+  for (const d of won.docs) {
+    if (!d.get("jobDoneAt")) continue;
+    stamped += await db.runTransaction(async (tx) => {
+      const snap = await tx.get(d.ref);
+      const done = snap.exists ? String(snap.get("jobDoneAt") || "") : "";
+      if (!done || snap.get("stage") !== "won") return 0;
+      const refs = await jobQuoteRefs(tx, db, d.id, false);
+      const snaps = await Promise.all(refs.map((r) => tx.get(r)));
+      const missing = snaps.filter((s) => s.exists && !s.get("jobDoneAt"));
+      const now = new Date().toISOString();
+      for (const s of missing) tx.update(s.ref, { jobDoneAt: done, updatedAt: now });
+      return missing.length;
+    });
+  }
+  return stamped;
+}

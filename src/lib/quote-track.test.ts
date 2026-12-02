@@ -29,3 +29,29 @@ describe("finished quotes", () => {
     expect(quoteTrack({ estimateStatus: "accepted", version: 1, sentAt: "2026-10-01T12:00:00Z", jobDoneAt: "2026-10-20" } as any, "2026-10-29").bucket).toBe("finished");
   });
 });
+
+describe("a quote stands where its lead says", () => {
+  const today = "2026-12-02";
+  const sent = { id: "q1", estimateStatus: "accepted" as const, version: 1, sentAt: "2026-10-01T12:00:00Z", createdAt: "2026-09-30T12:00:00Z" };
+  it("finished job: the accepted quote is Finished even when it was never stamped", async () => {
+    const { quoteTrack, trackLine } = await import("@/lib/quote-track");
+    expect(quoteTrack(sent, today).bucket).toBe("accepted");
+    const t = quoteTrack(sent, today, { stage: "won", jobDoneAt: "2026-10-29" });
+    expect(t.bucket).toBe("finished");
+    expect(trackLine(t)).toMatch(/^Job done Oct 29/);
+    expect(quoteTrack(sent, today, { stage: "won" }).bucket).toBe("accepted");
+    // A job sold by phone: the lead's own sent quote, when none was accepted.
+    const open = { ...sent, estimateStatus: "viewed" as const, viewedAt: "2026-10-02T12:00:00Z" };
+    expect(quoteTrack(open, today, { stage: "won", jobDoneAt: "2026-10-29", quoteId: "q1" }).bucket).toBe("finished");
+    expect(quoteTrack(open, today, { stage: "won", jobDoneAt: "2026-10-29", quoteId: "other" }).bucket).not.toBe("finished");
+  });
+  it("Lost or Not a lead: its open quotes and drafts are closed", async () => {
+    const { quoteTrack } = await import("@/lib/quote-track");
+    const open = { ...sent, estimateStatus: "viewed" as const, viewedAt: "2026-10-02T12:00:00Z" };
+    const t = quoteTrack(open, today, { stage: "lost" });
+    expect(t.bucket).toBe("declined");
+    expect(t.why).toMatch(/^Lead marked Lost/);
+    expect(quoteTrack({ estimateStatus: "draft", createdAt: "2026-09-30T12:00:00Z" } as never, today, { stage: "not_a_lead" }).bucket).toBe("declined");
+    expect(quoteTrack(open, today, { stage: "quoted" }).bucket).not.toBe("declined");
+  });
+});

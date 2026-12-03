@@ -28,6 +28,7 @@ import type { QuoteRequest } from "@/lib/types";
 import { MissDigCard } from "@/components/admin/missdig-card";
 import { InstallsCard } from "@/components/admin/installs-card";
 import { TidyCard } from "@/components/admin/tidy-card";
+import { CrmChecksCard } from "@/components/admin/crm-checks-card";
 import { QuotesNotSent } from "@/components/admin/quotes-not-sent";
 
 const dollars = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
@@ -243,6 +244,13 @@ export default function AdminDashboard() {
       <InstallsCard />
       <MissDigCard />
       <TidyCard />
+      {leadsReady && !quotesC.loading && !quotesC.error && (
+        <CrmChecksCard
+          leads={leadList}
+          quotes={visibleQuotes(quotesC.data as QuoteRequest[], access.owner)}
+          today={todayStr}
+        />
+      )}
 
       {waitingApproval.length > 0 && (
         <Link

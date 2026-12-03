@@ -26,6 +26,7 @@ import { saveLead } from "@/actions/leads";
 import { useAdminAccess } from "@/context/admin-access";
 import { visibleLeads, visibleQuotes } from "@/lib/roles";
 import { STAGE_LABELS, type Lead, type LeadStage } from "@/lib/leads";
+import { CrmChecksCard } from "@/components/admin/crm-checks-card";
 import { indexLeads, leadOfQuote } from "@/lib/quote-links";
 import { matchesSearch, quoteHaystack } from "@/lib/quote-search";
 import { AttachQuoteToLead } from "@/components/admin/quote-attach-lead";
@@ -355,6 +356,9 @@ export default function AdminQuotesPage() {
         )}
       </div>
 
+      {leadsReady && !loading && (
+        <CrmChecksCard leads={visibleLeads(allLeads, access.owner)} quotes={data} today={today} />
+      )}
       <div className="flex flex-wrap items-center gap-2">
         {FILTERS.filter((f) => f !== "approval" || counts.approval > 0 || filter === "approval").map((f) => (
           <button

@@ -3,6 +3,7 @@
 import { use, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Copy, ExternalLink, Loader2, Mail, MessageSquare, Pencil, Phone, Send } from "lucide-react";
+import { JobStepsForLead } from "@/components/admin/job-steps";
 import { useFirestoreDocument } from "@/hooks/use-firestore-document";
 import { useAuth } from "@/context/auth-provider";
 import { QuickBooksPanel } from "@/components/admin/quickbooks-panel";
@@ -181,6 +182,7 @@ function QuoteBody({ quote }: { quote: QuoteRequest }) {
 
       <QuoteMissDig quote={quote} />
 
+      {quote.leadId && <JobStepsForLead leadId={quote.leadId} />}
       <QuoteOptions quote={quote} />
 
       {quote.leadId ? (

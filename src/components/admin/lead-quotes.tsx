@@ -9,6 +9,7 @@ import { useFirestoreCollection } from "@/hooks/use-firestore-collection";
 import { useAuth } from "@/context/auth-provider";
 import { addQuoteOption, createQuoteForLead } from "@/actions/quotes";
 import { sameSiteQuote } from "@/lib/quote-options";
+import { JobStepsStrip } from "@/components/admin/job-steps";
 import { SERVICES } from "@/lib/constants";
 import { isQuoteExpiredOn, money, sentTotalOf, unsentChanges } from "@/lib/proposal";
 import { useToday } from "@/hooks/use-today";
@@ -114,6 +115,8 @@ export function LeadQuotes({ lead }: { lead: Lead }) {
           </button>
         )}
       </div>
+
+      {!loading && (quotes.some((q) => q.version) || lead.stage === "won") && <JobStepsStrip lead={lead} quotes={data} />}
 
       {loading ? (
         <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />

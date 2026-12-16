@@ -19,6 +19,8 @@ import { townOf } from "@/lib/sales-alerts";
 import { z } from "zod";
 import { spamReason } from "@/lib/spam-check";
 import { verifyTurnstile } from "@/lib/turnstile";
+import { sourceFromAdClick, type AdClick } from "@/lib/ad-click";
+import { SOURCE_LABELS } from "@/lib/leads";
 
 // Site plans / prints homeowners attach to a quote. Kept tight: common photo
 // formats plus PDF, 10MB decoded.
@@ -134,6 +136,21 @@ const quoteSchema = z.object({
   elapsedMs: z.number().int().min(0).max(86_400_000).optional(),
   // Cloudflare Turnstile token (src/lib/turnstile.ts); required once the keys are set.
   turnstileToken: z.string().max(4000).optional(),
+  // Ad click IDs the browser kept from the landing URL (src/lib/ad-click.ts).
+  // A malformed one is dropped rather than failing the lead.
+  adClick: z
+    .object({
+      gclid: z.string().trim().max(300).optional(),
+      gbraid: z.string().trim().max(300).optional(),
+      wbraid: z.string().trim().max(300).optional(),
+      fbclid: z.string().trim().max(300).optional(),
+      utmSource: z.string().trim().max(300).optional(),
+      utmMedium: z.string().trim().max(300).optional(),
+      utmCampaign: z.string().trim().max(300).optional(),
+      at: z.string().trim().max(40).optional(),
+    })
+    .optional()
+    .catch(undefined),
 });
 
 // Flood protection for a public endpoint: 10 submits per IP per 10 minutes,
@@ -212,6 +229,15 @@ export async function POST(request: Request) {
       soilType,
       attachment,
     } = parsed.data;
+    // Which ad (if any) brought this person in. Undefined keys are dropped
+    // so Firestore never sees an undefined value.
+    const adClick: AdClick | undefined = parsed.data.adClick
+      ? (Object.fromEntries(
+          Object.entries(parsed.data.adClick).filter(([, v]) => typeof v === "string" && v !== "")
+        ) as AdClick)
+      : undefined;
+    const adSource = sourceFromAdClick(adClick);
+    const adFields = adClick && Object.keys(adClick).length > 0 ? { adClick } : {};
 
     // Bots: answer like it worked (so they don't adjust), but save nothing
     // and send no alerts. Kept in spamBlocked for a look if needed.
@@ -294,8 +320,11 @@ export async function POST(request: Request) {
       soilType: soilType || "",
       status: "new",
       notes: "",
+      ...adFields,
       createdAt,
     });
+    // "Website" or "Website (Google ads)" for the activity line and alerts.
+    const fromLabel = adSource ? `Website (${SOURCE_LABELS[adSource]})` : "Website";
     if (existing) {
       const prior = await db.collection("quoteRequests").where("leadId", "==", leadRef.id).get();
       const quotes: QuoteForRollup[] = [
@@ -316,7 +345,7 @@ export async function POST(request: Request) {
           {
             ts: createdAt,
             type: "system",
-            text: `Quote request from the website (same ${existing.by} as this lead)${description ? `: ${description.slice(0, 300)}` : ""}`,
+            text: `Quote request from the website${adSource ? ` via ${SOURCE_LABELS[adSource]}` : ""} (same ${existing.by} as this lead)${description ? `: ${description.slice(0, 300)}` : ""}`,
           },
           ...(closed ? [{ ts: createdAt, type: "system", text: "Reopened by a new website quote request" }] : [])
         ),
@@ -331,7 +360,10 @@ export async function POST(request: Request) {
       email,
       address,
       serviceType: serviceType || "",
-      source: "website",
+      // A lead from an ad click is filed under that ad (Google ads / Meta
+      // ads) so the Leads page and cost per lead show where it came from.
+      source: adSource ?? "website",
+      ...adFields,
       externalId: `quote:${quoteRef.id}`,
       quoteId: quoteRef.id,
       sourceNotes: description || "",
@@ -340,7 +372,13 @@ export async function POST(request: Request) {
       nextAction: "Call back",
       nextActionAt: todayISO(new Date(createdAt)),
       notes: "",
-      activity: [{ ts: createdAt, type: "system", text: "Quote request from the website" }],
+      activity: [
+        {
+          ts: createdAt,
+          type: "system",
+          text: `Quote request from the website${adSource ? ` via ${SOURCE_LABELS[adSource]}` : ""}`,
+        },
+      ],
       touched: false,
       createdAt,
       updatedAt: createdAt,
@@ -383,7 +421,7 @@ export async function POST(request: Request) {
           phone,
           wants: serviceType,
           town: townOf(address),
-          source: existing ? "Website, existing lead" : "Website",
+          source: existing ? `${fromLabel}, existing lead` : fromLabel,
           notes: description,
         },
         { privateLead: existing?.isPrivate === true, officeTexted: true }
@@ -393,7 +431,9 @@ export async function POST(request: Request) {
       if (n.status === "rejected") console.error(`Quote notice ${["email", "slack", "sms", "alert"][i]} failed:`, n.reason);
     });
 
-    return NextResponse.json({ success: true });
+    // lead: true tells the form a real lead was saved, so it counts the
+    // Google Ads / TikTok conversion. Blocked spam above gets success only.
+    return NextResponse.json({ success: true, lead: true });
   } catch (error) {
     console.error("Quote submission error:", error);
     return NextResponse.json({ error: "Failed to submit quote" }, { status: 500 });

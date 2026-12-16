@@ -7,6 +7,7 @@ import { CheckCircle, Loader2 } from "lucide-react";
 import { sendGAEvent } from "@next/third-parties/google";
 import { ttqTrack } from "@/lib/tiktok";
 import { COMPANY } from "@/lib/constants";
+import { readAdClick } from "@/lib/ad-click";
 
 // Lightweight lead forms for the non-boring service lines (business internet,
 // campgrounds). They post to the same /api/quote pipeline as the bore quote
@@ -100,16 +101,22 @@ export function LeadForm({ config }: { config: LeadFormConfig }) {
           hp: trapRef.current?.value || "",
           elapsedMs: openedAt.current ? Date.now() - openedAt.current : undefined,
           turnstileToken: humanToken,
+          adClick: readAdClick(),
         }),
       });
 
       if (res.ok) {
         setSubmitted(true);
-        ttqTrack("SubmitForm", { content_name: config.gaForm });
-        sendGAEvent("event", "generate_lead", {
-          form: config.gaForm,
-          service_type: config.serviceType,
-        });
+        // Count a lead (Google Ads / TikTok conversion) only when the server
+        // actually saved one; blocked spam gets the same "thanks" screen.
+        const data = (await res.json().catch(() => ({}))) as { lead?: boolean };
+        if (data.lead === true) {
+          ttqTrack("SubmitForm", { content_name: config.gaForm });
+          sendGAEvent("event", "generate_lead", {
+            form: config.gaForm,
+            service_type: config.serviceType,
+          });
+        }
       } else {
         // A token works once; get a fresh one for the next try.
         setHumanReset((n) => n + 1);

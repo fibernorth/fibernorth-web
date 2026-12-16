@@ -52,5 +52,5 @@ for name,src,ratio,size,fx,fy,z in JOBS:
     out=ImageEnhance.Contrast(out).enhance(1.06)
     out=ImageEnhance.Color(out).enhance(1.08)
     out=out.filter(ImageFilter.UnsharpMask(radius=1.2,percent=60,threshold=3))
-    out.save(f''+R+'marketing/photos/google-pmax/{name}.jpg',quality=90)
+    out.save(f'{R}marketing/photos/google-pmax/{name}.jpg',quality=90)
     print(name,out.size)

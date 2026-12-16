@@ -1,6 +1,7 @@
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { TikTokPixel } from "@/components/analytics/tiktok-pixel";
+import { AdClickCapture } from "@/components/analytics/ad-click-capture";
 
 export default function PublicLayout({
   children,
@@ -13,6 +14,7 @@ export default function PublicLayout({
       <main className="min-h-screen">{children}</main>
       <SiteFooter />
       <TikTokPixel />
+      <AdClickCapture />
     </>
   );
 }

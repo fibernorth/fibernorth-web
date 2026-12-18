@@ -42,9 +42,14 @@ export function QuotesNotSent({ quotes, today, className }: { quotes: QuoteReque
           </li>
         ))}
       </ul>
-      <Link href="/admin/quotes?filter=draft" className="inline-block mt-2 text-sm text-primary hover:underline">
-        {drafts.length > SHOW ? `See all ${drafts.length} drafts` : "Open the drafts"}
-      </Link>
+      <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+        <Link href="/admin/quotes?filter=draft" className="text-primary hover:underline">
+          {drafts.length > SHOW ? `See all ${drafts.length} drafts` : "Open the drafts"}
+        </Link>
+        <Link href="/admin/quotes?filter=cleanup" className="text-primary hover:underline">
+          Clean up list
+        </Link>
+      </div>
     </div>
   );
 }

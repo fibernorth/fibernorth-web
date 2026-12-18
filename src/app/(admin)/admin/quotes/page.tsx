@@ -18,7 +18,7 @@ import { DeleteDialog } from "@/components/admin/delete-dialog";
 import { OwnerOnlyNote } from "@/components/admin/owner-only";
 import { useIsOwner } from "@/hooks/use-is-owner";
 import type { PullAllResult } from "@/services/bore-on-pull-all";
-import { BUCKET_LABELS, quoteTrack, trackLine, type QuoteBucket } from "@/lib/quote-track";
+import { BUCKET_LABELS, STALE_LABELS, quoteTrack, staleQuoteKind, trackLine, type QuoteBucket } from "@/lib/quote-track";
 import { cn } from "@/lib/utils";
 import { AddToCalendar } from "@/components/admin/add-to-calendar";
 import { bookWalkOnLead, recordJobOnLead, type LeadPatchSave } from "@/components/admin/lead-calendar-actions";
@@ -32,8 +32,9 @@ import { matchesSearch, quoteHaystack } from "@/lib/quote-search";
 import { AttachQuoteToLead } from "@/components/admin/quote-attach-lead";
 
 // "approval": sales quotes in the approval queue (shown when there are any).
-type Filter = "all" | "approval" | QuoteBucket;
-const FILTERS: Filter[] = ["all", "approval", "waiting", "opened", "draft", "accepted", "finished", "declined", "expired"];
+// "cleanup": open leads' quotes that never went out or ran out (close or resend).
+type Filter = "all" | "approval" | "cleanup" | QuoteBucket;
+const FILTERS: Filter[] = ["all", "approval", "cleanup", "waiting", "opened", "draft", "accepted", "finished", "declined", "expired"];
 const BUCKET_STYLE: Record<QuoteBucket, string> = {
   draft: "bg-muted text-muted-foreground",
   waiting: "bg-secondary/15 text-secondary",
@@ -115,22 +116,34 @@ export default function AdminQuotesPage() {
   // Each quote stands where its lead says: a finished job's quote is
   // Finished, a dead lead's open quotes are closed (src/lib/quote-track.ts).
   const tracked = useMemo(
-    () => data.map((q) => ({ q, t: quoteTrack(q, today, leadsReady ? linkOf(q).lead : null) })),
+    () =>
+      data.map((q) => {
+        const lead = leadsReady ? linkOf(q).lead : null;
+        const t = quoteTrack(q, today, lead);
+        return { q, t, stale: staleQuoteKind(q, t, lead, today) };
+      }),
     [data, today, leadsReady, linkOf]
   );
   const counts = useMemo(() => {
-    const c: Record<Filter, number> = { all: tracked.length, approval: 0, draft: 0, waiting: 0, opened: 0, accepted: 0, finished: 0, declined: 0, expired: 0 };
-    for (const { q, t } of tracked) {
+    const c: Record<Filter, number> = { all: tracked.length, approval: 0, cleanup: 0, draft: 0, waiting: 0, opened: 0, accepted: 0, finished: 0, declined: 0, expired: 0 };
+    for (const { q, t, stale } of tracked) {
       c[t.bucket] += 1;
+      if (stale) c.cleanup += 1;
       if (q.approvalStatus === "pending") c.approval += 1;
     }
     return c;
   }, [tracked]);
   const shown = useMemo(() => {
     const list = tracked.filter(
-      ({ q, t }) =>
+      ({ q, t, stale }) =>
         (!hits || hits.has(q.id)) &&
-        (filter === "all" ? true : filter === "approval" ? q.approvalStatus === "pending" : t.bucket === filter)
+        (filter === "all"
+          ? true
+          : filter === "approval"
+            ? q.approvalStatus === "pending"
+            : filter === "cleanup"
+              ? Boolean(stale)
+              : t.bucket === filter)
     );
     if (sort === "oldest-sent") {
       // Longest-waiting sent quotes first; drafts after.
@@ -360,7 +373,9 @@ export default function AdminQuotesPage() {
         <CrmChecksCard leads={visibleLeads(allLeads, access.owner)} quotes={data} today={today} />
       )}
       <div className="flex flex-wrap items-center gap-2">
-        {FILTERS.filter((f) => f !== "approval" || counts.approval > 0 || filter === "approval").map((f) => (
+        {FILTERS.filter(
+          (f) => (f !== "approval" || counts.approval > 0 || filter === "approval") && (f !== "cleanup" || counts.cleanup > 0 || filter === "cleanup")
+        ).map((f) => (
           <button
             key={f}
             type="button"
@@ -370,7 +385,7 @@ export default function AdminQuotesPage() {
               filter === f ? "border-primary bg-primary text-primary-foreground" : "border-border hover:bg-muted"
             )}
           >
-            {f === "all" ? "All" : f === "approval" ? "Waiting for approval" : BUCKET_LABELS[f]} ({counts[f]})
+            {f === "all" ? "All" : f === "approval" ? "Waiting for approval" : f === "cleanup" ? "Clean up" : BUCKET_LABELS[f]} ({counts[f]})
           </button>
         ))}
         <label className="ml-auto flex items-center gap-2 text-xs text-muted-foreground">
@@ -401,7 +416,7 @@ export default function AdminQuotesPage() {
         </div>
       ) : (
         <div className="space-y-4">
-          {shown.map(({ q: quote, t }) => (
+          {shown.map(({ q: quote, t, stale }) => (
             <div
               key={quote.id}
               className={cn("bg-card border rounded-lg p-5", t.unopenedNudge ? "border-secondary/60" : "border-border")}
@@ -413,6 +428,14 @@ export default function AdminQuotesPage() {
                     <span className={cn("text-xs px-2 py-0.5 rounded-full font-medium", BUCKET_STYLE[t.bucket])}>
                       {BUCKET_LABELS[t.bucket]}
                     </span>
+                    {stale && (
+                      <span
+                        className="text-xs px-2 py-0.5 rounded-full font-medium bg-secondary/20 text-secondary"
+                        title="The lead is still open: resend a fresh copy or close this quote"
+                      >
+                        Clean up: {STALE_LABELS[stale].toLowerCase()}
+                      </span>
+                    )}
                     {quote.approvalStatus === "pending" && (
                       <Link
                         href={`/admin/quotes/${quote.id}`}

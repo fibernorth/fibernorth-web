@@ -1,4 +1,4 @@
-import { STAGE_LABELS, localDateOf, type Lead, type LeadStage } from "@/lib/leads";
+import { DUE_STAGES, STAGE_LABELS, localDateOf, type Lead, type LeadStage } from "@/lib/leads";
 import { businessDaysBetween } from "@/lib/business-days";
 import { quoteLastValidDay, statusOn } from "@/lib/proposal";
 import type { QuoteRequest } from "@/lib/types";
@@ -192,4 +192,36 @@ export function unsentDrafts(quotes: DraftInput[], today: string, minDays = DRAF
 /** Sum of the drafts' prices (drafts with no price count 0). */
 export function unsentDraftsTotal(drafts: UnsentDraft[]): number {
   return Math.round(drafts.reduce((s, d) => s + (d.price ?? 0), 0) * 100) / 100;
+}
+
+// ---- Clean up: quotes to close or resend ------------------------------------
+// Open leads (or long-term ones) whose quote is going nowhere: a draft that
+// never went out after DRAFT_STALE_DAYS days, or a sent quote that ran out.
+// Maddy resends it (a fresh copy) or closes it, so the lists stay true.
+
+export type StaleKind = "draft" | "expired";
+
+export const STALE_LABELS: Record<StaleKind, string> = {
+  draft: "Never sent",
+  expired: "Ran out",
+};
+
+
+/**
+ * Why this quote belongs on the Clean up list, or null. Only quotes on a
+ * lead that's still open or long-term; `t` is its quoteTrack for today.
+ */
+export function staleQuoteKind(
+  q: Pick<QuoteRequest, "createdAt"> & Partial<Pick<QuoteRequest, "version">>,
+  t: Pick<QuoteTrack, "bucket">,
+  lead: Pick<Lead, "stage"> | null | undefined,
+  today: string
+): StaleKind | null {
+  if (!lead || !DUE_STAGES.includes(lead.stage as LeadStage)) return null;
+  if (t.bucket === "expired") return "expired";
+  if (t.bucket !== "draft" || Number(q.version || 0) > 0) return null;
+  const day = q.createdAt ? localDateOf(q.createdAt) : "";
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return null;
+  const ageDays = Math.round((Date.parse(`${today}T12:00:00Z`) - Date.parse(`${day}T12:00:00Z`)) / 86400000);
+  return ageDays > DRAFT_STALE_DAYS ? "draft" : null;
 }

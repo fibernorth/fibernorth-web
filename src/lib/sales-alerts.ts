@@ -3,7 +3,19 @@
 // pure (no Firebase, no clock, no sending): it decides who gets what and
 // writes the words. src/services/notifications.ts and the cron route send.
 
-import { addDays, followUpOf, isDue, isInbound, isToSchedule, localDateOf, type Lead, type LeadActivity } from "@/lib/leads";
+import {
+  REPLY_TO_THEM,
+  addDays,
+  followUpOf,
+  isDue,
+  isInbound,
+  isToSchedule,
+  localDateOf,
+  waitingOnUsSince,
+  type Lead,
+  type LeadActivity,
+} from "@/lib/leads";
+import { ownsLead } from "@/lib/lead-owner";
 import { isQuoteExpiredOn } from "@/lib/proposal";
 import type { QuoteRequest } from "@/lib/types";
 
@@ -390,6 +402,12 @@ export function buildMorningList(leads: Lead[], quotes: QuoteLike[], today: stri
       continue;
     }
     if (openedLeads.has(l.id) || !isDue(l, today)) continue;
+    // They wrote or called and nobody has answered: say so, from that day.
+    const waiting = waitingOnUsSince(l);
+    if (waiting) {
+      due.push(leadRow(l, REPLY_TO_THEM, localDateOf(waiting)));
+      continue;
+    }
     const f = followUpOf(l, today);
     due.push(leadRow(l, f.action || "Call", f.at));
   }
@@ -442,9 +460,19 @@ const shortDay = (ymd: string): string => {
   return m ? `${Number(m[1])}/${Number(m[2])}` : ymd;
 };
 
-export function morningEmail(list: MorningList, rep: Pick<Rep, "name">): Message {
+export function morningEmail(list: MorningList, rep: Pick<Rep, "name"> & Partial<Pick<Rep, "email">>): Message {
   const first = (rep.name || "").trim().split(/\s+/)[0] || "";
-  const { due, opened, drafts, toSchedule, today } = list;
+  const { opened, drafts, toSchedule, today } = list;
+  // Their own leads first (keeping the oldest-first order within each part).
+  const mine = (l: MorningLead) => ownsLead(l.owner, { name: rep.name, email: rep.email });
+  const due = [...list.due.filter(mine), ...list.due.filter((l) => !mine(l))];
+  const mineCount = list.due.filter(mine).length;
+  const anyOwner = list.due.some((l) => l.owner);
+  const note = !anyOwner
+    ? "Leads aren't assigned to one person yet, so everyone gets the whole list."
+    : mineCount
+      ? `${mineCount} of the due leads ${mineCount === 1 ? "is" : "are"} yours, listed first. The rest are the team's.`
+      : "None of the due leads are yours. Here is the team's list.";
   const counts = [
     opened.length ? `${opened.length} opened quote${opened.length === 1 ? "" : "s"} to call` : "",
     due.length ? `${due.length} due` : "",
@@ -456,9 +484,9 @@ export function morningEmail(list: MorningList, rep: Pick<Rep, "name">): Message
   const html: string[] = [];
   const text: string[] = [];
   html.push(`<p>${first ? `Morning ${h(first)}. ` : ""}Here's what's due today.</p>`);
-  html.push(`<p style="color:#666;font-size:13px">Leads aren't assigned to one person yet, so everyone gets the whole list.</p>`);
+  html.push(`<p style="color:#666;font-size:13px">${h(note)}</p>`);
   text.push(`${first ? `Morning ${first}. ` : ""}Here's what's due today.`);
-  text.push("Leads aren't assigned to one person yet, so everyone gets the whole list.");
+  text.push(note);
 
   const section = <T,>(title: string, rows: T[], cap: number, more: string, htmlRow: (r: T) => string, textRow: (r: T) => string) => {
     if (!rows.length) return;

@@ -12,7 +12,7 @@ import { trashId, trashRecord } from "@/services/trash";
 import { writeAudit } from "@/services/audit";
 import { cleanBase, cleanLeadPatch, closeDeadLeadQuotes, saveLeadServer, stampFinishedJobQuotes } from "@/services/lead-writes";
 import { findExistingLead } from "@/lib/assistant-logic";
-import { ACTIVITY_TYPES, LEAD_SOURCES, todayISO, type Lead, type LeadActivity } from "@/lib/leads";
+import { ACTIVITY_TYPES, INBOUND_TYPES, LEAD_SOURCES, todayISO, type Lead, type LeadActivity } from "@/lib/leads";
 
 /**
  * Save a lead from the card. The history line is appended on the server
@@ -41,6 +41,8 @@ export async function saveLead(
     }
     entry = { ts: activity.ts.slice(0, 40), type: activity.type, text: activity.text.slice(0, 6000) };
     if (activity.via === "voice") entry.via = "voice";
+    // "From them": the customer called, texted or emailed us.
+    if (activity.dir === "in" && INBOUND_TYPES.includes(activity.type)) entry.dir = "in";
   }
   const expectStage = typeof patch.expectStage === "string" ? patch.expectStage : undefined;
   const reopen = patch.reopen === true;

@@ -199,9 +199,16 @@ export function isInbound(a: Pick<LeadActivity, "dir">): boolean {
 /** A call logged as a call whose note says nobody picked up. */
 const MISSED_CALL = /\b(vm|voice ?mail|left (a |him a |her a )?(message|msg)|no answer|didn'?t answer|did not answer|wrong number|not in service|disconnected)\b/i;
 
+/**
+ * History types a person can log as coming FROM the customer (they called,
+ * texted or emailed us). Everything else is always ours.
+ */
+export const INBOUND_TYPES: ReadonlyArray<LeadActivity["type"]> = ["call", "text", "email"];
+
 function isTalk(a: LeadActivity): boolean {
-  // They wrote back: that is a response, like a call where they picked up.
-  if (a.type === "email" && isInbound(a)) return true;
+  // They reached us (wrote back, texted, called): that is a response, like a
+  // call where they picked up.
+  if (isInbound(a) && INBOUND_TYPES.includes(a.type)) return true;
   if (a.type === "call" && MISSED_CALL.test(a.text || "")) return false;
   return TALKED_TYPES.includes(a.type) && !isLegacyWalkBooking(a);
 }
@@ -233,9 +240,13 @@ export function formatLogForSheet(a: LeadActivity): string {
   if (a.via === "sheet") return a.text;
   const [, m, d] = localDateOf(a.ts).split("-").map(Number);
   const md = `${m}/${d}`;
+  // Gmail reply lines already say "Replied by email: ...". A message from
+  // them typed in by hand says who it came from.
   const kind =
-    a.type === "note" || a.type === "walk_booked" || isInbound(a)
+    a.type === "note" || a.type === "walk_booked" || (isInbound(a) && a.via === "gmail")
       ? ""
+      : isInbound(a)
+        ? `${a.type[0].toUpperCase()}${a.type.slice(1)} from them: `
       : a.type === "attempt"
         ? "Call: "
         : `${a.type[0].toUpperCase()}${a.type.slice(1)}: `;
@@ -770,6 +781,45 @@ export function quoteNeedsFollowUp(lead: DueInput, today: string): boolean {
   return businessDaysBetween(ref, today) >= QUOTE_QUIET_DAYS;
 }
 
+/** Next action set when a message from them is logged by hand: they're waiting on us. */
+export const REPLY_TO_THEM = "Reply to them";
+
+/**
+ * Messages from them logged before this day don't count toward "waiting on
+ * a reply". The from-them marker on hand-logged texts and calls started
+ * Dec 18 2026; older history can't say who spoke, so it's left alone rather
+ * than putting every old Gmail reply back on Due at once.
+ */
+export const REPLY_WATCH_FROM = "2026-12-18";
+
+/** Our own lines that answer them: any call, try, text, email, walk, letter or quote from us. */
+const REPLY_TYPES: ReadonlyArray<LeadActivity["type"]> = ["call", "attempt", "text", "email", "walk", "letter", "quote"];
+
+/**
+ * When the customer reached us (a call, text or email marked "from them",
+ * on or after REPLY_WATCH_FROM) and nobody from FiberNorth has logged a
+ * call, text, email, walk, letter or quote, or tapped Done on the next
+ * action, since: the ISO time of their oldest unanswered message. "" when
+ * nobody is waiting on us.
+ */
+export function waitingOnUsSince(lead: Partial<Pick<Lead, "activity">>): string {
+  let lastOurs = "";
+  for (const a of lead.activity || []) {
+    // Our reply, or "Done" tapped on the next action (a reply sent from
+    // Gmail isn't logged, so Done is how it's cleared).
+    const answered = !isInbound(a) && (REPLY_TYPES.includes(a.type) || (a.type === "system" && /^Done: /.test(a.text || "")));
+    if (answered && a.ts > lastOurs) lastOurs = a.ts;
+  }
+  let since = "";
+  for (const a of lead.activity || []) {
+    if (!isInbound(a) || !INBOUND_TYPES.includes(a.type)) continue;
+    if (a.ts <= lastOurs) continue;
+    if (localDateOf(a.ts) < REPLY_WATCH_FROM) continue;
+    if (!since || a.ts < since) since = a.ts;
+  }
+  return since;
+}
+
 /** Shown on Due for a lead with no next step (or one with no words). */
 export const SET_NEXT_STEP = "Set the next step";
 /** Shown on Due for a quote nobody has followed up. */
@@ -782,6 +832,8 @@ export const FOLLOW_UP_QUOTE = "Follow up on the quote";
  */
 export function dueReasonOf(lead: DueInput, today: string): string | null {
   if (!isDue(lead, today)) return null;
+  // They're waiting on us: that comes first, whatever the next action says.
+  if (DUE_STAGES.includes(lead.stage as LeadStage) && waitingOnUsSince(lead)) return REPLY_TO_THEM;
   const f = followUpOf(lead, today);
   if (f.at && f.at <= today && f.action.trim()) return f.action;
   if (quoteNeedsFollowUp(lead, today)) return FOLLOW_UP_QUOTE;
@@ -795,7 +847,9 @@ export function dueReasonOf(lead: DueInput, today: string): string | null {
  * - long-term leads whose check-back has come or that have none (a future
  *   check-back keeps them off);
  * - open quotes nobody has called, texted or emailed about in 3 business
- *   days ("Follow up on the quote").
+ *   days ("Follow up on the quote");
+ * - open or long-term leads where the customer called, texted or emailed us
+ *   and nobody has logged a reply since ("Reply to them").
  * Won jobs never are: unscheduled ones are on "To schedule", scheduled and
  * finished ones are on the jobs calendar.
  */
@@ -809,6 +863,9 @@ export function isDue(lead: DueInput, today: string): boolean {
   // reminders on approved jobs, scheduled ones least of all).
   if (lead.stage === "won") return false;
   if (!DUE_STAGES.includes(lead.stage as LeadStage)) return false;
+  // A message from them nobody has answered: due the day it came in, and
+  // every day after until someone logs a reply (a call, text, email...).
+  if (waitingOnUsSince(lead)) return true;
   const at = followUpOf(lead, today).at;
   if (at && at <= today) return true;
   // No next step at all: on Due to set one (a booked walk ahead is the step).
@@ -1213,6 +1270,21 @@ export function leadSaveRules(
     const cp = contactPatch(merged, activity, today);
     if ("lastContactAt" in patch) delete cp.lastContactAt;
     Object.assign(out, cp);
+    // They called, texted or emailed us: an open or long-term lead's next
+    // step is to answer them, today (like a Gmail reply). A next step sent
+    // with the same save wins.
+    const stageNow = String(out.stage ?? merged.stage ?? "");
+    if (
+      isInbound(activity) &&
+      activity.via !== "gmail" &&
+      INBOUND_TYPES.includes(activity.type) &&
+      DUE_STAGES.includes(stageNow as LeadStage) &&
+      !("nextAction" in patch) &&
+      !("nextActionAt" in patch)
+    ) {
+      out.nextAction = REPLY_TO_THEM;
+      out.nextActionAt = today;
+    }
   }
   const rules = stageRules(fresh, { ...patch, ...(out.stage !== undefined ? { stage: out.stage } : {}) }, today, nowIso);
   Object.assign(out, rules.patch);

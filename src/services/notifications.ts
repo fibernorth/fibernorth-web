@@ -841,3 +841,9 @@ export async function sendMorningLists(
   }
   return { sent, failed };
 }
+
+/** The 3 PM check (src/app/api/cron/afternoon): one email, to Bill only. */
+export async function sendDayReport(msg: { subject: string; html: string; text: string }): Promise<boolean> {
+  const { BILL_EMAIL } = await import("@/lib/sales-alerts");
+  return sendResendEmail([BILL_EMAIL], msg);
+}

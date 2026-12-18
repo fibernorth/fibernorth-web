@@ -18,6 +18,7 @@ import {
   type LeadStage,
 } from "@/lib/leads";
 import { cadencePatch } from "@/lib/cadence";
+import { OWNER_MAX } from "@/lib/lead-owner";
 import type { Proposal, QuoteRequest } from "@/lib/types";
 import { leadQuoteFields, leadQuotePatch, readLeadQuotes } from "@/lib/proposal-server";
 import type { QuoteForRollup } from "@/lib/proposal";
@@ -56,6 +57,7 @@ export const EDITABLE_LEAD_FIELDS = new Set<string>([
   "parentLeadId",
   "isAccount",
   "notDuplicateOf",
+  "owner",
   "referralFeePct",
   "referralFeeStatus",
   "referralFeePaidAt",
@@ -96,6 +98,7 @@ export function cleanLeadPatch(patch: Record<string, unknown>): Partial<Lead> {
       out[k] = Number.isFinite(n) && n >= 0 && n <= 100 ? Math.round(n * 100) / 100 : 10;
     } else if (k === "referralFeeStatus") out[k] = v === "paid" ? "paid" : "owed";
     else if (k === "isAccount") out[k] = v === true;
+    else if (k === "owner") out[k] = typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, OWNER_MAX) : "";
     else if (k === "notDuplicateOf")
       out[k] = Array.isArray(v) ? [...new Set(v.filter((x) => typeof x === "string" && x && !x.includes("/")).map((x) => (x as string).slice(0, 200)))].slice(0, 50) : [];
     else if (k === "referredBy" || k === "parentLeadId") out[k] = typeof v === "string" && !v.includes("/") ? v.slice(0, 200) : "";

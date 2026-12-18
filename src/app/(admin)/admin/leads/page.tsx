@@ -37,6 +37,8 @@ import {
   type SaveResult,
 } from "@/components/admin/lead-sales";
 import { nextCadenceStep } from "@/lib/cadence";
+import { nextStepForLog } from "@/lib/next-step-rule";
+import { ownerChoices, ownsLead } from "@/lib/lead-owner";
 import { DEFAULT_LEAD_SORT, LEAD_SORTS, LEAD_SORT_LABELS, isLeadSort, sortLeads, type LeadSort } from "@/lib/lead-sort";
 import { useFirestoreDocument } from "@/hooks/use-firestore-document";
 import { orderBy } from "firebase/firestore";
@@ -107,6 +109,9 @@ import {
   DISQUALIFY_REASONS,
   DISQUALIFY_LABELS,
   LOST_REASONS,
+  INBOUND_TYPES,
+  isInbound,
+  DUE_STAGES,
   type Lead,
   type LeadActivity,
   type LeadStage,
@@ -134,8 +139,13 @@ const STAGE_STYLES: Record<string, string> = {
 
 const SORT_STORAGE_KEY = "leads.sort";
 
-type Filter = "due" | "schedule" | "unpaid" | "finished" | "stale" | "open" | "accounts" | "dupes" | LeadStage | "all";
-const FILTER_KEYS: readonly string[] = ["due", "schedule", "stale", "open", "accounts", "dupes", "all", ...LEAD_STAGES];
+type Filter = "due" | "mine" | "schedule" | "unpaid" | "finished" | "stale" | "open" | "accounts" | "dupes" | LeadStage | "all";
+const FILTER_KEYS: readonly string[] = ["due", "mine", "schedule", "stale", "open", "accounts", "dupes", "all", ...LEAD_STAGES];
+
+/** "Mine": open and long-term leads whose owner is the signed-in person. */
+function isMine(l: Lead, me: { name?: string; email?: string }): boolean {
+  return DUE_STAGES.includes(l.stage as LeadStage) && !isDoneJob(l) && ownsLead(l.owner, me);
+}
 
 function daysAgo(d: string | undefined, today: string): string {
   if (!d) return "never";
@@ -178,8 +188,16 @@ function LeadsInner() {
   const live = useFirestoreCollection<Lead>("leads", {
     constraints: [orderBy("createdAt", "desc")],
   });
-  const { getIdToken } = useAuth();
-  const { missing: myInfoMissing } = useMyProfile();
+  const { getIdToken, user } = useAuth();
+  const { missing: myInfoMissing, profile } = useMyProfile();
+  // Who "Mine" means: the signed-in person's name and email.
+  const meForOwner = useMemo(
+    () => ({ name: profile?.name || "", email: profile?.email || user?.email || "" }),
+    [profile?.name, profile?.email, user?.email]
+  );
+  // Team members, for the Owner picker (names only; read fails quietly).
+  const team = useFirestoreCollection<{ name?: string; email?: string }>("adminUsers");
+  const teamNames = useMemo(() => ownerChoices(team.data || []), [team.data]);
   // Public settings doc: the Google review link for the review-ask starters.
   const settings = useFirestoreDocument<{ googleReviewUrl?: string }>("siteSettings/general");
   const reviewUrl = (settings.data?.googleReviewUrl || "").trim();
@@ -406,6 +424,7 @@ function LeadsInner() {
     // Contractor accounts live on the Contractors tab; their jobs count as leads.
     const people = pool.filter((l) => !l.isAccount);
     const due = people.filter((l) => isDue(l, today)).length;
+    const mine = people.filter((l) => isMine(l, meForOwner)).length;
     const schedule = people.filter((l) => isToSchedule(l)).length;
     const unpaid = people.filter((l) => isUnpaid(l)).length;
     const finished = people.filter((l) => isFinished(l)).length;
@@ -414,8 +433,8 @@ function LeadsInner() {
     const all = people.filter((l) => l.stage !== "not_a_lead").length;
     const accounts = pool.filter((l) => l.isAccount).length;
     const dupeCount = pool.filter((l) => dupes.has(l.id)).length;
-    return { due, schedule, unpaid, finished, open, stale, all, accounts, dupes: dupeCount, byStage: countByStage(people) };
-  }, [data, source, today, dupes]);
+    return { due, mine, schedule, unpaid, finished, open, stale, all, accounts, dupes: dupeCount, byStage: countByStage(people) };
+  }, [data, source, today, dupes, meForOwner]);
 
   const summary = useMemo(() => todaySummary(data, today), [data, today]);
 
@@ -433,6 +452,7 @@ function LeadsInner() {
         // Contractor accounts have their own tab; their jobs show as leads.
         if (l.isAccount) return false;
         if (filter === "due") return isDue(l, today);
+        if (filter === "mine") return isMine(l, meForOwner);
         if (filter === "schedule") return isToSchedule(l);
         if (filter === "unpaid") return isUnpaid(l);
         if (filter === "finished") return isFinished(l);
@@ -522,6 +542,7 @@ function LeadsInner() {
 
   const chips: Array<{ key: Filter; label: string; n: number }> = [
     { key: "due", label: "Due", n: counts.due },
+    { key: "mine", label: "Mine", n: counts.mine },
     { key: "schedule", label: "To schedule", n: counts.schedule },
     { key: "unpaid", label: "Done, not paid", n: counts.unpaid },
     { key: "stale", label: "Stale", n: counts.stale },
@@ -633,6 +654,7 @@ function LeadsInner() {
               onOpenLead={openLead}
               today={today}
               dupes={dupes.get(focused.id) || []}
+              owners={teamNames}
             />
         </div>
       ) : (
@@ -748,6 +770,8 @@ function LeadsInner() {
         <div className="bg-card border border-border rounded-lg p-10 text-center text-muted-foreground">
           {filter === "due"
             ? "Nothing due. Nice."
+            : filter === "mine"
+              ? "No open leads with you as the owner."
             : filter === "stale"
               ? "Nobody is overdue for a touch."
               : filter === "schedule"
@@ -777,6 +801,7 @@ function LeadsInner() {
               onOpenLead={openLead}
               today={today}
               dupes={dupes.get(lead.id) || []}
+              owners={teamNames}
             />
             </div>
           ))}
@@ -1215,6 +1240,7 @@ function LeadCard({
   onOpenLead,
   today,
   dupes = [],
+  owners = [],
 }: {
   lead: Lead;
   open: boolean;
@@ -1233,6 +1259,8 @@ function LeadCard({
   onOpenLead: (id: string) => void;
   today: string;
   dupes?: DuplicateMatch[];
+  /** Team first names for the Owner picker. */
+  owners?: string[];
 }) {
   const follow = followUpOf(lead, today);
   const due = dueLabel(follow.at, today);
@@ -1242,6 +1270,10 @@ function LeadCard({
   const extraReason = dueReason && dueReason !== follow.action ? dueReason : "";
   const [note, setNote] = useState("");
   const [noteType, setNoteType] = useState<LeadActivity["type"]>("call");
+  // "From them": the customer called, texted or emailed us (not us them).
+  const [fromThem, setFromThem] = useState(false);
+  // Why a contact couldn't be logged yet (no next step).
+  const [logErr, setLogErr] = useState("");
   const [next, setNext] = useState({ text: lead.nextAction || "", date: lead.nextActionAt || "" });
   const [calMsg, setCalMsg] = useState("");
   const [fields, setFields] = useState<Snapshot>(() => snapshotOf(lead));
@@ -1295,6 +1327,13 @@ function LeadCard({
 
   const { getIdToken } = useAuth();
 
+  /** Set who works this lead, with a history line. */
+  const changeOwner = async (owner: string) => {
+    if (owner === (lead.owner || "")) return;
+    const r = await onSave(lead, { owner }, { ts: now(), type: "system", text: owner ? `Owner set to ${owner}` : "Owner cleared" });
+    report(r, owner ? `${owner} owns this lead now.` : "");
+  };
+
   // The Email action's composer: null when closed, else the starter to open
   // on. `n` remounts it when a different starter is asked for.
   const [mail, setMail] = useState<{ key: string; n: number } | null>(null);
@@ -1308,11 +1347,23 @@ function LeadCard({
   /** Internal note on the lead, logged with the chosen type. */
   const addActivity = async () => {
     if (!note.trim()) return;
+    const entry: LeadActivity = { ts: now(), type: noteType, text: note.trim() };
+    if (fromThem && INBOUND_TYPES.includes(noteType)) entry.dir = "in";
+    // A contact needs a next step and a date (the Next action below).
+    const check = nextStepForLog(lead, entry, next, today);
+    if (!check.ok) {
+      setLogErr(check.why);
+      return;
+    }
+    setLogErr("");
     setSaving(true);
-    const r = await onSave(lead, {}, { ts: now(), type: noteType, text: note.trim() });
+    const r = await onSave(lead, check.send ?? {}, entry);
     // Keep the typed note if it didn't save.
-    if (r !== "error") setNote("");
-    report(r);
+    if (r !== "error") {
+      setNote("");
+      setFromThem(false);
+    }
+    report(r, entry.dir === "in" ? "Logged. Reply to them is due today." : "");
     setSaving(false);
   };
 
@@ -1322,7 +1373,16 @@ function LeadCard({
     const extra = note.trim();
     let r: SaveResult;
     if (kind === "talked") {
-      r = await onSave(lead, {}, { ts: now(), type: "call", text: extra || "Talked" });
+      const entry: LeadActivity = { ts: now(), type: "call", text: extra || "Talked" };
+      const check = nextStepForLog(lead, entry, next, today);
+      if (!check.ok) {
+        setLogErr(check.why);
+        setSaving(false);
+        if (fromPrompt) setCallPick(null);
+        return;
+      }
+      setLogErr("");
+      r = await onSave(lead, check.send ?? {}, entry);
       if (r !== "error") onOpen();
     } else {
       // Tried and missed: move a due follow-up to tomorrow so it drops off
@@ -1598,6 +1658,7 @@ function LeadCard({
             <PartnerLine lead={lead} leads={allLeads} />
             <ParentChip lead={lead} leads={allLeads} onOpenLead={onOpenLead} />
             <AccountLine lead={lead} leads={allLeads} />
+            {lead.owner && <span className="text-muted-foreground">Owner: {lead.owner}</span>}
             {dupes.length > 0 && <span className="text-secondary font-medium">Possible duplicate</span>}
           </div>
         </button>
@@ -1729,6 +1790,23 @@ function LeadCard({
             onJob={recordJob}
           />
           <JobDone lead={lead} today={today} onSave={onSave} reviewUrl={reviewUrl} />
+          <label className="flex items-center gap-2 text-sm">
+            <span className="text-xs font-medium text-muted-foreground">Owner</span>
+            <select
+              value={lead.owner || ""}
+              onChange={(e) => changeOwner(e.target.value)}
+              disabled={saving}
+              aria-label="Owner"
+              className={`${inputCls} w-auto`}
+            >
+              <option value="">Nobody yet</option>
+              {ownerChoices(owners.map((n) => ({ name: n })), lead.owner).map((n) => (
+                <option key={n} value={n}>
+                  {n}
+                </option>
+              ))}
+            </select>
+          </label>
           {/* Log something */}
           <div className="space-y-2">
             <div className="flex flex-wrap gap-2">
@@ -1765,10 +1843,36 @@ function LeadCard({
                 </button>
               ))}
             </div>
+            {INBOUND_TYPES.includes(noteType) && (
+              <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Who reached out">
+                {(
+                  [
+                    [false, "From us"],
+                    [true, "From them"],
+                  ] as const
+                ).map(([v, label]) => (
+                  <button
+                    key={label}
+                    type="button"
+                    onClick={() => setFromThem(v)}
+                    aria-pressed={fromThem === v}
+                    className={`px-3 py-1 ${tap} rounded-md text-sm sm:text-xs border ${
+                      fromThem === v ? "bg-primary text-primary-foreground border-primary" : "border-border text-muted-foreground"
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+                {fromThem && <span className="text-xs text-muted-foreground">Puts &quot;Reply to them&quot; on Due today.</span>}
+              </div>
+            )}
             <div className="flex gap-2">
               <input
                 value={note}
-                onChange={(e) => setNote(e.target.value)}
+                onChange={(e) => {
+                  setNote(e.target.value);
+                  if (logErr) setLogErr("");
+                }}
                 onKeyDown={(e) => e.key === "Enter" && addActivity()}
                 placeholder="Internal note: what happened?"
                 aria-label="Internal note"
@@ -1782,6 +1886,11 @@ function LeadCard({
                 Log
               </button>
             </div>
+            {logErr && (
+              <p role="alert" className="text-sm text-destructive">
+                {logErr}
+              </p>
+            )}
           </div>
 
           {/* Next action (none on a finished job: it's out of contacting) */}
@@ -1979,6 +2088,7 @@ function LeadCard({
                     <span className="text-muted-foreground whitespace-nowrap">{fmtWhen(a.ts)}</span>
                     <span className="text-muted-foreground capitalize">
                       {activityTypeLabel(a.type)}
+                      {isInbound(a) ? " from them" : ""}
                       {a.via === "sheet" ? " (sheet)" : a.via === "voice" ? " (voice)" : a.via === "jarvis" ? " (via Jarvis)" : ""}
                     </span>
                     {a.by && <span className="text-muted-foreground" title={a.by}>{shortBy(a.by)}:</span>}

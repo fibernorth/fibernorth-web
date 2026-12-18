@@ -13,6 +13,7 @@ import { SITE_URL } from "@/lib/proposal";
 import { changedFields, dropCaughtUpEdits, editField, staleEdits, type FieldEdits } from "@/lib/settings-form";
 import { Settings, Save, Loader2 } from "lucide-react";
 import { RepairRecords } from "@/components/admin/repair-records";
+import { SetLeadOwners } from "@/components/admin/set-lead-owners";
 import { OwnerOnlyNote } from "@/components/admin/owner-only";
 import { BoreOnConnect } from "@/components/admin/bore-on-connect";
 import { GmailConnect } from "@/components/admin/gmail-connect";
@@ -892,6 +893,7 @@ export default function AdminSettingsPage() {
             </div>
             </details>
           </div>
+          <SetLeadOwners />
           <RepairRecords />
           </>
           )}

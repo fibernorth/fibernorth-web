@@ -6,6 +6,8 @@ import { z } from "zod";
 import { initializeAdminApp } from "@/services/firebase-admin";
 import { FieldValue, getFirestore, type DocumentReference, type Firestore } from "firebase-admin/firestore";
 import { sendLeadSlack, sendNewLeadAlert } from "@/services/notifications";
+import { ownerForNewLead } from "@/lib/ad-lead-intake";
+import { loadAdLeadSettings } from "@/services/ad-lead-intake";
 import { rateLimit } from "@/lib/rate-limit";
 import {
   COL_LABELS,
@@ -288,7 +290,14 @@ function planRow(lead: Lead, row: SheetRow, key: string, rekeyed: boolean, now: 
   // Remember every key the row has had.
   const missingKeys = [...new Set([lead.externalId || "", key])].filter((k) => k && !(lead.externalIds || []).includes(k));
   if (rekeyed) {
-    lines.push({ ts: now, type: "system", text: "Sheet row changed (phone, date or time edited); matched to this lead" });
+    const direct = (lead.externalId || "").startsWith("meta:");
+    lines.push({
+      ts: now,
+      type: "system",
+      text: direct
+        ? "Marketing sheet row matched to this lead (it came in from the Meta lead form first)"
+        : "Sheet row changed (phone, date or time edited); matched to this lead",
+    });
   }
 
   // ---- The firm's notes: never lose one --------------------------------
@@ -428,6 +437,8 @@ export async function POST(request: Request) {
 
   const idx = await loadIndex(db);
   const existingLeads = idx.byId.size;
+  // Who a lead new to the CRM goes to (Settings -> Ad lead forms; blank = Maddy).
+  const newLeadOwner = ownerForNewLead((await loadAdLeadSettings(db).catch(() => null))?.defaultOwner);
   const confirmed = parsed.data.applied.length ? await recordApplied(parsed.data.applied, idx, now) : 0;
 
   const rows = parsed.data.rows.filter((r) => r.name || r.phone || r.email);
@@ -728,6 +739,7 @@ export async function POST(request: Request) {
       notes: "",
       activity,
       sheetSeen: seenFromRow(row),
+      ...(newLeadOwner ? { owner: newLeadOwner } : {}),
       touched: false,
       createdAt: now,
       updatedAt: now,

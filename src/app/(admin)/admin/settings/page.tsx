@@ -93,6 +93,12 @@ export default function AdminSettingsPage() {
   const [leadsSync, setLeadsSync] = useState("");
   const [bidFeed, setBidFeed] = useState("");
   const [jarvisFeed, setJarvisFeed] = useState("");
+  // Ad lead forms: blank secret inputs keep what's stored; owner null = unchanged.
+  const [adGoogleKey, setAdGoogleKey] = useState("");
+  const [adMetaVerify, setAdMetaVerify] = useState("");
+  const [adMetaAppSecret, setAdMetaAppSecret] = useState("");
+  const [adMetaPageToken, setAdMetaPageToken] = useState("");
+  const [adOwner, setAdOwner] = useState<string | null>(null);
   const [writeBack, setWriteBack] = useState<boolean | null>(null);
   const [anthropicKey, setAnthropicKey] = useState("");
   const [calClientId, setCalClientId] = useState<string | null>(null);
@@ -274,6 +280,16 @@ export default function AdminSettingsPage() {
       if (isOwner && jarvisFeed.trim()) {
         await saveSecret("jarvisFeed", { secret: jarvisFeed.trim() });
       }
+      const adPatch: Record<string, string> = {
+        ...(adGoogleKey.trim() ? { googleKey: adGoogleKey.trim() } : {}),
+        ...(adMetaVerify.trim() ? { metaVerifyToken: adMetaVerify.trim() } : {}),
+        ...(adMetaAppSecret.trim() ? { metaAppSecret: adMetaAppSecret.trim() } : {}),
+        ...(adMetaPageToken.trim() ? { metaPageToken: adMetaPageToken.trim() } : {}),
+        ...(adOwner !== null ? { defaultOwner: adOwner.trim() } : {}),
+      };
+      if (isOwner && Object.keys(adPatch).length) {
+        await saveSecret("adLeads", adPatch);
+      }
       if (isOwner && anthropicKey.trim()) {
         await saveSecret("anthropic", { apiKey: anthropicKey.trim() });
       }
@@ -291,6 +307,11 @@ export default function AdminSettingsPage() {
       setLeadsSync("");
       setBidFeed("");
       setJarvisFeed("");
+      setAdGoogleKey("");
+      setAdMetaVerify("");
+      setAdMetaAppSecret("");
+      setAdMetaPageToken("");
+      setAdOwner(null);
       setWriteBack(null);
       setAnthropicKey("");
       setCalClientId(null);
@@ -501,6 +522,89 @@ export default function AdminSettingsPage() {
                 ? `Last update ${fmtWhen(status.jarvisFeed.lastImportAt)}: ${status.jarvisFeed.created} new, ${status.jarvisFeed.updated} updated.`
                 : "Nothing received from Jarvis yet."}
             </p>
+          </div>
+
+          <div className="bg-card border border-border rounded-lg p-6 space-y-5">
+            <h2 className="text-lg font-semibold">Ad lead forms (straight into the CRM)</h2>
+            <p className="text-sm text-muted-foreground">
+              A lead form sent on a Meta (Facebook / Instagram) or Google ad becomes a
+              lead here by itself, tagged with the ad it came from. Same phone or email
+              as a lead you already have: it goes on that lead instead of making a second.
+            </p>
+            <div className="space-y-1.5">
+              <label className="text-sm font-medium" htmlFor="ad-default-owner">New leads go to</label>
+              <input
+                id="ad-default-owner"
+                value={adOwner ?? status?.adLeads.defaultOwner ?? ""}
+                onChange={(e) => setAdOwner(e.target.value)}
+                className="w-full px-3 py-2 bg-muted border border-border rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+                placeholder="Maddy"
+                maxLength={60}
+                autoComplete="off"
+              />
+              <p className="text-xs text-muted-foreground">
+                First name as the team uses it. Blank means Maddy. Also used for new website and sheet leads.
+              </p>
+            </div>
+            <div className="space-y-1.5">
+              <p className="text-sm font-medium">Google Ads lead forms</p>
+              <p className="text-xs text-muted-foreground">
+                In Google Ads, on the lead form asset, set the webhook URL to{" "}
+                <code>https://fibernorth.com/api/leads/google</code> and the key to the same value saved here.
+              </p>
+              <input
+                type="password"
+                aria-label="Google lead form key"
+                value={adGoogleKey}
+                onChange={(e) => setAdGoogleKey(e.target.value)}
+                className="w-full px-3 py-2 bg-muted border border-border rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+                placeholder={secretPlaceholder(status?.adLeads.googleKey, "something long and random")}
+                autoComplete="off"
+              />
+              <p className="text-xs text-muted-foreground">
+                {status?.adLeads.googleLastLeadAt ? `Last lead ${fmtWhen(status.adLeads.googleLastLeadAt)}. ` : "No Google lead yet. "}
+                {status?.adLeads.googleLastTestAt ? `Last test ${fmtWhen(status.adLeads.googleLastTestAt)}. ` : ""}
+                {status?.adLeads.googleLastErrorAt ? `Last problem ${fmtWhen(status.adLeads.googleLastErrorAt)}: ${status.adLeads.googleLastError}` : ""}
+              </p>
+            </div>
+            <div className="space-y-1.5">
+              <p className="text-sm font-medium">Meta lead forms</p>
+              <p className="text-xs text-muted-foreground">
+                In the Meta app&apos;s Webhooks, subscribe the Page to <code>leadgen</code> with callback URL{" "}
+                <code>https://fibernorth.com/api/leads/meta</code> and the verify token saved here.
+              </p>
+              <input
+                type="password"
+                aria-label="Meta verify token"
+                value={adMetaVerify}
+                onChange={(e) => setAdMetaVerify(e.target.value)}
+                className="w-full px-3 py-2 bg-muted border border-border rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+                placeholder={secretPlaceholder(status?.adLeads.metaVerifyToken, "verify token (something long and random)")}
+                autoComplete="off"
+              />
+              <input
+                type="password"
+                aria-label="Meta app secret"
+                value={adMetaAppSecret}
+                onChange={(e) => setAdMetaAppSecret(e.target.value)}
+                className="w-full px-3 py-2 bg-muted border border-border rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+                placeholder={secretPlaceholder(status?.adLeads.metaAppSecret, "app secret (Meta app > Settings > Basic)")}
+                autoComplete="off"
+              />
+              <input
+                type="password"
+                aria-label="Meta Page access token"
+                value={adMetaPageToken}
+                onChange={(e) => setAdMetaPageToken(e.target.value)}
+                className="w-full px-3 py-2 bg-muted border border-border rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+                placeholder={secretPlaceholder(status?.adLeads.metaPageToken, "Page access token with leads_retrieval")}
+                autoComplete="off"
+              />
+              <p className="text-xs text-muted-foreground">
+                {status?.adLeads.metaLastLeadAt ? `Last lead ${fmtWhen(status.adLeads.metaLastLeadAt)}. ` : "No Meta lead yet. "}
+                {status?.adLeads.metaLastErrorAt ? `Last problem ${fmtWhen(status.adLeads.metaLastErrorAt)}: ${status.adLeads.metaLastError}` : ""}
+              </p>
+            </div>
           </div>
 
           <div className="bg-card border border-border rounded-lg p-6 space-y-5">

@@ -499,3 +499,37 @@ describe("safeguards: fresh reads, history, circuit breaker, rate limit", () => 
     expect(r.status).toBe(429);
   });
 });
+
+describe("leads that came straight from the Meta lead form (Dec 2026)", () => {
+  it("matches the sheet row to the lead the form already made, instead of making a second", async () => {
+    await db.collection("leads").doc("ad_x").set({
+      name: "Pat Jones",
+      phone: "+12315550123",
+      email: "pat@example.com",
+      source: "meta-ads",
+      externalId: "meta:111",
+      externalIds: ["meta:111"],
+      stage: "new",
+      owner: "Maddy",
+      activity: [{ ts: "2026-09-20T14:15:00.000Z", type: "system", text: "Lead form from Meta ads" }],
+      touched: false,
+    });
+    await sync([base]);
+    expect(leads()).toHaveLength(1);
+    const [lead] = leads();
+    expect(lead.id).toBe("ad_x");
+    expect(lead.externalIds).toEqual(expect.arrayContaining(["meta:111", sheetRowKey(base)]));
+    expect(lead.activity.map((a: any) => a.text)).toContain(
+      "Marketing sheet row matched to this lead (it came in from the Meta lead form first)"
+    );
+    expect(slack.sent).toEqual([]);
+  });
+
+  it("gives a lead new to the CRM the owner from Settings (Maddy when blank)", async () => {
+    await sync([base]);
+    expect(leads()[0].owner).toBe("Maddy");
+    await db.collection("integrationSecrets").doc("adLeads").set({ defaultOwner: "Bill" });
+    await sync([{ ...base, phone: "231-555-9999", email: "other@example.com", name: "Lee Other" }]);
+    expect(leads().find((l) => l.name === "Lee Other").owner).toBe("Bill");
+  });
+});

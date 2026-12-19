@@ -42,3 +42,12 @@ env:
   #   secret: TURNSTILE_SECRET_KEY
   #   availability:
   #     - RUNTIME
+
+  # Quo sales line webhook (/api/quo/webhook): the signing secret from the
+  # webhook's details page in Quo (Settings > Webhooks). Set it with
+  #   firebase apphosting:secrets:set QUO_WEBHOOK_SECRET
+  # then uncomment:
+  # - variable: QUO_WEBHOOK_SECRET
+  #   secret: QUO_WEBHOOK_SECRET
+  #   availability:
+  #     - RUNTIME

@@ -5,7 +5,7 @@ import { Copy, MessageSquare, RotateCcw, Save, X } from "lucide-react";
 import { fillText, LEAD_TEXT_TEMPLATES, toTextTemplate, type TemplateExtras } from "@/lib/lead-email-templates";
 import { useMyTextTemplates } from "@/hooks/use-my-text-templates";
 import { useMyProfile } from "@/hooks/use-my-profile";
-import { smsUrl } from "@/lib/leads";
+import { useQuoLinks } from "@/hooks/use-quo-links";
 import { cn } from "@/lib/utils";
 
 /** What a text log save came back with ("ok" saved, "queued" waiting to send). */
@@ -20,7 +20,8 @@ type PickerLead = { name?: string; contactName?: string; serviceType?: string; a
 
 /**
  * The Text button's starters, filled in for this lead: copy one to paste
- * anywhere, or open it in the phone's Messages app. Nothing sends from here.
+ * anywhere, or open it in the phone's Messages app (the Quo app, from the
+ * FiberNorth sales line, once that is set up). Nothing sends from here.
  * Using one (Copy or Send in Messages) asks "Are you sure?" before it's
  * logged on the lead, and the picker stays open either way. Each text can
  * be edited first, and "Save as my default" keeps the edit (with this lead's
@@ -195,6 +196,7 @@ function StarterCard({
   // Follows the saved version until the user types here.
   const [draft, setDraft] = useState<string | null>(null);
   const body = draft ?? mine;
+  const { quo, textUrl } = useQuoLinks();
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState("");
 
@@ -237,11 +239,11 @@ function StarterCard({
         </button>
         {phone && (
           <a
-            href={smsUrl(phone, body)}
+            href={textUrl(phone, body)}
             onClick={() => onSend(body)}
             className="flex-1 h-10 rounded-md border border-primary/50 text-primary text-sm font-medium inline-flex items-center justify-center gap-2"
           >
-            <MessageSquare className="h-4 w-4" /> Send in Messages
+            <MessageSquare className="h-4 w-4" /> {quo ? "Send in Quo" : "Send in Messages"}
           </a>
         )}
       </div>

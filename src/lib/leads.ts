@@ -130,11 +130,13 @@ export interface LeadActivity {
   text: string;
   /**
    * Where the entry came from when not typed in the CRM ("sheet" = the firm's
-   * Notes column, "gmail" = read from bill@'s inbox by the reply check).
+   * Notes column, "gmail" = read from bill@'s inbox by the reply check,
+   * "quo" = a text or call to the Quo sales line, from Quo's webhook).
    */
-  via?: "sheet" | "voice" | "gmail" | "jarvis";
+  via?: "sheet" | "voice" | "gmail" | "jarvis" | "quo";
   /**
-   * "in" = the person reached us (an email reply read from Gmail). An inbound
+   * "in" = the person reached us (an email reply read from Gmail, a text or
+   * call to the Quo sales line). An inbound
    * line counts as them responding: a conversation, not our outreach.
    */
   dir?: "in";
@@ -240,10 +242,11 @@ export function formatLogForSheet(a: LeadActivity): string {
   if (a.via === "sheet") return a.text;
   const [, m, d] = localDateOf(a.ts).split("-").map(Number);
   const md = `${m}/${d}`;
-  // Gmail reply lines already say "Replied by email: ...". A message from
+  // Gmail reply lines already say "Replied by email: ...", Quo lines "Texted
+  // us: ..." / "Called us ...". A message from
   // them typed in by hand says who it came from.
   const kind =
-    a.type === "note" || a.type === "walk_booked" || (isInbound(a) && a.via === "gmail")
+    a.type === "note" || a.type === "walk_booked" || (isInbound(a) && (a.via === "gmail" || a.via === "quo"))
       ? ""
       : isInbound(a)
         ? `${a.type[0].toUpperCase()}${a.type.slice(1)} from them: `

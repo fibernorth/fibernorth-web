@@ -89,6 +89,7 @@ export const LEAD_SOURCES = [
   "meta-ads",
   "website",
   "google-ads",
+  "tiktok-ads",
   "campground-letter",
   "contractor-letter",
   "referral",
@@ -101,6 +102,7 @@ export const SOURCE_LABELS: Record<LeadSource, string> = {
   "meta-ads": "Meta ads",
   website: "Website",
   "google-ads": "Google ads",
+  "tiktok-ads": "TikTok ads",
   "campground-letter": "Campground letter",
   "contractor-letter": "Contractor letter",
   referral: "Referral",
@@ -437,8 +439,12 @@ export interface Lead {
   sheetSeen?: Partial<Record<string, string>>;
   /** A Meta ads lead whose row is no longer on the marketing sheet. */
   sheetMissing?: boolean;
+  /** Ad campaign the lead came from (an ad lead form: Meta name or Google id). */
+  campaign?: string;
   adSet?: string;
   creative?: string;
+  /** Ad platform's lead form id (Meta / Google lead forms). */
+  adFormId?: string;
   isOwner?: string;
   /** City from the ad form (lead sheet column "City"). */
   city?: string;

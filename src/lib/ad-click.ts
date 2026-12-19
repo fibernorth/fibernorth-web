@@ -1,5 +1,5 @@
-// Ad click attribution (Bill, Dec 2026): every lead that came from a Google
-// or Meta ad click is tagged with that source in the CRM, so the Leads page
+// Ad click attribution (Bill, Dec 2026): every lead that came from a Google,
+// Meta or TikTok ad click is tagged with that source in the CRM, so the Leads page
 // and the cost-per-lead numbers show where real leads came from.
 //
 // The browser keeps the click IDs from the landing URL for 90 days (the same
@@ -14,6 +14,8 @@ export interface AdClick {
   gbraid?: string;
   wbraid?: string;
   fbclid?: string;
+  /** TikTok ad click id. */
+  ttclid?: string;
   utmSource?: string;
   utmMedium?: string;
   utmCampaign?: string;
@@ -28,6 +30,7 @@ const PARAMS: [keyof AdClick, string][] = [
   ["gbraid", "gbraid"],
   ["wbraid", "wbraid"],
   ["fbclid", "fbclid"],
+  ["ttclid", "ttclid"],
   ["utmSource", "utm_source"],
   ["utmMedium", "utm_medium"],
   ["utmCampaign", "utm_campaign"],
@@ -78,6 +81,8 @@ export function sourceFromAdClick(click: AdClick | null | undefined): LeadSource
   const medium = (click.utmMedium || "").toLowerCase();
   const paid = ["cpc", "ppc", "paid", "paidsearch", "paid_search", "paid-social", "paid_social", "paidsocial"].includes(medium);
   if (src === "google" && paid) return "google-ads";
+  if (click.ttclid) return "tiktok-ads";
+  if (src === "tiktok" && (paid || !medium)) return "tiktok-ads";
   if (click.fbclid) return "meta-ads";
   if (["facebook", "fb", "instagram", "ig", "meta"].includes(src) && paid) return "meta-ads";
   return null;

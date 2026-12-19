@@ -21,6 +21,8 @@ import { spamReason } from "@/lib/spam-check";
 import { verifyTurnstile } from "@/lib/turnstile";
 import { sourceFromAdClick, type AdClick } from "@/lib/ad-click";
 import { SOURCE_LABELS } from "@/lib/leads";
+import { ownerForNewLead } from "@/lib/ad-lead-intake";
+import { loadAdLeadSettings } from "@/services/ad-lead-intake";
 
 // Site plans / prints homeowners attach to a quote. Kept tight: common photo
 // formats plus PDF, 10MB decoded.
@@ -144,6 +146,7 @@ const quoteSchema = z.object({
       gbraid: z.string().trim().max(300).optional(),
       wbraid: z.string().trim().max(300).optional(),
       fbclid: z.string().trim().max(300).optional(),
+      ttclid: z.string().trim().max(300).optional(),
       utmSource: z.string().trim().max(300).optional(),
       utmMedium: z.string().trim().max(300).optional(),
       utmCampaign: z.string().trim().max(300).optional(),
@@ -297,6 +300,8 @@ export async function POST(request: Request) {
     // never points at a lead that was never saved. Awaited: on serverless
     // hosting anything still running after the response can be dropped.
     const leadRef = existing ? existing.ref : db.collection("leads").doc();
+    // Who a brand-new lead goes to (Settings -> Ad lead forms; blank = Maddy).
+    const owner = existing ? "" : ownerForNewLead((await loadAdLeadSettings(db).catch(() => null))?.defaultOwner);
     const quoteRef = db.collection("quoteRequests").doc();
     const batch = db.batch();
     batch.set(quoteRef, {
@@ -364,6 +369,7 @@ export async function POST(request: Request) {
       // ads) so the Leads page and cost per lead show where it came from.
       source: adSource ?? "website",
       ...adFields,
+      ...(owner ? { owner } : {}),
       externalId: `quote:${quoteRef.id}`,
       quoteId: quoteRef.id,
       sourceNotes: description || "",

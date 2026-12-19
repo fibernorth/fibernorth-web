@@ -133,6 +133,9 @@ service cloud.firestore {
     // Gmail messages already logged as lead replies (doc id = Gmail message
     // id). Server only (src/services/gmail-replies.ts).
     match /gmailSeen/{id} { allow read, write: if false; }
+    // Quo webhook deliveries already handled (doc id = webhook-id). Server
+    // only (src/services/quo-webhook.ts).
+    match /quoSeen/{id} { allow read, write: if false; }
 
     // Change log: written only by the server (src/services/audit.ts), in the
     // same commit as the change it records. Owners may read it.

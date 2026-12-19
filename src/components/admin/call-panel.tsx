@@ -6,6 +6,7 @@ import { fillText, LEAD_VM_SCRIPTS, toTextTemplate, type TemplateExtras } from "
 import { useMyTextTemplates } from "@/hooks/use-my-text-templates";
 import { useMyProfile } from "@/hooks/use-my-profile";
 import { cn } from "@/lib/utils";
+import { useQuoLinks } from "@/hooks/use-quo-links";
 
 type CallLead = { name?: string; contactName?: string; serviceType?: string; address?: string; source?: string; phone?: string };
 type SaveResult = "ok" | "queued" | "error";
@@ -47,6 +48,7 @@ export function CallPanel({
   const { me } = useMyProfile();
   const fillExtras = { ...extras, me };
   const [dialer] = useState(canDial);
+  const { callUrl } = useQuoLinks();
   const phone = lead.phone || "";
   const who = (lead.contactName || lead.name || "").trim();
 
@@ -176,7 +178,7 @@ export function CallPanel({
         {/* 2. Call */}
         <div className="flex gap-2">
           {dialer && phone ? (
-            <a href={`tel:${phone.replace(/[^\d+]/g, "")}`} onClick={() => setStarted(true)} className={callBtn}>
+            <a href={callUrl(phone)} onClick={() => setStarted(true)} className={callBtn}>
               <Phone className="h-5 w-5" /> Call
             </a>
           ) : (

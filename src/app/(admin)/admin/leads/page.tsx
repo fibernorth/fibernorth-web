@@ -197,7 +197,8 @@ function LeadsInner() {
   );
   // Team members, for the Owner picker (names only; read fails quietly).
   const team = useFirestoreCollection<{ name?: string; email?: string }>("adminUsers");
-  const teamNames = useMemo(() => ownerChoices(team.data || []), [team.data]);
+  // The signed-in person is always a choice, even if their profile has no name.
+  const teamNames = useMemo(() => ownerChoices([...(team.data || []), meForOwner]), [team.data, meForOwner]);
   // Public settings doc: the Google review link for the review-ask starters.
   const settings = useFirestoreDocument<{ googleReviewUrl?: string }>("siteSettings/general");
   const reviewUrl = (settings.data?.googleReviewUrl || "").trim();

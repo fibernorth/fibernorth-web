@@ -31,6 +31,15 @@ describe("sourceFromAdClick", () => {
     expect(sourceFromAdClick({ utmSource: "facebook", utmMedium: "paid" })).toBe("meta-ads");
   });
 
+  it("tags TikTok ad clicks", () => {
+    expect(sourceFromAdClick({ ttclid: "x" })).toBe("tiktok-ads");
+    expect(sourceFromAdClick({ utmSource: "tiktok", utmMedium: "paid" })).toBe("tiktok-ads");
+    expect(sourceFromAdClick({ utmSource: "tiktok" })).toBe("tiktok-ads");
+    // A post on FiberNorth's own TikTok profile isn't an ad.
+    expect(sourceFromAdClick({ utmSource: "tiktok", utmMedium: "social" })).toBeNull();
+    expect(adClickFromSearch("?ttclid=abc")?.ttclid).toBe("abc");
+  });
+
   it("leaves everything else as a plain website lead", () => {
     expect(sourceFromAdClick(undefined)).toBeNull();
     expect(sourceFromAdClick({ utmSource: "google", utmMedium: "organic" })).toBeNull();

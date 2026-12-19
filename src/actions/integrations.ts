@@ -34,6 +34,22 @@ export interface IntegrationStatus {
   anthropic: { apiKey: SecretHint };
   /** Claude's daily bid scan posting to the Bid Board. */
   bidFeed: { secret: SecretHint; lastImportAt: string; created: number; updated: number };
+  /** Meta and Google Ads lead forms straight into the CRM (/api/leads/meta, /api/leads/google). */
+  adLeads: {
+    googleKey: SecretHint;
+    metaVerifyToken: SecretHint;
+    metaAppSecret: SecretHint;
+    metaPageToken: SecretHint;
+    /** Who new leads go to; blank means Maddy. */
+    defaultOwner: string;
+    metaLastLeadAt: string;
+    metaLastError: string;
+    metaLastErrorAt: string;
+    googleLastLeadAt: string;
+    googleLastTestAt: string;
+    googleLastError: string;
+    googleLastErrorAt: string;
+  };
   /** Jarvis (scheduled Claude assistant) logging leads through /api/leads/feed. */
   jarvisFeed: { secret: SecretHint; lastImportAt: string; created: number; updated: number };
   googleCalendar: {
@@ -98,9 +114,9 @@ export async function getIntegrationStatus(authToken: string): Promise<Integrati
       .doc(id)
       .get()
       .then((snap) => (snap.data() ?? {}) as Record<string, unknown>);
-  const [[boreOn, leadsSync, anthropic, cal, bidFeed, qbo, gmail, jarvisFeed], calStatus, syncStatus, bidStatus, qboStatus, gmailStatus, jarvisStatus] = await Promise.all([
+  const [[boreOn, leadsSync, anthropic, cal, bidFeed, qbo, gmail, jarvisFeed, adLeads], calStatus, syncStatus, bidStatus, qboStatus, gmailStatus, jarvisStatus, adStatus] = await Promise.all([
     Promise.all(
-      ["boreOn", "leadsSync", "anthropic", "googleCalendar", "bidFeed", "quickbooks", "gmail", "jarvisFeed"].map(async (id) => {
+      ["boreOn", "leadsSync", "anthropic", "googleCalendar", "bidFeed", "quickbooks", "gmail", "jarvisFeed", "adLeads"].map(async (id) => {
         const snap = await col.doc(id).get();
         return (snap.data() ?? {}) as Record<string, unknown>;
       })
@@ -111,6 +127,7 @@ export async function getIntegrationStatus(authToken: string): Promise<Integrati
     statusDoc("quickbooks"),
     statusDoc("gmail"),
     statusDoc("jarvisFeed"),
+    statusDoc("adLeads"),
   ]);
   const num = (v: unknown) => (typeof v === "number" ? v : 0);
 
@@ -156,6 +173,20 @@ export async function getIntegrationStatus(authToken: string): Promise<Integrati
       lastImportAt: str(jarvisStatus.lastImportAt),
       created: num(jarvisStatus.created),
       updated: num(jarvisStatus.updated),
+    },
+    adLeads: {
+      googleKey: hint(adLeads.googleKey),
+      metaVerifyToken: hint(adLeads.metaVerifyToken),
+      metaAppSecret: hint(adLeads.metaAppSecret),
+      metaPageToken: hint(adLeads.metaPageToken),
+      defaultOwner: str(adLeads.defaultOwner),
+      metaLastLeadAt: str(adStatus.metaLastLeadAt),
+      metaLastError: str(adStatus.metaLastError),
+      metaLastErrorAt: str(adStatus.metaLastErrorAt),
+      googleLastLeadAt: str(adStatus.googleLastLeadAt),
+      googleLastTestAt: str(adStatus.googleLastTestAt),
+      googleLastError: str(adStatus.googleLastError),
+      googleLastErrorAt: str(adStatus.googleLastErrorAt),
     },
     googleCalendar: {
       clientId: str(cal.clientId),

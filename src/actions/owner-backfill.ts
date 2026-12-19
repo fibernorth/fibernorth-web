@@ -33,7 +33,7 @@ export async function previewOwnerBackfill(owner: string, authToken: string): Pr
   const store = getFirestore(initializeAdminApp());
   const [team, leadSnap] = await Promise.all([
     store.collection("adminUsers").get(),
-    store.collection("leads").select("name", "stage", "jobDoneAt", "isAccount", "owner").get(),
+    store.collection("leads").select("name", "stage", "jobDoneAt", "isAccount", "private", "owner").get(),
   ]);
   const choices = ownerChoices(team.docs.map((d) => d.data() as { name?: string; email?: string }));
   if (!choices.some((c) => c.toLowerCase() === who.toLowerCase())) {

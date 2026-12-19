@@ -9,6 +9,7 @@ describe("planOwnerBackfill", () => {
     { id: "d", name: "Done job", stage: "won", jobDoneAt: "2026-11-01" },
     { id: "e", name: "Account", stage: "new", isAccount: true },
     { id: "f", name: "Nurture", stage: "nurture", owner: "  " },
+    { id: "g", name: "Just mine", stage: "quoted", private: true },
   ];
 
   it("picks only open leads with no owner", () => {

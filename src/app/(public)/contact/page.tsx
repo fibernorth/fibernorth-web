@@ -2,9 +2,9 @@ import { Metadata } from "next";
 import { QuoteForm } from "@/components/quote/quote-form";
 
 export const metadata: Metadata = {
-  title: "Free Boring Quote, Traverse City MI",
+  title: "Ask About Your Boring Project, Traverse City MI",
   description:
-    "Get a free estimate for directional drilling and trenchless installations in Northern Michigan. Call (231) 264-0757 or fill out our quote form.",
+    "Thinking about directional boring in Northern Michigan? Tell us a little about your project and we'll call you to talk it through. No obligation. Call (231) 264-0757.",
 };
 
 export default function ContactPage() {
@@ -13,12 +13,13 @@ export default function ContactPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <h1 className="text-4xl sm:text-5xl font-black tracking-tight">
-            Get a <span className="text-primary">Free Quote</span>
+            Ask About <span className="text-primary">Your Project</span>
           </h1>
           <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-            Tell us where the line needs to go and we&apos;ll get you a price.
-            Most jobs are bored within a week of the go-ahead, and a typical bore up to 150 ft
-            runs about $3,000, done in a day or less.
+            No quote forms and no pressure. Tell us a little about what you need,
+            and someone from our office will call you to talk it through. Boring
+            often costs less than people expect, and it leaves your driveway,
+            lawn, and trees alone.
           </p>
           <p className="mt-3 text-sm text-muted-foreground">
             Prefer to talk it through?{" "}

@@ -104,7 +104,7 @@ export default async function TestimonialsPage() {
             href="/contact"
             className="inline-block px-8 py-3 bg-primary text-primary-foreground font-semibold rounded-md hover:bg-primary/90 transition-colors"
           >
-            Get a Free Quote
+            Ask About Your Project
           </Link>
         </div>
       </div>

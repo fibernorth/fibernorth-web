@@ -149,7 +149,7 @@ export default function AdminPagesPage() {
               </div>
               <div className="space-y-1.5">
                 <label className="text-sm font-medium">CTA Button Text</label>
-                <input value={formData.ctaText || ""} onChange={(e) => updateField("ctaText", e.target.value)} className="w-full px-3 py-2 bg-muted border border-border rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Get a Free Quote" />
+                <input value={formData.ctaText || ""} onChange={(e) => updateField("ctaText", e.target.value)} className="w-full px-3 py-2 bg-muted border border-border rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Ask About Your Project" />
               </div>
             </>
           )}

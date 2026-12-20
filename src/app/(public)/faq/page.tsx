@@ -26,7 +26,7 @@ const faqs = [
       "An open trench might quote cheap, but once you add obstacle detours, driveway cuts, sprinkler repairs, backfill, topsoil, and seed, a 100-foot trench realistically lands between $2,300 and $6,000. Then you water dirt all summer.",
       "Every property is different, which is why estimates are free.",
     ],
-    cta: "Get a free quote for your run",
+    cta: "Ask about your run",
   },
   {
     id: "depth",
@@ -176,7 +176,7 @@ export default function FaqPage() {
               href="/contact"
               className="inline-block px-8 py-3 bg-primary text-primary-foreground font-semibold rounded-md hover:bg-primary/90 transition-colors"
             >
-              Get a Free Quote
+              Ask About Your Project
             </Link>
             <a
               href="tel:+12312640757"

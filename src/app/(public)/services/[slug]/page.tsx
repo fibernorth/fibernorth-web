@@ -117,7 +117,7 @@ export default async function ServiceDetailPage({
               href="/contact"
               className="px-8 py-3 bg-primary text-primary-foreground font-semibold rounded-lg hover:bg-primary/90 transition-colors text-center"
             >
-              Get a Free Quote
+              Ask About Your Project
             </Link>
             <a
               href={`tel:+1${COMPANY.phone.replace(/[^0-9]/g, "")}`}
@@ -244,7 +244,7 @@ export default async function ServiceDetailPage({
               href="/contact"
               className="px-8 py-3 bg-primary text-primary-foreground font-semibold rounded-lg hover:bg-primary/90 transition-colors text-center"
             >
-              Request a Free Quote
+              Ask About Your Project
             </Link>
             <a
               href={`tel:+1${COMPANY.phone.replace(/[^0-9]/g, "")}`}

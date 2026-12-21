@@ -380,6 +380,19 @@ describe("the sheet is the master list of ad leads", () => {
     expect(back.sheetMissing).toBe(false);
   });
 
+  it("never flags a Meta lead that came in through our website form", async () => {
+    await sync(people);
+    await db.collection("leads").doc("web1").set({
+      name: "Web Lead", phone: "231-555-0999", email: "web@example.com", source: "meta-ads",
+      externalId: "quote:q1", stage: "new", activity: [], createdAt: "2026-09-20T17:00:00.000Z",
+    });
+    await sync(people);
+    const web = leads().find((l) => l.name === "Web Lead");
+    expect(web.sheetMissing).toBeFalsy();
+    expect(web.activity).toHaveLength(0);
+    expect(db.all("integrationStatus")[0]).toMatchObject({ matched: 10, missingCount: 0 });
+  });
+
   it("doesn't flag anything when most rows are missing (a partial send)", async () => {
     await sync(people);
     await sync(people.slice(0, 2));

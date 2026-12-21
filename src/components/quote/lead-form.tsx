@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { CheckCircle, Loader2 } from "lucide-react";
 import { sendGAEvent } from "@next/third-parties/google";
 import { ttqTrack } from "@/lib/tiktok";
+import { fbqTrack } from "@/lib/meta-pixel";
 import { COMPANY } from "@/lib/constants";
 import { readAdClick } from "@/lib/ad-click";
 
@@ -107,11 +108,12 @@ export function LeadForm({ config }: { config: LeadFormConfig }) {
 
       if (res.ok) {
         setSubmitted(true);
-        // Count a lead (Google Ads / TikTok conversion) only when the server
+        // Count a lead (Google Ads / TikTok / Meta conversion) only when the server
         // actually saved one; blocked spam gets the same "thanks" screen.
         const data = (await res.json().catch(() => ({}))) as { lead?: boolean };
         if (data.lead === true) {
           ttqTrack("SubmitForm", { content_name: config.gaForm });
+          fbqTrack("Lead", { content_name: config.gaForm });
           sendGAEvent("event", "generate_lead", {
             form: config.gaForm,
             service_type: config.serviceType,

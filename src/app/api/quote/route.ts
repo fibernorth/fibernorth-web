@@ -438,7 +438,7 @@ export async function POST(request: Request) {
     });
 
     // lead: true tells the form a real lead was saved, so it counts the
-    // Google Ads / TikTok conversion. Blocked spam above gets success only.
+    // Google Ads / TikTok / Meta conversion. Blocked spam above gets success only.
     return NextResponse.json({ success: true, lead: true });
   } catch (error) {
     console.error("Quote submission error:", error);

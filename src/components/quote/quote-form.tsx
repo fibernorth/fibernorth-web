@@ -115,11 +115,11 @@ export function QuoteForm() {
         const data = (await res.json().catch(() => ({}))) as { lead?: boolean };
         if (data.lead === true) {
           ttqTrack("SubmitForm", { content_name: "quote_request" });
-          fbqTrack("Lead", { content_name: "quote_request" });
           sendGAEvent("event", "generate_lead", {
             form: "quote_request",
             service_type: formData.serviceType || "unspecified",
           });
+          fbqTrack("Lead", { content_name: "quote_request" });
         }
       } else {
         // A token works once; get a fresh one for the next try.

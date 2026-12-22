@@ -18,6 +18,7 @@ import { useIsOwner } from "@/hooks/use-is-owner";
 import { visibleLeads } from "@/lib/roles";
 import { LEAD_EMAIL_TEMPLATES, fillTemplate } from "@/lib/lead-email-templates";
 import { LeadQuotes } from "@/components/admin/lead-quotes";
+import { LeadDrawing } from "@/components/admin/lead-drawing";
 import { ContractorsView } from "@/components/admin/contractors-view";
 import {
   JobDone,
@@ -466,7 +467,7 @@ function LeadsInner() {
       .filter(
         (l) =>
           !needle ||
-          [l.name, l.phone, l.email, l.address, l.serviceType, l.contactName, l.sourceNotes, l.notes]
+          [l.name, l.phone, l.email, l.address, l.serviceType, l.contactName, l.sourceNotes, l.siteDetails, l.notes]
             .join(" ")
             .toLowerCase()
             .includes(needle) ||
@@ -1618,6 +1619,11 @@ function LeadCard({
                 Unsent{unsent > 1 ? ` (${unsent})` : ""}
               </span>
             )}
+            {(lead.siteDrawing || (lead.sitePhotos && lead.sitePhotos.length > 0)) && (
+              <span className="text-xs px-2 py-0.5 rounded-full bg-primary/10 text-primary" title="They drew a map or attached a photo on the website">
+                Has drawing
+              </span>
+            )}
             {lead.sheetMissing && (
               <span
                 className="text-xs px-2 py-0.5 rounded-full bg-destructive/15 text-destructive"
@@ -2056,6 +2062,8 @@ function LeadCard({
               </div>
             </div>
           )}
+
+          <LeadDrawing lead={lead} />
 
           <LeadQuotes lead={lead} />
 

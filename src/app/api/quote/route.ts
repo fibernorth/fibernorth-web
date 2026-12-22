@@ -4,7 +4,8 @@ import { rateLimit } from "@/lib/rate-limit";
 import { contentMatchesType } from "@/lib/file-sniff";
 import { todayISO, type Lead } from "@/lib/leads";
 import { matchLeadForWebsiteQuote } from "@/lib/quote-links";
-import { leadQuoteRollup, type QuoteForRollup } from "@/lib/proposal";
+import { interestActivityText, interestDrawingFields } from "@/lib/interest-form";
+import type { MapAnnotation } from "@/lib/types";
 import { randomUUID } from "crypto";
 import { initializeAdminApp } from "@/services/firebase-admin";
 import { FieldValue, getFirestore } from "firebase-admin/firestore";
@@ -117,7 +118,14 @@ const mapAnnotationSchema = z
 const quoteSchema = z.object({
   name: z.string().trim().min(1).max(200),
   phone: z.string().trim().min(7).max(40),
-  email: z.string().trim().email().max(200),
+  // Optional on the interest form: a phone number is enough to call them.
+  email: z
+    .string()
+    .trim()
+    .max(200)
+    .optional()
+    .default("")
+    .refine((v) => v === "" || z.string().email().safeParse(v).success),
   address: z.string().trim().min(1).max(400),
   serviceType: z.string().trim().max(100).optional().default(""),
   description: z.string().trim().max(5000).optional().default(""),
@@ -228,7 +236,6 @@ export async function POST(request: Request) {
       description,
       urgency,
       mapAnnotation,
-      howHeard,
       soilType,
       attachment,
     } = parsed.data;
@@ -279,11 +286,13 @@ export async function POST(request: Request) {
     const db = getFirestore(adminApp);
 
     const createdAt = new Date().toISOString();
+    // The interest form makes a lead, never a quote: the office calls first
+    // and starts a quote from the lead later (createQuoteForLead copies the
+    // drawing and photo onto that first quote).
     // Someone already in the pipeline (a Meta ads lead, a past customer) with
-    // the same phone or email: the request goes on their lead instead of
-    // making a second one. Only a single clear match; a contractor account
-    // or several matches make a new lead (the Leads page offers a merge).
-    // Either way the quote is written with its leadId, so it is never loose.
+    // the same phone or email: the form goes on their lead instead of making
+    // a second one. Only a single clear match; a contractor account or
+    // several matches make a new lead (the Leads page offers a merge).
     const existing = await (async () => {
       try {
         const snap = await db.collection("leads").select("phone", "email", "isAccount", "parentLeadId", "stage", "name", "private").get();
@@ -296,100 +305,70 @@ export async function POST(request: Request) {
         return null;
       }
     })();
-    // The quote and its lead are written together in one batch, so a quote
-    // never points at a lead that was never saved. Awaited: on serverless
-    // hosting anything still running after the response can be dropped.
     const leadRef = existing ? existing.ref : db.collection("leads").doc();
     // Who a brand-new lead goes to (Settings -> Ad lead forms; blank = Maddy).
     const owner = existing ? "" : ownerForNewLead((await loadAdLeadSettings(db).catch(() => null))?.defaultOwner);
-    const quoteRef = db.collection("quoteRequests").doc();
-    const batch = db.batch();
-    batch.set(quoteRef, {
-      leadId: leadRef.id,
-      // A "Just mine" lead's quotes are hidden from non-owners too.
-      ...(existing?.isPrivate ? { leadPrivate: true } : {}),
-      origin: "website",
-      estimateStatus: "draft",
-      version: 0,
-      name,
-      phone,
-      email,
-      address,
-      serviceType: serviceType || "",
-      description: description || "",
-      urgency: urgency || "flexible",
-      mapAnnotation: mapAnnotation || null,
-      mapImageUrl: "",
-      propertyPhotos: attachmentUrl ? [attachmentUrl] : [],
-      howHeard: howHeard || "",
-      soilType: soilType || "",
-      status: "new",
-      notes: "",
-      ...adFields,
-      createdAt,
+    const drawing = interestDrawingFields({
+      mapAnnotation: (mapAnnotation as MapAnnotation | null | undefined) ?? null,
+      photoUrl: attachmentUrl,
+      at: createdAt,
     });
-    // "Website" or "Website (Google ads)" for the activity line and alerts.
+    const drawingFields = {
+      ...(drawing.siteDrawing ? { siteDrawing: drawing.siteDrawing, siteDrawingAt: drawing.siteDrawingAt } : {}),
+    };
+    const activityText = interestActivityText({
+      viaLabel: adSource ? SOURCE_LABELS[adSource] : "",
+      drew: !!drawing.siteDrawing,
+      photo: !!drawing.photo,
+      description,
+      matchedBy: existing?.by,
+    });
+    // "Website" or "Website (Google ads)" for the alerts.
     const fromLabel = adSource ? `Website (${SOURCE_LABELS[adSource]})` : "Website";
     if (existing) {
-      const prior = await db.collection("quoteRequests").where("leadId", "==", leadRef.id).get();
-      const quotes: QuoteForRollup[] = [
-        ...prior.docs.map((d) => ({ id: d.id, ...(d.data() as object) }) as QuoteForRollup),
-        { id: quoteRef.id, estimateStatus: "draft", version: 0, createdAt } as QuoteForRollup,
-      ];
-      const roll = leadQuoteRollup(quotes, todayISO(new Date(createdAt)));
       const closed = existing.stage === "lost" || existing.stage === "not_a_lead";
-      batch.update(leadRef, {
+      await leadRef.update({
         ...(closed ? { stage: "new", disqualifyReason: "", disqualifiedAt: "" } : {}),
-        nextAction: "Call back (new website quote)",
+        nextAction: "Call back (new interest form)",
         nextActionAt: todayISO(new Date(createdAt)),
         nextActionAuto: false,
-        quoteCount: roll.quoteCount,
-        ...(roll.quote ? { quoteId: roll.quoteId, quote: roll.quote } : {}),
-        externalIds: FieldValue.arrayUnion(`quote:${quoteRef.id}`),
+        ...drawingFields,
+        ...(drawing.photo ? { sitePhotos: FieldValue.arrayUnion(drawing.photo) } : {}),
         activity: FieldValue.arrayUnion(
-          {
-            ts: createdAt,
-            type: "system",
-            text: `Quote request from the website${adSource ? ` via ${SOURCE_LABELS[adSource]}` : ""} (same ${existing.by} as this lead)${description ? `: ${description.slice(0, 300)}` : ""}`,
-          },
-          ...(closed ? [{ ts: createdAt, type: "system", text: "Reopened by a new website quote request" }] : [])
+          { ts: createdAt, type: "system", text: activityText },
+          ...(closed ? [{ ts: createdAt, type: "system", text: "Reopened by a new interest form from the website" }] : [])
         ),
         updatedAt: createdAt,
       });
-    } else
-    // Every quote is also a lead in the pipeline so follow-up has one home.
-    // The quote keeps the map and workbench; the lead tracks the person.
-    batch.set(leadRef, {
-      name,
-      phone,
-      email,
-      address,
-      serviceType: serviceType || "",
-      // A lead from an ad click is filed under that ad (Google ads / Meta
-      // ads) so the Leads page and cost per lead show where it came from.
-      source: adSource ?? "website",
-      ...adFields,
-      ...(owner ? { owner } : {}),
-      externalId: `quote:${quoteRef.id}`,
-      quoteId: quoteRef.id,
-      sourceNotes: description || "",
-      leadAt: createdAt,
-      stage: "new",
-      nextAction: "Call back",
-      nextActionAt: todayISO(new Date(createdAt)),
-      notes: "",
-      activity: [
-        {
-          ts: createdAt,
-          type: "system",
-          text: `Quote request from the website${adSource ? ` via ${SOURCE_LABELS[adSource]}` : ""}`,
-        },
-      ],
-      touched: false,
-      createdAt,
-      updatedAt: createdAt,
-    });
-    await batch.commit();
+    } else {
+      await leadRef.set({
+        name,
+        phone,
+        email,
+        address,
+        serviceType: serviceType || "",
+        // A lead from an ad click is filed under that ad (Google ads / Meta
+        // ads / TikTok ads) so the Leads page and cost per lead show where it
+        // came from.
+        source: adSource ?? "website",
+        ...adFields,
+        ...(owner ? { owner } : {}),
+        externalId: `web:${leadRef.id}`,
+        // What they typed shows on the lead as "Where it goes / what's in the way".
+        ...(description ? { siteDetails: description } : {}),
+        ...drawingFields,
+        ...(drawing.photo ? { sitePhotos: [drawing.photo] } : {}),
+        notes: "",
+        leadAt: createdAt,
+        stage: "new",
+        nextAction: "Call back",
+        nextActionAt: todayISO(new Date(createdAt)),
+        activity: [{ ts: createdAt, type: "system", text: activityText }],
+        touched: false,
+        createdAt,
+        updatedAt: createdAt,
+      });
+    }
 
     // Notifications: all awaited together. One failing doesn't stop the
     // others or fail the customer's request.
@@ -404,6 +383,7 @@ export async function POST(request: Request) {
         attachmentUrl,
         mapAnnotation,
         soilType,
+        leadId: leadRef.id,
       }),
       sendQuoteSlack({
         name,
@@ -416,6 +396,7 @@ export async function POST(request: Request) {
         attachmentUrl,
         soilType,
         mapAnnotation,
+        leadId: leadRef.id,
       }),
       sendQuoteSMS({ name, phone, serviceType }),
       // Each rep: email, and a text when Twilio is set up ("call within the
@@ -434,14 +415,14 @@ export async function POST(request: Request) {
       ),
     ]);
     notices.forEach((n, i) => {
-      if (n.status === "rejected") console.error(`Quote notice ${["email", "slack", "sms", "alert"][i]} failed:`, n.reason);
+      if (n.status === "rejected") console.error(`Interest form notice ${["email", "slack", "sms", "alert"][i]} failed:`, n.reason);
     });
 
     // lead: true tells the form a real lead was saved, so it counts the
     // Google Ads / TikTok / Meta conversion. Blocked spam above gets success only.
     return NextResponse.json({ success: true, lead: true });
   } catch (error) {
-    console.error("Quote submission error:", error);
-    return NextResponse.json({ error: "Failed to submit quote" }, { status: 500 });
+    console.error("Interest form error:", error);
+    return NextResponse.json({ error: "Failed to send the form" }, { status: 500 });
   }
 }

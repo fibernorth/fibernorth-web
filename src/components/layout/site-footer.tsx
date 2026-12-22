@@ -21,7 +21,7 @@ export function SiteFooter() {
               href="/contact"
               className="inline-block px-4 py-2 bg-primary text-primary-foreground text-sm font-medium rounded-md hover:bg-primary/90 transition-colors"
             >
-              Get a Free Quote
+              Ask About Your Project
             </Link>
           </div>
 

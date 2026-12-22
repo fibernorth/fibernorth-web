@@ -161,6 +161,8 @@ export async function sendQuoteNotificationEmail(data: {
   attachmentUrl?: string;
   mapAnnotation?: unknown;
   soilType?: string;
+  /** The lead the website interest form landed on. */
+  leadId?: string;
 }) {
   const apiKey = process.env.RESEND_API_KEY;
   const to = await getNotificationRecipients(QUOTE_EMAIL_DEFAULTS);
@@ -170,13 +172,17 @@ export async function sendQuoteNotificationEmail(data: {
     return;
   }
 
-  const subject = `New Quote Request from ${subjectText(data.name)} - ${subjectText(data.serviceType) || "General"}`;
+  const subject = `New website lead (interest form) from ${subjectText(data.name)} - ${subjectText(data.serviceType) || "General"}`;
   const mapSummary = summarizeMapAnnotation(data.mapAnnotation);
+  const adminLink = data.leadId
+    ? `https://fibernorth.com/admin/leads?lead=${encodeURIComponent(data.leadId)}`
+    : "https://fibernorth.com/admin/leads";
   const html = `
-    <h2>New Quote Request</h2>
+    <h2>New website lead (interest form)</h2>
+    <p>They asked us to call before any quote.</p>
     <p><strong>Name:</strong> ${esc(data.name)}</p>
     <p><strong>Phone:</strong> ${esc(data.phone)}</p>
-    <p><strong>Email:</strong> ${esc(data.email)}</p>
+    <p><strong>Email:</strong> ${esc(data.email) || "Not given"}</p>
     <p><strong>Address:</strong> ${esc(data.address)}</p>
     <p><strong>Service:</strong> ${esc(data.serviceType) || "Not specified"}</p>
     <p><strong>Description:</strong> ${esc(data.description) || "None"}</p>
@@ -184,7 +190,7 @@ export async function sendQuoteNotificationEmail(data: {
     ${mapSummary ? `<p><strong>Property map:</strong> ${esc(mapSummary)}</p>` : ""}
     ${data.attachmentUrl ? `<p><strong>Attached plan:</strong> <a href="${esc(data.attachmentUrl)}">View upload</a></p>` : ""}
     <hr />
-    <p><a href="https://fibernorth.com/admin/quotes">View in Admin Panel</a></p>
+    <p><a href="${esc(adminLink)}">Open the lead</a></p>
   `;
 
   try {
@@ -270,6 +276,8 @@ export async function sendQuoteSlack(data: {
   attachmentUrl?: string;
   mapAnnotation?: unknown;
   soilType?: string;
+  /** The lead the website interest form landed on. */
+  leadId?: string;
 }) {
   const webhook =
     process.env.SLACK_QUOTE_WEBHOOK_URL || (await getAdminSetting("quoteSlackWebhook"));
@@ -281,7 +289,7 @@ export async function sendQuoteSlack(data: {
   const line = (label: string, value: string) =>
     value ? `*${label}:* ${slackEsc(value.slice(0, 300))}\n` : "";
   const text =
-    `:hammer_and_wrench: *New quote request*\n` +
+    `:hammer_and_wrench: *New website lead (interest form)*\n` +
     line("Name", data.name) +
     line("Phone", data.phone) +
     line("Email", data.email) +
@@ -292,7 +300,9 @@ export async function sendQuoteSlack(data: {
     line("Ground", soilLabel(data.soilType)) +
     line("Property map", summarizeMapAnnotation(data.mapAnnotation)) +
     (data.attachmentUrl ? `*Attached plan:* ${slackEsc(data.attachmentUrl)}\n` : "") +
-    `<https://fibernorth.com/admin/quotes|Open in admin panel>`;
+    (data.leadId
+      ? `<https://fibernorth.com/admin/leads?lead=${encodeURIComponent(data.leadId)}|Open the lead>`
+      : `<https://fibernorth.com/admin/leads|Open the leads list>`);
 
   try {
     const res = await fetch(webhook, {
@@ -618,7 +628,7 @@ export async function sendQuoteSMS(data: { name: string; phone: string; serviceT
     return;
   }
 
-  const body = `New quote from ${String(data.name).slice(0, 60)} for ${String(data.serviceType || "underground work").slice(0, 60)}. Call: ${String(data.phone).slice(0, 20)}. Check admin panel.`;
+  const body = `New website lead from ${String(data.name).slice(0, 60)} for ${String(data.serviceType || "underground work").slice(0, 60)}. Call: ${String(data.phone).slice(0, 20)}. Check admin panel.`;
 
   try {
     await fetch(

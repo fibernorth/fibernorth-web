@@ -82,7 +82,7 @@ export async function ensureQuoteForLead(leadId: string, authToken: string): Pro
     }
 
     const qRef = store.collection("quoteRequests").doc();
-    const doc = quoteDocForLead(lead, leadId, now);
+    const doc = quoteDocForLead(lead, leadId, now, {}, true);
     tx.set(qRef, doc);
     const activity: LeadActivity = { ts: now, type: "system", text: "Quote started", by: byOf(caller) };
     tx.update(leadRef, {
@@ -100,19 +100,25 @@ function quoteDocForLead(
   lead: Lead,
   leadId: string,
   now: string,
-  site: { address?: string; serviceType?: string; description?: string } = {}
+  site: { address?: string; serviceType?: string; description?: string } = {},
+  /** The lead's first quote: bring over the map and photos from the website form. */
+  withDrawing = false
 ): Omit<QuoteRequest, "id"> {
+  const drawing = withDrawing && lead.siteDrawing ? lead.siteDrawing : null;
+  const leadText = lead.sourceNotes || lead.siteDetails || lead.notes || "";
+  const photos = withDrawing && Array.isArray(lead.sitePhotos) ? lead.sitePhotos.filter((u) => typeof u === "string" && u) : [];
   return {
     name: lead.name || "",
     phone: lead.phone || "",
     email: lead.email || "",
     address: site.address ?? (lead.address || ""),
     serviceType: site.serviceType ?? (lead.serviceType || ""),
-    description: site.description ?? (lead.sourceNotes || lead.notes || ""),
+    // A later site's quote starts blank; the first one carries what they told us.
+    description: withDrawing && !site.description ? leadText : site.description ?? leadText,
     urgency: "flexible",
-    mapAnnotation: null,
+    mapAnnotation: drawing,
     mapImageUrl: "",
-    propertyPhotos: [],
+    propertyPhotos: photos,
     howHeard: lead.source ? String(lead.source) : "",
     status: "contacted",
     notes: "",
@@ -162,7 +168,7 @@ export async function createQuoteForLead(
       address,
       serviceType: (input.serviceType || "").trim().slice(0, 100) || lead.serviceType || "",
       description: (input.description || "").trim().slice(0, 2000),
-    });
+    }, quotes.length === 0);
     tx.set(qRef, doc);
     const activity: LeadActivity = { ts: now, type: "system", text: `Quote started for ${address}`, by: byOf(caller) };
     tx.update(leadRef, {

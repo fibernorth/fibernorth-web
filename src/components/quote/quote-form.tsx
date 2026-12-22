@@ -11,7 +11,7 @@ import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { SERVICES, COMPANY } from "@/lib/constants";
-import { Phone, Mail, MapPin, Clock, Loader2, CheckCircle } from "lucide-react";
+import { Phone, Mail, MapPin, Clock, Loader2, CheckCircle, PenLine } from "lucide-react";
 import type { MapAnnotation } from "@/lib/types";
 
 import { ProjectSummary } from "./project-summary";
@@ -29,10 +29,10 @@ export function QuoteForm() {
     address: "",
     serviceType: "",
     description: "",
-    urgency: "flexible",
-    howHeard: "",
-    soilType: "",
   });
+  // The map and upload are tucked away until someone wants them, so the
+  // form reads as "have someone call me", not a quote request.
+  const [showDrawing, setShowDrawing] = useState(false);
   const [mapAnnotation, setMapAnnotation] = useState<MapAnnotation | null>(null);
   const [attachment, setAttachment] = useState<{
     name: string;
@@ -144,9 +144,11 @@ export function QuoteForm() {
     return (
       <div className="bg-card border border-border rounded-lg p-12 text-center">
         <CheckCircle className="h-12 w-12 text-accent mx-auto mb-4" />
-        <h2 className="text-2xl font-bold mb-2">Got it. We&apos;re on it.</h2>
-        <p className="text-muted-foreground">
-          We&apos;ll look over your job and get back to you within 1 business day.
+        <h2 className="text-2xl font-bold mb-2">Thanks, we got it.</h2>
+        <p className="text-muted-foreground max-w-md mx-auto">
+          Someone from our office will give you a call, usually within 1
+          business day, to hear about your project. There&apos;s no quote to
+          look over and nothing to decide yet.
         </p>
         <p className="text-sm text-muted-foreground mt-4">
           Need something faster? Call us at{" "}
@@ -181,126 +183,109 @@ export function QuoteForm() {
           defaultValue=""
         />
         <div>
-          <h2 className="text-xl font-bold">Tell Us About Your Job</h2>
+          <h2 className="text-xl font-bold">Tell Us a Little About It</h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Takes about a minute. Free estimates, no obligation. So you can
-            plan: a water line up to 150 feet runs about $3,000, and most
-            residential jobs land in that neighborhood.
+            Takes about a minute, and nothing here commits you to anything.
+            We&apos;ll call you to talk it through before anyone works up a price.
           </p>
         </div>
 
         <div className="grid sm:grid-cols-2 gap-5">
           <div className="space-y-1.5">
-            <label className="text-sm font-medium">Name <span className="text-destructive">*</span></label>
-            <input type="text" required value={formData.name} onChange={(e) => updateField("name", e.target.value)} className="w-full px-3 py-2 bg-muted border border-border rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
+            <label className="text-sm font-medium">Your Name <span className="text-destructive">*</span></label>
+            <input type="text" required autoComplete="name" value={formData.name} onChange={(e) => updateField("name", e.target.value)} className="w-full px-3 py-2 bg-muted border border-border rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
           </div>
           <div className="space-y-1.5">
             <label className="text-sm font-medium">Phone <span className="text-destructive">*</span></label>
-            <input type="tel" required value={formData.phone} onChange={(e) => updateField("phone", e.target.value)} className="w-full px-3 py-2 bg-muted border border-border rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
-            <p className="text-xs text-muted-foreground">So we can call you back with your estimate.</p>
+            <input type="tel" required autoComplete="tel" value={formData.phone} onChange={(e) => updateField("phone", e.target.value)} className="w-full px-3 py-2 bg-muted border border-border rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
+            <p className="text-xs text-muted-foreground">So we can call you back.</p>
           </div>
         </div>
 
         <div className="space-y-1.5">
-          <label className="text-sm font-medium">Email <span className="text-destructive">*</span></label>
-          <input type="email" required value={formData.email} onChange={(e) => updateField("email", e.target.value)} placeholder="name@example.com" className="w-full px-3 py-2 bg-muted border border-border rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
+          <label className="text-sm font-medium">Email <span className="text-xs font-normal text-muted-foreground">(optional)</span></label>
+          <input type="email" autoComplete="email" value={formData.email} onChange={(e) => updateField("email", e.target.value)} placeholder="name@example.com" className="w-full px-3 py-2 bg-muted border border-border rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
         </div>
 
         <div className="space-y-1.5">
-          <label className="text-sm font-medium">Property Address / Job Location <span className="text-destructive">*</span></label>
-          <input type="text" required value={formData.address} onChange={(e) => updateField("address", e.target.value)} className="w-full px-3 py-2 bg-muted border border-border rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-primary" placeholder="123 Main St, Traverse City, MI" />
+          <label className="text-sm font-medium">Where&apos;s the Project? <span className="text-destructive">*</span></label>
+          <input type="text" required value={formData.address} onChange={(e) => updateField("address", e.target.value)} className="w-full px-3 py-2 bg-muted border border-border rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Address, or just the town" />
         </div>
 
         <div className="space-y-1.5">
-          <label className="text-sm font-medium">Type of Service</label>
+          <label className="text-sm font-medium">What Needs to Go Underground? <span className="text-xs font-normal text-muted-foreground">(optional)</span></label>
           <select value={formData.serviceType} onChange={(e) => updateField("serviceType", e.target.value)} className="w-full px-3 py-2 bg-muted border border-border rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-primary">
-            <option value="">Select a service...</option>
+            <option value="">Not sure yet</option>
             {SERVICES.map((s) => <option key={s.slug} value={s.slug}>{s.name}</option>)}
-            <option value="other">Other / Not Sure</option>
+            <option value="other">Something else</option>
           </select>
         </div>
 
         <div className="space-y-1.5">
-          <label className="text-sm font-medium">Describe Your Project</label>
-          <textarea rows={3} value={formData.description} onChange={(e) => updateField("description", e.target.value)} className="w-full px-3 py-2 bg-muted border border-border rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-primary resize-none" placeholder="Where does the line need to go? How far? Any obstacles?" />
+          <label className="text-sm font-medium">Anything We Should Know? <span className="text-xs font-normal text-muted-foreground">(optional)</span></label>
+          <textarea rows={3} value={formData.description} onChange={(e) => updateField("description", e.target.value)} className="w-full px-3 py-2 bg-muted border border-border rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-primary resize-none" placeholder="Like: water line from the well to the house, about 100 feet, under the driveway." />
         </div>
 
-        <div className="grid sm:grid-cols-2 gap-5">
-          <div className="space-y-1.5">
-            <label className="text-sm font-medium">Timeline</label>
-            <select value={formData.urgency} onChange={(e) => updateField("urgency", e.target.value)} className="w-full px-3 py-2 bg-muted border border-border rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-primary">
-              <option value="flexible">Flexible</option>
-              <option value="soon">Within a month</option>
-              <option value="urgent">ASAP</option>
-            </select>
+        {/* Optional: show us on a map or send a photo */}
+        {!showDrawing ? (
+          <button
+            type="button"
+            onClick={() => setShowDrawing(true)}
+            className="w-full text-left rounded-lg border border-dashed border-border p-4 hover:border-primary transition-colors"
+          >
+            <span className="flex items-center gap-2 font-medium text-sm">
+              <PenLine className="h-4 w-4 text-primary" />
+              Want to show us? Sketch it on a map or add a photo
+            </span>
+            <span className="block mt-1 text-xs text-muted-foreground">
+              Totally optional. If you have a minute, it helps us picture the job before we call.
+            </span>
+          </button>
+        ) : (
+          <div className="space-y-4 rounded-lg border border-border p-4">
+            <div className="space-y-2">
+              <label className="text-sm font-medium">Sketch It on the Map (Optional)</label>
+              <p className="text-xs text-muted-foreground">
+                Find your place, draw roughly where the line would go, and mark anything in the way. It doesn&apos;t need to be exact.
+              </p>
+              <MapDrawingTool
+                onAnnotationChange={setMapAnnotation}
+                geocodeAddress={formData.address}
+              />
+              <ProjectSummary annotation={mapAnnotation} soilType="" />
+            </div>
+
+            <div className="space-y-2">
+              <label className="text-sm font-medium">Or Add a Photo or Plan (Optional)</label>
+              <p className="text-xs text-muted-foreground">
+                A phone photo of the yard, a sketch on paper, or a site plan all work. JPG, PNG, or PDF up to 10MB.
+              </p>
+              <input
+                type="file"
+                accept="image/jpeg,image/png,image/webp,image/heic,application/pdf"
+                onChange={(e) => handleFile(e.target.files?.[0])}
+                className="block w-full text-sm text-muted-foreground file:mr-3 file:px-4 file:py-2 file:rounded-md file:border-0 file:bg-primary/10 file:text-primary file:font-medium file:cursor-pointer hover:file:bg-primary/20"
+              />
+              {attachment && (
+                <p className="text-xs text-accent">
+                  Attached: {attachment.name}{" "}
+                  <button
+                    type="button"
+                    onClick={() => handleFile(undefined)}
+                    className="underline text-muted-foreground hover:text-foreground"
+                  >
+                    remove
+                  </button>
+                </p>
+              )}
+              {attachmentError && (
+                <p className="text-xs text-destructive" role="alert">
+                  {attachmentError}
+                </p>
+              )}
+            </div>
           </div>
-          <div className="space-y-1.5">
-            <label className="text-sm font-medium">What&apos;s the ground like, if you know?</label>
-            <select value={formData.soilType} onChange={(e) => updateField("soilType", e.target.value)} className="w-full px-3 py-2 bg-muted border border-border rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-primary">
-              <option value="">Not sure — that&apos;s fine</option>
-              <option value="sand">Sand</option>
-              <option value="sand-gravel">Sand with gravel and stones</option>
-              <option value="loam">Topsoil / regular dirt</option>
-              <option value="clay">Clay</option>
-              <option value="cobble">Lots of rocks or boulders</option>
-              <option value="hardpan">Really hard digging (hardpan)</option>
-              <option value="muck">Wet, swampy, or muck</option>
-              <option value="mixed">It changes across the property</option>
-            </select>
-          </div>
-        </div>
-
-        <div className="space-y-1.5">
-          <label className="text-sm font-medium">How did you hear about us?</label>
-          <input type="text" value={formData.howHeard} onChange={(e) => updateField("howHeard", e.target.value)} className="w-full px-3 py-2 bg-muted border border-border rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Google, referral, etc." />
-        </div>
-
-        {/* Map Drawing Tool */}
-        <div className="space-y-2 pt-2">
-          <label className="text-sm font-medium">Map Your Job (Optional)</label>
-          <p className="text-xs text-muted-foreground">
-            Find your property, draw the line where you want it, and we&apos;ll see the footage. Mark what&apos;s in the ground and add notes if it helps.
-          </p>
-          <MapDrawingTool
-            onAnnotationChange={setMapAnnotation}
-            geocodeAddress={formData.address}
-          />
-          <ProjectSummary annotation={mapAnnotation} soilType={formData.soilType} />
-        </div>
-
-        {/* Upload a plan instead */}
-        <div className="space-y-2">
-          <label className="text-sm font-medium">
-            Or Upload a Plan or Photo (Optional)
-          </label>
-          <p className="text-xs text-muted-foreground">
-            Got a site plan, a sketch on paper, or a photo of the yard? Snap a
-            picture and attach it — JPG, PNG, or PDF up to 10MB.
-          </p>
-          <input
-            type="file"
-            accept="image/jpeg,image/png,image/webp,image/heic,application/pdf"
-            onChange={(e) => handleFile(e.target.files?.[0])}
-            className="block w-full text-sm text-muted-foreground file:mr-3 file:px-4 file:py-2 file:rounded-md file:border-0 file:bg-primary/10 file:text-primary file:font-medium file:cursor-pointer hover:file:bg-primary/20"
-          />
-          {attachment && (
-            <p className="text-xs text-accent">
-              Attached: {attachment.name}{" "}
-              <button
-                type="button"
-                onClick={() => handleFile(undefined)}
-                className="underline text-muted-foreground hover:text-foreground"
-              >
-                remove
-              </button>
-            </p>
-          )}
-          {attachmentError && (
-            <p className="text-xs text-destructive" role="alert">
-              {attachmentError}
-            </p>
-          )}
-        </div>
+        )}
 
         {submitError && (
           <div className="bg-destructive/10 text-destructive text-sm p-3 rounded-md" role="alert">
@@ -316,19 +301,19 @@ export function QuoteForm() {
           className="w-full py-3 bg-primary text-primary-foreground font-semibold rounded-md hover:bg-primary/90 transition-colors text-lg flex items-center justify-center gap-2 disabled:opacity-50"
         >
           {submitting && <Loader2 className="h-5 w-5 animate-spin" />}
-          {submitting ? "Sending..." : "Get My Free Estimate"}
+          {submitting ? "Sending..." : "Have Someone Call Me"}
         </button>
 
         <p className="text-xs text-muted-foreground text-center">
-          We typically respond within 1 business day, and most jobs are
-          bored within a week of your go-ahead.
+          We usually call within 1 business day. No obligation, and no
+          quote until you want one.
         </p>
       </form>
 
       {/* Sidebar */}
       <div className="space-y-6">
         <div className="bg-card border border-border rounded-lg p-6">
-          <h3 className="font-bold mb-3">What Jobs Cost</h3>
+          <h3 className="font-bold mb-3">What Jobs Usually Cost</h3>
           <p className="text-sm text-muted-foreground mb-3">
             Here&apos;s a real example to work from: a water line up to 150
             feet, well to house, in normal ground runs about{" "}
@@ -386,10 +371,10 @@ export function QuoteForm() {
           <h3 className="font-bold mb-3 text-primary">What Happens Next</h3>
           <ol className="space-y-3">
             {[
-              "We get back to you within 1 business day with a free estimate.",
-              "MISS DIG marks the existing utilities on your property.",
-              "Marking takes at least 3 business days; we usually bore within a week of your go-ahead.",
-              "Most jobs are done in a day or less.",
+              "We call you, usually within 1 business day, to hear about the project.",
+              "If boring makes sense for you, we look at the site and give you a price.",
+              "Once you say go, MISS DIG marks the existing utilities (at least 3 business days).",
+              "Most jobs are done in a day or less, and your yard stays in one piece.",
             ].map((step, i) => (
               <li key={step} className="flex items-start gap-3 text-sm">
                 <span className="w-5 h-5 rounded-full bg-primary/15 text-primary text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">

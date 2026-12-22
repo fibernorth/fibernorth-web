@@ -350,6 +350,7 @@ export function autoStageFor(stage: string | undefined, activity: LeadActivity):
 import { addBusinessDays, businessDaysBetween, isPastDue } from "@/lib/business-days";
 // proposal.ts imports this file too; only functions cross, so the cycle is safe.
 import { quoteFirstExpiredDay } from "@/lib/proposal";
+import type { MapAnnotation } from "@/lib/types";
 export { addBusinessDays, businessDaysBetween, isBusinessDay, isPastDue, nextBusinessDay } from "@/lib/business-days";
 
 export function addDays(dateISO: string, days: number): string {
@@ -448,8 +449,15 @@ export interface Lead {
   isOwner?: string;
   /** City from the ad form (lead sheet column "City"). */
   city?: string;
-  /** Ad form answer: "Where does the line need to go, and what's in the way?" */
+  /** Ad form answer: "Where does the line need to go, and what's in the way?"
+   * Also what they typed on the website interest form. */
   siteDetails?: string;
+  /** The map they drew on the website interest form (the newest one). */
+  siteDrawing?: MapAnnotation | null;
+  /** When they sent that drawing (ISO). */
+  siteDrawingAt?: string;
+  /** Photos or plans they attached on the website form (download links). */
+  sitePhotos?: string[];
   leadAt?: string; // when the lead came in (ISO or sheet date)
   stage: LeadStage | string;
   nextAction?: string;

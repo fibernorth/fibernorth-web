@@ -587,7 +587,7 @@ export default function WhyTrenchlessPage() {
             href="/contact"
             className="inline-block mt-6 px-8 py-3 bg-primary text-primary-foreground font-semibold rounded-md hover:bg-primary/90 transition-colors"
           >
-            Get a Free Quote
+            Ask About Your Project
           </Link>
           <p className="mt-4 text-sm text-muted-foreground">
             Still have questions? Check the{" "}

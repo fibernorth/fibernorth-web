@@ -98,7 +98,9 @@ export default async function TestimonialsPage() {
             your neighbors how it went.
           </p>
           <p className="text-muted-foreground mb-4">
-            Want to be the first review?
+            {testimonials.length === 0
+              ? "Want to be the first review?"
+              : "Have a project we can help with?"}
           </p>
           <Link
             href="/contact"

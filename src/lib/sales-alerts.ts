@@ -23,6 +23,16 @@ export const SITE = "https://fibernorth.com";
 /** Bill always gets the morning list and the "opened the quote" alert. */
 export const BILL_EMAIL = "bill@fibernorth.com";
 
+/**
+ * Always emailed about a new lead (Bill, Dec 22 2026), whatever happens to
+ * the admin accounts. Only the new-lead email: the morning list and texts
+ * still go by pickReps. `owner` ones get "Just mine" leads too.
+ */
+export const LEAD_ALERT_ALWAYS: ReadonlyArray<{ email: string; owner: boolean }> = [
+  { email: "maddy@fibernorth.com", owner: false },
+  { email: "bill@fibernorth.net", owner: true },
+];
+
 export const leadUrl = (id: string): string => `${SITE}/admin/leads?lead=${encodeURIComponent(id)}`;
 export const quoteUrl = (id: string): string => `${SITE}/admin/quotes/${encodeURIComponent(id)}`;
 
@@ -128,6 +138,21 @@ export function pickReps(accounts: AdminAccount[]): Rep[] {
   }
   if (!out.has(BILL_EMAIL)) out.set(BILL_EMAIL, { email: BILL_EMAIL, name: "Bill", phone: "", owner: true });
   return [...out.values()].sort((a, b) => a.email.localeCompare(b.email));
+}
+
+/**
+ * Everyone emailed about a new lead: the reps, plus LEAD_ALERT_ALWAYS. One
+ * per address. `alreadyEmailed` (who the website form's own email went to)
+ * drops the added ones, not a rep, so nobody new gets the same lead twice.
+ */
+export function leadAlertEmails(reps: Rep[], opts: { privateLead?: boolean; alreadyEmailed?: string[] } = {}): string[] {
+  const got = new Set((opts.alreadyEmailed || []).map((a) => a.trim().toLowerCase()));
+  const out = new Set(reps.filter((r) => !opts.privateLead || r.owner).map((r) => r.email.trim().toLowerCase()));
+  for (const a of LEAD_ALERT_ALWAYS) {
+    if (opts.privateLead && !a.owner) continue;
+    if (!got.has(a.email)) out.add(a.email);
+  }
+  return [...out];
 }
 
 /**

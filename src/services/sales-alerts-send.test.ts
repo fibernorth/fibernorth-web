@@ -74,9 +74,9 @@ const texts = () => calls.filter((c) => c.url.includes("twilio")).map((c) => Obj
 const lead = { id: "L1", name: "Pat Jones", phone: "231-555-0100", wants: "Water line", town: "Kingsley", source: "Meta ads" };
 
 describe("sendNewLeadAlert", () => {
-  it("emails each rep; no Twilio, no texts", async () => {
+  it("emails each rep and Bill's .net address; no Twilio, no texts", async () => {
     await sendNewLeadAlert(lead);
-    expect(emails().map((e) => e.to)).toEqual([["bill@fibernorth.com"], ["maddy@fibernorth.com"]]);
+    expect(emails().map((e) => e.to)).toEqual([["bill@fibernorth.com"], ["maddy@fibernorth.com"], ["bill@fibernorth.net"]]);
     expect(emails()[0].subject).toMatch(/Pat Jones.*Call within the hour/);
     expect(texts()).toHaveLength(0);
   });
@@ -90,13 +90,31 @@ describe("sendNewLeadAlert", () => {
 
   it("the website form's own text already went to the office number: not twice", async () => {
     Object.assign(process.env, { TWILIO_ACCOUNT_SID: "AC1", TWILIO_AUTH_TOKEN: "t", TWILIO_FROM_NUMBER: "+12315550000" });
-    await sendNewLeadAlert(lead, { officeTexted: true });
+    await sendNewLeadAlert(lead, { fromWebsite: true });
     expect(texts().map((t) => t.To)).toEqual(["+12315550199"]);
   });
 
   it("a Just mine lead: owners only", async () => {
     await sendNewLeadAlert(lead, { privateLead: true });
-    expect(emails().map((e) => e.to)).toEqual([["bill@fibernorth.com"]]);
+    expect(emails().map((e) => e.to)).toEqual([["bill@fibernorth.com"], ["bill@fibernorth.net"]]);
+  });
+
+  it("Maddy is emailed even when her admin account can't be read", async () => {
+    admin.users = [{ uid: "bill-uid", email: "bill@fibernorth.com" }];
+    await sendNewLeadAlert(lead);
+    expect(emails().map((e) => e.to[0]).sort()).toEqual(["bill@fibernorth.com", "bill@fibernorth.net", "maddy@fibernorth.com"]);
+  });
+
+  it("a website lead: Bill's .net address already got the form's email, so not twice", async () => {
+    process.env.NOTIFICATION_EMAIL_TO = "bill@fibernorth.net,office@fibernorth.com";
+    await sendNewLeadAlert(lead, { fromWebsite: true });
+    expect(emails().map((e) => e.to)).toEqual([["bill@fibernorth.com"], ["maddy@fibernorth.com"]]);
+  });
+
+  it("a website lead when the form's email goes elsewhere: Bill's .net address gets this one", async () => {
+    process.env.NOTIFICATION_EMAIL_TO = "office@fibernorth.com";
+    await sendNewLeadAlert(lead, { fromWebsite: true });
+    expect(emails().map((e) => e.to[0])).toContain("bill@fibernorth.net");
   });
 
   it("never throws, even when sending fails", async () => {

@@ -430,7 +430,7 @@ export async function POST(request: Request) {
           source: existing ? `${fromLabel}, existing lead` : fromLabel,
           notes: description,
         },
-        { privateLead: existing?.isPrivate === true, officeTexted: true }
+        { privateLead: existing?.isPrivate === true, fromWebsite: true }
       ),
     ]);
     notices.forEach((n, i) => {

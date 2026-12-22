@@ -10,7 +10,7 @@ import { useIsOwner } from "@/hooks/use-is-owner";
 import { setLeadPrivate } from "@/actions/leads";
 import { cn } from "@/lib/utils";
 import { money } from "@/lib/proposal";
-import { nextCadenceStep, reviewRequested, REVIEW_REQUEST_TAG, type CadenceStep } from "@/lib/cadence";
+import { nextCadenceStep, reviewAskedOn, REVIEW_REQUEST_TAG, type CadenceStep } from "@/lib/cadence";
 import { quoteLastValidDay } from "@/lib/proposal";
 import { fillTemplate, fillText, LEAD_EMAIL_TEMPLATES, LEAD_TEXT_TEMPLATES, type TemplateExtras } from "@/lib/lead-email-templates";
 import { emailLead } from "@/actions/lead-email";
@@ -448,6 +448,7 @@ export function PaidInFull({ lead, today, onSave }: { lead: Lead; today: string;
  * (Messages opens with the review text; "Sent it" logs it). Either one ends
  * the ask. "Not now" hides it until the card is opened again. There is no
  * reminder: a finished job is out of contacting (no next action, no Due).
+ * Once asked, it shows the day instead, so nobody is asked twice.
  */
 export function ReviewRequest({ lead, onSave, reviewUrl }: { lead: Lead; onSave: SaveFn; reviewUrl?: string }) {
   const { getIdToken } = useAuth();
@@ -459,8 +460,12 @@ export function ReviewRequest({ lead, onSave, reviewUrl }: { lead: Lead; onSave:
   const [msg, setMsg] = useState("");
   const [err, setErr] = useState("");
   const url = (reviewUrl || "").trim();
-  if (!lead.jobDoneAt || reviewRequested(lead) || hidden) {
-    return msg ? <p className="text-sm text-accent">{msg}</p> : null;
+  const askedOn = reviewAskedOn(lead);
+  if (!lead.jobDoneAt || askedOn || hidden) {
+    if (msg) return <p className="text-sm text-accent">{msg}</p>;
+    return lead.jobDoneAt && askedOn ? (
+      <p className="text-sm text-muted-foreground">Google review asked for {plainDate(askedOn)}</p>
+    ) : null;
   }
 
   const extras = { ...templateExtras(lead, url), me };

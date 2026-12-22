@@ -87,9 +87,24 @@ export function quoteExpiryDate(quote: Lead["quote"] | undefined): string | null
 /** The history line a sent review request carries (see JobDone's review prompt). */
 export const REVIEW_REQUEST_TAG = "Google review request";
 
+/** How the Text button logs its "Ask for a review" starter. */
+const REVIEW_STARTER_LOG = "Texted (Ask for a review";
+
+/** YYYY-MM-DD a review request was first sent and logged on this lead, "" if never. */
+export function reviewAskedOn(lead: Pick<LeadForCadence, "activity">): string {
+  const asks = (lead.activity || []).filter(
+    (a) =>
+      !isInbound(a) &&
+      (((a.type === "email" || a.type === "text") && (a.text || "").includes(REVIEW_REQUEST_TAG)) ||
+        (a.type === "text" && (a.text || "").startsWith(REVIEW_STARTER_LOG)))
+  );
+  const first = asks.map((a) => a.ts).sort()[0];
+  return first ? localDateOf(first) : "";
+}
+
 /** Whether a review request was already sent and logged on this lead. */
 export function reviewRequested(lead: Pick<LeadForCadence, "activity">): boolean {
-  return (lead.activity || []).some((a) => (a.type === "email" || a.type === "text") && (a.text || "").includes(REVIEW_REQUEST_TAG));
+  return Boolean(reviewAskedOn(lead));
 }
 
 /**

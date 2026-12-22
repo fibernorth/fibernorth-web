@@ -7,8 +7,12 @@ import {
   OPENED_QUOTE_ACTION,
   openedQuotePatch,
   quoteExpiryDate,
+  REVIEW_REQUEST_TAG,
+  reviewAskedOn,
+  reviewRequested,
   UNOPENED_QUOTE_STEP,
 } from "./cadence";
+import { LEAD_TEXT_TEMPLATES } from "./lead-email-templates";
 import type { Lead, LeadActivity } from "./leads";
 
 // Noon Detroit on a given day.
@@ -311,5 +315,34 @@ describe('"New (tried to contact)" keeps the new-lead chase going', () => {
     expect(nextCadenceStep(l, "2026-09-01")?.key).toBe("new:d1");
     // Talked: contacted, the chase stops.
     expect(nextCadenceStep({ ...l, stage: "contacted" }, "2026-09-01")).toBeNull();
+  });
+});
+
+describe("review asked once", () => {
+  const with_ = (...activity: LeadActivity[]) => ({ activity });
+  const line = (day: string, type: LeadActivity["type"], text: string, extra: Partial<LeadActivity> = {}) =>
+    ({ ...act(day, type, text), ...extra }) as LeadActivity;
+
+  it("counts the review prompt, the Text button's starter and the email box, and keeps the first day", () => {
+    expect(reviewAskedOn(with_())).toBe("");
+    expect(reviewAskedOn(with_(line("2026-12-03", "text", `Texted (${REVIEW_REQUEST_TAG}):\nHi Don`)))).toBe("2026-12-03");
+    // Lead card and quote page Text button.
+    const label = LEAD_TEXT_TEMPLATES.find((t) => t.key === "review")!.label;
+    expect(reviewAskedOn(with_(line("2026-12-04", "text", `Texted (${label}):\nHi Don`)))).toBe("2026-12-04");
+    expect(reviewAskedOn(with_(line("2026-12-04", "text", `Texted (${label}, from the quote):\nHi Don`)))).toBe("2026-12-04");
+    expect(
+      reviewAskedOn(
+        with_(
+          line("2026-12-09", "email", `Emailed "Thanks from FiberNorth" to don@example.com (${REVIEW_REQUEST_TAG}):\n\nHi`),
+          line("2026-12-05", "text", `Texted (${label}):\nHi Don`)
+        )
+      )
+    ).toBe("2026-12-05");
+  });
+
+  it("other texts, notes and the customer's own messages don't count", () => {
+    expect(reviewRequested(with_(line("2026-12-04", "text", "Texted (Quote follow-up):\nHi Don")))).toBe(false);
+    expect(reviewRequested(with_(line("2026-12-04", "note", `Ask later (${REVIEW_REQUEST_TAG})`)))).toBe(false);
+    expect(reviewRequested(with_(line("2026-12-04", "text", `Re: ${REVIEW_REQUEST_TAG}`, { dir: "in" })))).toBe(false);
   });
 });

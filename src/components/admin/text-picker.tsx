@@ -29,11 +29,14 @@ type PickerLead = { name?: string; contactName?: string; serviceType?: string; a
 export function TextPicker({
   lead,
   extras,
+  reviewAskedOn,
   onClose,
   onLog,
 }: {
   lead: PickerLead;
   extras?: TemplateExtras;
+  /** YYYY-MM-DD this lead was already asked for a Google review: hides that starter, so nobody is asked twice. */
+  reviewAskedOn?: string;
   onClose: () => void;
   /**
    * Records that a text went out (the starter's label and the whole message
@@ -147,7 +150,7 @@ export function TextPicker({
           </p>
         )}
 
-        {LEAD_TEXT_TEMPLATES.map((t) => (
+        {LEAD_TEXT_TEMPLATES.filter((t) => !(reviewAskedOn && t.key === "review")).map((t) => (
           <StarterCard
             key={t.key}
             starterKey={t.key}

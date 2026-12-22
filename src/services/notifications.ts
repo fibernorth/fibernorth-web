@@ -2,6 +2,7 @@ import { OFFICE_PHONE } from "@/lib/bill-phone";
 import { goodThroughText, proposalSubject } from "@/lib/proposal";
 import {
   BILL_EMAIL,
+  leadAlertEmails,
   listFor,
   morningEmail,
   newLeadAlert,
@@ -147,6 +148,9 @@ async function getNotificationRecipients(defaults: string[]): Promise<string[]> 
   return defaults;
 }
 
+/** Who the website form's own email goes to when nothing else is set. */
+const QUOTE_EMAIL_DEFAULTS = ["bill@fibernorth.net", "office@fibernorth.com"];
+
 export async function sendQuoteNotificationEmail(data: {
   name: string;
   phone: string;
@@ -161,10 +165,7 @@ export async function sendQuoteNotificationEmail(data: {
   leadId?: string;
 }) {
   const apiKey = process.env.RESEND_API_KEY;
-  const to = await getNotificationRecipients([
-    "bill@fibernorth.net",
-    "office@fibernorth.com",
-  ]);
+  const to = await getNotificationRecipients(QUOTE_EMAIL_DEFAULTS);
 
   if (!apiKey) {
     console.warn("RESEND_API_KEY not set, skipping email notification");
@@ -753,24 +754,28 @@ export async function loadReps(): Promise<Rep[]> {
 }
 
 /**
- * New lead (Meta ads sheet or the website form): email each rep and, when
- * Twilio is set up, text them, so someone calls within the hour. Never
- * throws. `officeTexted`: the website form's own text already went to the
- * office alert number, so it isn't texted twice.
+ * New lead (website form, ad lead forms, Meta ads sheet): email each rep,
+ * Maddy and Bill's .net address (LEAD_ALERT_ALWAYS) and, when Twilio is set
+ * up, text the reps, so someone calls within the hour. Never throws.
+ * `fromWebsite`: the form's own email and text already went to the office
+ * alert addresses and number, so those aren't sent the lead twice.
  */
 export async function sendNewLeadAlert(
   lead: NewLeadInfo,
-  opts: { privateLead?: boolean; officeTexted?: boolean } = {}
+  opts: { privateLead?: boolean; fromWebsite?: boolean } = {}
 ): Promise<void> {
   try {
     let reps = await loadReps();
     // A "Just mine" lead: owners only.
     if (opts.privateLead) reps = reps.filter((r) => r.owner);
     const msg = newLeadAlert(lead);
-    const jobs: Array<Promise<unknown>> = reps.map((r) => sendResendEmail([r.email], msg));
+    const alreadyEmailed = opts.fromWebsite ? await getNotificationRecipients(QUOTE_EMAIL_DEFAULTS) : [];
+    const jobs: Array<Promise<unknown>> = leadAlertEmails(reps, { privateLead: opts.privateLead, alreadyEmailed }).map((to) =>
+      sendResendEmail([to], msg)
+    );
     if (twilioConfig()) {
       const fallback = process.env.NOTIFICATION_SMS_TO || (await getAdminSetting("quoteSmsTo"));
-      const targets = smsTargets(reps, fallback, opts.officeTexted ? [fallback] : []);
+      const targets = smsTargets(reps, fallback, opts.fromWebsite ? [fallback] : []);
       for (const n of targets) jobs.push(sendSms(n, msg.sms));
     }
     await Promise.allSettled(jobs);

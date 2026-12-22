@@ -647,7 +647,10 @@ export async function POST(request: Request) {
   const missing: Entry[] = [];
   for (const e of idx.byId.values()) {
     if (claimed.has(e.id)) continue;
-    if (e.lead.source !== "meta-ads" && !keysOf(e.lead).some((k) => k.startsWith("sheet:"))) continue;
+    // A Meta lead that came in another way (our website form, Meta's own lead
+    // form) has a key but never a sheet one. It was never on the sheet.
+    const keys = keysOf(e.lead);
+    if (!keys.some((k) => k.startsWith("sheet:")) && (e.lead.source !== "meta-ads" || keys.length > 0)) continue;
     missing.push(e);
   }
   const sheetLeads = claimed.size + missing.length;

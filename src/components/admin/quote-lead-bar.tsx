@@ -13,6 +13,8 @@ import { CallPanel } from "@/components/admin/call-panel";
 import { useMyProfile } from "@/hooks/use-my-profile";
 import { AddToCalendar } from "@/components/admin/add-to-calendar";
 import { bookWalkOnLead, recordJobOnLead, type LeadPatchSave } from "@/components/admin/lead-calendar-actions";
+import { ReviewRequest } from "@/components/admin/lead-sales";
+import { reviewAskedOn } from "@/lib/cadence";
 import { useToday } from "@/hooks/use-today";
 import { cn } from "@/lib/utils";
 import {
@@ -59,6 +61,8 @@ export function QuoteLeadBar({
   const { getIdToken } = useAuth();
   const today = useToday();
   const { data: lead, loading } = useFirestoreDocument<Omit<Lead, "id">>(`leads/${leadId}`);
+  const settings = useFirestoreDocument<{ googleReviewUrl?: string }>("siteSettings/general");
+  const reviewUrl = (settings.data?.googleReviewUrl || "").trim();
   const [calling, setCalling] = useState(false);
   const { me } = useMyProfile();
   const [mailOpen, setMailOpen] = useState(false);
@@ -194,10 +198,16 @@ export function QuoteLeadBar({
         {actions}
       </div>
 
+      {/* Same review ask as the lead card, once the job is done. */}
+      {L.stage === "won" && !settings.loading && (
+        <ReviewRequest lead={L} onSave={(_lead, patch, activity) => saveOnLead(patch, activity)} reviewUrl={reviewUrl} />
+      )}
+
       {texting && (
         <TextPicker
           lead={{ ...L, phone }}
-          extras={{ quoteUrl: quoteUrl || "" }}
+          extras={{ quoteUrl: quoteUrl || "", reviewUrl }}
+          reviewAskedOn={reviewAskedOn(L)}
           onClose={() => setTexting(false)}
           onLog={(label, body) => log({ ts: now(), type: "text", text: `Texted (${label}, from the quote):\n${body}` }, "Logged: texted.")}
         />

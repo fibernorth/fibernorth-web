@@ -31,6 +31,16 @@ describe("sourceFromAdClick", () => {
     expect(sourceFromAdClick({ utmSource: "facebook", utmMedium: "paid" })).toBe("meta-ads");
   });
 
+  it("tags a landing from the Dec 2026 Meta ad", () => {
+    const click = adClickFromSearch(
+      "?utm_source=facebook&utm_medium=paid_social&utm_campaign=no_trench_videos_dec26&fbclid=IwAR0abc"
+    );
+    expect(click).toMatchObject({ fbclid: "IwAR0abc", utmSource: "facebook", utmCampaign: "no_trench_videos_dec26" });
+    expect(sourceFromAdClick(click)).toBe("meta-ads");
+    // Facebook doesn't always add its click ID, so the link's own tags are enough.
+    expect(sourceFromAdClick({ ...click, fbclid: undefined })).toBe("meta-ads");
+  });
+
   it("tags TikTok ad clicks", () => {
     expect(sourceFromAdClick({ ttclid: "x" })).toBe("tiktok-ads");
     expect(sourceFromAdClick({ utmSource: "tiktok", utmMedium: "paid" })).toBe("tiktok-ads");

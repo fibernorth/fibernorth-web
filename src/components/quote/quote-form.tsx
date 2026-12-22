@@ -4,6 +4,7 @@ import { HumanCheck, TURNSTILE_SITE_KEY } from "@/components/human-check";
 import { HUMAN_CHECK_MESSAGE } from "@/lib/turnstile";
 import { sendGAEvent } from "@next/third-parties/google";
 import { ttqTrack } from "@/lib/tiktok";
+import { fbqTrack } from "@/lib/meta-pixel";
 import { readAdClick } from "@/lib/ad-click";
 
 import { useEffect, useRef, useState } from "react";
@@ -109,7 +110,7 @@ export function QuoteForm() {
 
       if (res.ok) {
         setSubmitted(true);
-        // Count a lead (Google Ads / TikTok conversion) only when the server
+        // Count a lead (Google Ads / TikTok / Meta conversion) only when the server
         // actually saved one; blocked spam gets the same "thanks" screen.
         const data = (await res.json().catch(() => ({}))) as { lead?: boolean };
         if (data.lead === true) {
@@ -118,6 +119,7 @@ export function QuoteForm() {
             form: "quote_request",
             service_type: formData.serviceType || "unspecified",
           });
+          fbqTrack("Lead", { content_name: "quote_request" });
         }
       } else {
         // A token works once; get a fresh one for the next try.

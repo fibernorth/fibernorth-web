@@ -105,6 +105,8 @@ Thanks,
 {phone}`,
   },
   {
+    // Google's rules: same ask to every customer, never "if you were happy",
+    // and nothing offered for a review.
     key: "review",
     label: "Ask for a review",
     subject: "Thanks from FiberNorth",
@@ -112,7 +114,7 @@ Thanks,
 
 Thanks again for having us out for the {utility} line.
 
-If you were happy with how it went, would you leave us a Google review? It's how most people around here find us.{reviewLinkEmail}
+Would you leave us an honest Google review? It helps other folks around here find us.{reviewLinkEmail}
 
 And if anything isn't right, call or text me at {phone} and I'll come take a look.
 
@@ -155,7 +157,7 @@ export const LEAD_TEXT_TEMPLATES: Array<{ key: string; label: string; body: stri
   {
     key: "review",
     label: "Ask for a review",
-    body: "Hi {first}, it's {myFirst} with FiberNorth Underground. Thanks again for having us out. If you were happy with the job, a Google review would help us a lot.{reviewLinkText}",
+    body: "Hi {first}, it's {myFirst} with FiberNorth Underground. Thanks again for having us out. Would you leave us an honest Google review? It helps other folks around here find us.{reviewLinkText}",
   },
 ];
 
@@ -270,8 +272,8 @@ function filler(lead: TemplateLead, extras: TemplateExtras) {
     quoteLinkText: q ? ` Link: ${q}` : "",
     reviewLinkEmail: r
       ? `\n\nHere's the link: ${r}`
-      : "\n\nJust search FiberNorth Underground on Google and click Write a review.",
-    reviewLinkText: r ? ` Takes a minute: ${r}` : " Search FiberNorth Underground on Google.",
+      : "\n\nJust search FiberNorth on Google and click Write a review.",
+    reviewLinkText: r ? ` Takes a minute: ${r}` : " Search FiberNorth on Google.",
   };
   return (s: string) => s.replace(/\{(\w+)\}/g, (m, k: string) => (k in values ? values[k] : m));
 }

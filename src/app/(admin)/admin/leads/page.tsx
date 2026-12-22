@@ -36,7 +36,7 @@ import {
   type SaveFn,
   type SaveResult,
 } from "@/components/admin/lead-sales";
-import { nextCadenceStep } from "@/lib/cadence";
+import { nextCadenceStep, reviewAskedOn, REVIEW_REQUEST_TAG } from "@/lib/cadence";
 import { nextStepForLog } from "@/lib/next-step-rule";
 import { ownerChoices, ownsLead } from "@/lib/lead-owner";
 import { DEFAULT_LEAD_SORT, LEAD_SORTS, LEAD_SORT_LABELS, isLeadSort, sortLeads, type LeadSort } from "@/lib/lead-sort";
@@ -1014,6 +1014,7 @@ function ActionRow({
         <TextPicker
           lead={lead}
           extras={templateExtras(lead, reviewUrl)}
+          reviewAskedOn={reviewAskedOn(lead)}
           onClose={() => setTexting(false)}
           onLog={(label, body) => onSave(lead, {}, { ts: new Date().toISOString(), type: "text", text: `Texted (${label}):\n${body}` })}
         />
@@ -1096,7 +1097,7 @@ function EmailComposer({
       setSending(false);
       return;
     }
-    const r = await onSave(lead, {}, { ts: now(), type: "email", text: `Emailed "${mailSubject}" to ${mailTo}:\n\n${mailBody}` });
+    const r = await onSave(lead, {}, { ts: now(), type: "email", text: `Emailed "${mailSubject}" to ${mailTo}${tplKey === "review" ? ` (${REVIEW_REQUEST_TAG})` : ""}:\n\n${mailBody}` });
     setSending(false);
     setConfirming(false);
     const msg =
@@ -1118,7 +1119,7 @@ function EmailComposer({
         </button>
       </div>
       <div className="flex flex-wrap gap-1.5">
-        {LEAD_EMAIL_TEMPLATES.map((t) => (
+        {LEAD_EMAIL_TEMPLATES.filter((t) => !(t.key === "review" && tplKey !== "review" && reviewAskedOn(lead))).map((t) => (
           <button
             key={t.key}
             type="button"

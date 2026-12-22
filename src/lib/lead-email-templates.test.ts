@@ -28,7 +28,15 @@ describe("lead email templates", () => {
     const exp = LEAD_EMAIL_TEMPLATES.find((t) => t.key === "quote-expiring")!;
     expect(fillTemplate(exp, {}, { expires: "October 1" }).subject).toBe("Your quote is good through October 1");
     expect(fillText("review", { name: "Don" }, { reviewUrl: "https://g.page/r/x/review" })).toContain("https://g.page/r/x/review");
-    expect(fillText("review", { name: "Don" })).toContain("Search FiberNorth Underground on Google.");
+    expect(fillText("review", { name: "Don" })).toContain("Search FiberNorth on Google.");
+  });
+
+  it("asks every customer for a review the same way: no \"if you were happy\", nothing offered", () => {
+    const email = fillTemplate(LEAD_EMAIL_TEMPLATES.find((t) => t.key === "review")!, { name: "Don" });
+    for (const s of [fillText("review", { name: "Don" }), email.body]) {
+      expect(s).toContain("honest Google review");
+      expect(s).not.toMatch(/if you were happy|satisfied|5[- ]star|five[- ]star|discount|% off|gift|reward/i);
+    }
     expect(fillText("nope", {})).toBe("");
   });
 

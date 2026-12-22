@@ -2090,7 +2090,7 @@ function LeadCard({
                     <span className="text-muted-foreground capitalize">
                       {activityTypeLabel(a.type)}
                       {isInbound(a) ? " from them" : ""}
-                      {a.via === "sheet" ? " (sheet)" : a.via === "voice" ? " (voice)" : a.via === "jarvis" ? " (via Jarvis)" : ""}
+                      {a.via === "sheet" ? " (sheet)" : a.via === "voice" ? " (voice)" : a.via === "jarvis" ? " (via Jarvis)" : a.via === "quo" ? " (Quo)" : ""}
                     </span>
                     {a.by && <span className="text-muted-foreground" title={a.by}>{shortBy(a.by)}:</span>}
                     <span className="whitespace-pre-wrap break-words min-w-0">{a.text}</span>

@@ -16,7 +16,8 @@ import { fillTemplate, fillText, LEAD_EMAIL_TEMPLATES, LEAD_TEXT_TEMPLATES, type
 import { emailLead } from "@/actions/lead-email";
 import { useMyTextTemplates } from "@/hooks/use-my-text-templates";
 import { useMyProfile } from "@/hooks/use-my-profile";
-import { STAGE_LABELS, doneJobSale, isDoneJob, isPastDue, saleNoteText, smsUrl, type Lead, type LeadActivity, type LeadStage } from "@/lib/leads";
+import { useQuoLinks } from "@/hooks/use-quo-links";
+import { STAGE_LABELS, doneJobSale, isDoneJob, isPastDue, saleNoteText, type Lead, type LeadActivity, type LeadStage } from "@/lib/leads";
 import { feePct, partnerName, partnerStats, referralFee, searchPartners, DEFAULT_REFERRAL_PCT } from "@/lib/referrals";
 
 export type SaveResult = "ok" | "queued" | "error";
@@ -70,6 +71,7 @@ export function SuggestedStep({
   const { me } = useMyProfile();
   const [askLog, setAskLog] = useState(false);
   const [msg, setMsg] = useState("");
+  const { textUrl } = useQuoLinks();
   if (!step) return null;
 
   const when = whenText(step.date, today);
@@ -105,7 +107,7 @@ export function SuggestedStep({
             </button>
           )}
           {showText && phone && (
-            <a href={smsUrl(phone, body)} onClick={() => setAskLog(true)} className={cn(btn, "border-primary/50 text-primary")}>
+            <a href={textUrl(phone, body)} onClick={() => setAskLog(true)} className={cn(btn, "border-primary/50 text-primary")}>
               <MessageSquare className="h-4 w-4" />
               Text it
             </a>
@@ -458,6 +460,7 @@ export function ReviewRequest({ lead, onSave, reviewUrl }: { lead: Lead; onSave:
   const [askLog, setAskLog] = useState(false);
   const [msg, setMsg] = useState("");
   const [err, setErr] = useState("");
+  const { textUrl } = useQuoLinks();
   const url = (reviewUrl || "").trim();
   if (!lead.jobDoneAt || reviewRequested(lead) || hidden) {
     return msg ? <p className="text-sm text-accent">{msg}</p> : null;
@@ -531,7 +534,7 @@ export function ReviewRequest({ lead, onSave, reviewUrl }: { lead: Lead; onSave:
             </button>
           )}
           {phone && (
-            <a href={smsUrl(phone, textBody)} onClick={() => setAskLog(true)} className={cn(btn, "border-primary/50 text-primary")}>
+            <a href={textUrl(phone, textBody)} onClick={() => setAskLog(true)} className={cn(btn, "border-primary/50 text-primary")}>
               <MessageSquare className="h-4 w-4" />
               Text it
             </a>

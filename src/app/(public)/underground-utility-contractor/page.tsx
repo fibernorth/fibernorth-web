@@ -9,7 +9,7 @@ import {
 const PAGE_URL = "https://fibernorth.com/underground-utility-contractor";
 const SEO_TITLE = "Underground Utility Contractor | Traverse City, MI";
 const META_DESCRIPTION =
-  "Underground utility contractor in Northern Michigan. Directional drilling for power, water and fiber conduit, road and driveway crossings, hydrovac locating.";
+  "Underground utility contractor in Northern Michigan. Directional drilling for power, water and fiber conduit, road and driveway crossings, and locating.";
 
 export const metadata: Metadata = {
   title: { absolute: SEO_TITLE },
@@ -32,7 +32,7 @@ const work = [
   {
     icon: Cable,
     title: "Conduit installation",
-    text: "Power, water, and fiber conduit bored in, with pullback up to 6 inches in diameter.",
+    text: "Power, water, and fiber conduit bored in. 6 inch is commonly the largest we pull, and we can do bigger.",
   },
   {
     icon: Layers,
@@ -46,8 +46,8 @@ const work = [
   },
   {
     icon: Radar,
-    title: "Hydrovac and locating",
-    text: "MISS DIG on every job, a locating specialist on staff to trace the private lines we cross, if they have a wire to follow, and our own hydrovac to expose what we cross.",
+    title: "Locating",
+    text: "MISS DIG on every job, a locating specialist on staff to trace the private lines we cross, if they have a wire to follow. We dig down by hand to see what we cross.",
   },
   {
     icon: FileCheck,
@@ -125,12 +125,12 @@ const faqs = [
   {
     question: "How do you avoid hitting existing utilities?",
     answer:
-      "MISS DIG marks the public lines. Our locating specialist traces the private lines we cross, if they have a wire to follow, and double-checks the marks. Where we have to cross something, the hydrovac exposes it first.",
+      "MISS DIG marks the public lines. Our locating specialist traces the private lines we cross, if they have a wire to follow, and double-checks the marks. Where we have to cross something, we dig down to it by hand first.",
   },
   {
     question: "How big a job can you take?",
     answer:
-      "Anything from a single road crossing to a multi-county fiber build. We run five directional drills with pullback up to 6 inches.",
+      "Anything from a single road crossing to a multi-county fiber build. We run five directional drills. 6 inch is commonly the largest pipe we pull, and we can do bigger.",
   },
 ];
 
@@ -196,8 +196,8 @@ export default function UndergroundUtilityContractorPage() {
           </p>
           <p className="mt-3 text-lg text-muted-foreground leading-relaxed">
             We started in fiber optic construction and still do it. Burying
-            lines by directional drilling is what we specialize in. Five
-            drills, our own hydrovac, and a locating specialist on staff.
+            lines by directional drilling is what we specialize in. We
+            have five drills and a locating specialist on staff.
           </p>
           <div className="mt-8 flex flex-col sm:flex-row gap-4">
             <Link

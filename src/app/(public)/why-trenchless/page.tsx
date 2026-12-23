@@ -16,7 +16,7 @@ import {
 export const metadata: Metadata = {
   title: "Trenching vs. Boring: The Real Cost",
   description:
-    "Trenching looks cheaper until you add up backfill, topsoil, seed and regrowth. A typical bore up to 150 ft runs $3,000 and is done in a day. See the math.",
+    "Trenching looks cheaper until you add up backfill, topsoil and seed. A typical bore up to 150 ft is $3,000 plus the pipe, done in a day. See the math.",
   keywords: [
     "trenching vs boring",
     "cost to bury a line",
@@ -36,7 +36,7 @@ const faqJsonLd = {
       name: "How much does it cost to bore a utility line instead of trenching?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "A typical directional bore up to 150 feet runs $3,000 in normal ground with a standard-size line: drilling and pulling your line through. Rock or cobble, larger pipe, and hard-to-dig pits cost more. A comparable open trench realistically runs $2,300 to $6,000 once you add machine time, backfill, topsoil, and seed, plus months of regrowth. Free estimates, no obligation.",
+        text: "A typical directional bore up to 150 feet runs $3,000 in normal ground with a standard-size line: drilling and pulling your line through. The pipe is extra. Rock or cobble, larger pipe, and hard-to-dig pits cost more. A comparable open trench realistically runs $2,300 to $6,000 once you add machine time, backfill, topsoil, and seed, plus months of regrowth. Free estimates, no obligation.",
       },
     },
     {
@@ -44,7 +44,7 @@ const faqJsonLd = {
       name: "Is directional boring cheaper than digging a trench?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Often, yes, once you count fixing the yard. Add driveway cuts, sprinkler repairs, backfill, topsoil, and seed, and the trench total lands between $2,300 and $6,000. A typical bore up to 150 feet is $3,000 in normal ground, and the yard between the two pits is left alone.",
+        text: "Often, yes, once you count fixing the yard. Add driveway cuts, sprinkler repairs, backfill, topsoil, and seed, and the trench total lands between $2,300 and $6,000. A typical bore up to 150 feet is $3,000 in normal ground, and the pipe is extra either way. The yard between the two pits is left alone.",
       },
     },
     {
@@ -60,7 +60,7 @@ const faqJsonLd = {
       name: "Does boring tear up the yard?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "No. The only digging is two small pits, one where the drill enters and one where it exits. Everything between them stays untouched: lawn, trees, landscaping, and irrigation. We fill the pits back in when we're done.",
+        text: "No. We dig two small pits, one where the drill enters and one where it exits, and we don't trench between them. If we have to cross an existing line, we dig down to it by hand so we can see it. We fill the holes back in when we're done.",
       },
     },
     {
@@ -151,7 +151,7 @@ const comparison = [
   {
     category: "Yard Damage",
     trench: "A ditch and a dirt pile the full length of the run, right through the lawn",
-    bore: "Two small holes, one at each end. Nothing in between gets touched",
+    bore: "Two small holes, one at each end, and no trench in between",
   },
   {
     category: "Trees & Landscaping",
@@ -186,7 +186,7 @@ const comparison = [
   {
     category: "Weather Dependence",
     trench: "A wet spring turns the job into a mud pit and the schedule slides",
-    bore: "We drill rain or shine, year-round",
+    bore: "We drill year-round, though bad weather can move the day",
   },
 ];
 
@@ -201,7 +201,7 @@ const steps = [
     num: "2",
     title: "Setup",
     description:
-      "We arrive with the drill rig, dig a small entry pit and an exit pit. That's the only digging that happens.",
+      "We arrive with the drill rig, dig a small entry pit and an exit pit. If we have to cross an existing line, we dig down to it by hand first.",
   },
   {
     num: "3",
@@ -273,8 +273,8 @@ export default function WhyTrenchlessPage() {
               ))}
               <div className="grid sm:grid-cols-[1fr_auto] gap-2 sm:gap-6 p-4 sm:p-5 border-t-2 border-destructive/30 bg-destructive/5">
                 <p className="font-bold">The real trench total</p>
-                <p className="font-bold text-destructive sm:text-right whitespace-nowrap">
-                  $2,300 to $6,000, and months for the grass to come back
+                <p className="font-bold text-destructive sm:text-right sm:whitespace-nowrap">
+                  $2,300 to $6,000 plus the pipe, and months for the grass to come back
                 </p>
               </div>
             </div>
@@ -287,11 +287,12 @@ export default function WhyTrenchlessPage() {
                   </p>
                   <p className="text-sm text-muted-foreground mt-0.5">
                     Priced for the drilling and the pull-back, at nearly any
-                    depth. The yard between the two pits is left alone.
+                    depth. The pipe is extra, the same as it is with a
+                    trench. The yard between the two pits is left alone.
                   </p>
                 </div>
-                <p className="font-bold text-primary sm:text-right whitespace-nowrap text-lg">
-                  $3,000, done in a day or less
+                <p className="font-bold text-primary sm:text-right sm:whitespace-nowrap text-lg">
+                  $3,000 plus the pipe, done in a day or less
                 </p>
               </div>
             </div>

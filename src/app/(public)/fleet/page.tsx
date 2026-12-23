@@ -61,11 +61,11 @@ export default async function FleetPage() {
             </p>
           </div>
           <div className="bg-card border border-border rounded-lg p-6 text-center">
-            <p className="text-4xl font-black text-primary">10&quot;</p>
-            <p className="font-semibold mt-1">Max Product Diameter</p>
+            <p className="text-4xl font-black text-primary">6&quot;</p>
+            <p className="font-semibold mt-1">Commonly Our Largest Pipe</p>
             <p className="text-sm text-muted-foreground mt-2">
-              Pipe and conduit up to 6 inches, big enough for water, sewer,
-              electric, or a full conduit bank
+              Big enough for water, sewer, electric, or a full conduit bank. We
+              can do bigger.
             </p>
           </div>
           <div className="bg-card border border-border rounded-lg p-6 text-center">
@@ -76,10 +76,10 @@ export default async function FleetPage() {
             </p>
           </div>
           <div className="bg-card border border-border rounded-lg p-6 text-center">
-            <p className="text-4xl font-black text-primary">Hydrovac</p>
-            <p className="font-semibold mt-1">On Every Tough Job</p>
+            <p className="text-4xl font-black text-primary">By Hand</p>
+            <p className="font-semibold mt-1">How We Uncover Lines</p>
             <p className="text-sm text-muted-foreground mt-2">
-              It uncovers your gas, water, or septic line so we can see it before we drill close
+              We dig down to your gas, water, or septic line with shovels so we can see it before we drill close
             </p>
           </div>
         </div>

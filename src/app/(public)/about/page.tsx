@@ -53,7 +53,7 @@ export default async function AboutPage() {
               We&apos;ve been boring under driveways, tree lines, and septic fields up here ever since. Bill has more than 20 years in the trade, and we&apos;re from Williamsburg.
             </p>
             <p>
-              We own five directional drills and a hydrovac. The small rig fits in a tight backyard, and the bigger ones handle the long runs. If we have to drill close to your gas or water line, we uncover it with the hydrovac first so we can see it.
+              We own five directional drills. The small rig fits in a tight backyard, and the bigger ones handle the long runs. If we have to drill close to your gas or water line, we dig down to it by hand first so we can see it.
             </p>
             <p className="text-foreground font-medium">
               We started out in fiber optic internet service. Today we

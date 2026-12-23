@@ -6,7 +6,7 @@ import { Phone } from "lucide-react";
 export const metadata: Metadata = {
   title: "Boring FAQ: Cost, Depth & MISS DIG",
   description:
-    "What boring costs, how deep lines go in Michigan, MISS DIG rules, pipe sizes up to 6 inches, and the area we serve. Straight answers, free estimates.",
+    "What boring costs, how deep lines go in Michigan, MISS DIG rules, pipe sizes, and the area we serve. Straight answers, free estimates.",
   keywords: [
     "cost to bury a line",
     "how deep are water lines buried in Michigan",
@@ -22,8 +22,8 @@ const faqs = [
     id: "cost",
     question: "How much does it cost to bury a water or power line?",
     answer: [
-      "A typical bore up to 150 feet runs $3,000 in normal ground with a standard-size line, and most are done in a day or less. That covers drilling the path and pulling your pipe or conduit through. Rock or cobble, larger pipe, and entry and exit pits that are hard to dig cost more, and we tell you before we start.",
-      "An open trench might quote cheap, but once you add obstacle detours, driveway cuts, sprinkler repairs, backfill, topsoil, and seed, a 100-foot trench realistically lands between $2,300 and $6,000. Then you're watering all summer.",
+      "A typical bore up to 150 feet runs $3,000 in normal ground with a standard-size line, and most are done in a day or less. That covers drilling the path and pulling your pipe or conduit through. The pipe or conduit itself is extra. Rock or cobble, larger pipe, and entry and exit pits that are hard to dig cost more, and we tell you before we start.",
+      "An open trench might quote cheap, but once you add obstacle detours, driveway cuts, sprinkler repairs, backfill, topsoil, and seed, a 100-foot trench realistically lands between $2,300 and $6,000, and the pipe is extra there too. Then you're watering all summer.",
       "We look at your place before we give you a price.",
     ],
     cta: "Ask about your run",
@@ -32,7 +32,7 @@ const faqs = [
     id: "depth",
     question: "How deep are lines buried in Michigan?",
     answer: [
-      "It depends on what's in the pipe. Water lines have to sit below the frost line, and up here that's serious: figure around 42 inches minimum in Northern Michigan, with many local codes calling for 48 inches or more. Your local building department has the final word. Electrical is usually shallower, commonly 18 to 24 inches depending on whether it's in conduit, per code and your inspector.",
+      "It depends on what's in the pipe. Water lines have to sit below the frost line, and in Northern Michigan that's 42 to 72 inches deep. Your local building department has the final word. Electrical is usually shallower, commonly 18 to 24 inches depending on whether it's in conduit, per code and your inspector.",
       "A deeper trench means a wider cut, more spoil, and more money. A deeper bore costs about the same as a shallow one.",
     ],
     cta: "Ask us about depth for your project",
@@ -41,7 +41,7 @@ const faqs = [
     id: "yard-damage",
     question: "Does boring damage the yard?",
     answer: [
-      "No. The only digging is two small pits, one where the drill enters and one where it exits. Everything in between stays exactly as it is: lawn, trees, flower beds, irrigation. We fill the pits before we leave.",
+      "No. We dig two small pits, one where the drill enters and one where it exits, and we don't trench between them. If we have to cross an existing line, we dig down to it by hand so we can see it. We fill the holes before we leave.",
     ],
     cta: "See what your job would look like",
   },
@@ -49,8 +49,8 @@ const faqs = [
     id: "miss-dig",
     question: "Do I need to call MISS DIG?",
     answer: [
-      "Yes, and we make the call for you. Michigan law says the lines have to be marked before anyone digs or bores. It's free. Marking usually takes about 3 business days, and we schedule your bore right behind it.",
-      "If we need to expose an existing utility to bore past it safely, we do that with our hydrovac.",
+      "Yes, and we make the call for you. Michigan law says the lines have to be marked before anyone digs or bores. It's free. Marking takes at least 3 business days, and we schedule your bore after that.",
+      "If we need to uncover an existing utility to bore past it safely, we dig down to it by hand with shovels.",
     ],
     cta: "Start the process with a free estimate",
   },
@@ -75,7 +75,7 @@ const faqs = [
     id: "pipe-size",
     question: "What size pipe can you install?",
     answer: [
-      "We pull product up to 6 inches in diameter, from a half-inch water service up to irrigation mains and large casings. We run five directional drills, so there's a right-size machine for a backyard water line or a long commercial run.",
+      "Anything from a half-inch water service up to irrigation mains. 6 inch is commonly the largest pipe we pull, and we can do bigger. We run five directional drills, so there's a right-size machine for a backyard water line or a long commercial run.",
       "Not sure what size you need? Describe the job and we'll tell you.",
     ],
     cta: "Describe your job",

@@ -48,11 +48,11 @@ const tel = `tel:+1${COMPANY.phone.replace(/[^0-9]/g, "")}`;
 const steps = [
   {
     title: "Find what's already buried",
-    text: "MISS DIG marks the public utilities. Our locating specialist traces the private lines we cross, if they have a wire to follow, and the hydrovac exposes anything we need to cross.",
+    text: "MISS DIG marks the public utilities. Our locating specialist traces the private lines we cross, if they have a wire to follow, and we dig down by hand to anything we need to cross.",
   },
   {
     title: "Dig two small pits",
-    text: "One where the drill goes in and one where it comes out. That's all the digging there is.",
+    text: "One where the drill goes in and one where it comes out. We don't trench between them.",
   },
   {
     title: "Drill the path",
@@ -91,7 +91,7 @@ export default async function TownDrillingPage({
     },
     {
       question: `How much does it cost to bury a line in ${t.name}?`,
-      answer: `A typical bore up to 150 feet runs $3,000 and is done in a day or less. That covers drilling, pulling your pipe or conduit through, and cleanup. We look at the site before we give you a price.`,
+      answer: `A typical bore up to 150 feet runs $3,000 and is done in a day or less. That covers drilling, pulling your pipe or conduit through, and cleanup. The pipe or conduit itself is extra. We look at the site before we give you a price.`,
     },
     {
       question: "How soon can you get here?",
@@ -178,7 +178,7 @@ export default async function TownDrillingPage({
             </p>
           ))}
           <p className="mt-4 text-sm text-primary font-semibold uppercase tracking-wider">
-            Typical bore up to 150 ft: $3,000, done in a day or less. Free estimates.
+            Typical bore up to 150 ft: $3,000 plus the pipe, done in a day or less. Free estimates.
           </p>
           <div className="mt-8 flex flex-col sm:flex-row gap-4">
             <Link

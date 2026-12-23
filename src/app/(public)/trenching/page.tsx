@@ -7,7 +7,7 @@ import { ArrowRight, Check, Phone, X } from "lucide-react";
 const PAGE_URL = "https://fibernorth.com/trenching";
 const SEO_TITLE = "Trenching Service Near Traverse City, MI | FiberNorth";
 const META_DESCRIPTION =
-  "Need a trench for a water or electric line? We bury it by directional drilling instead. No trench, no torn-up yard. $3,000 for a typical bore. (231) 264-0757.";
+  "Need a trench for a water or electric line? We bury it by directional drilling instead. No torn-up yard. A typical bore is $3,000 plus the pipe. (231) 264-0757.";
 
 export const metadata: Metadata = {
   title: { absolute: SEO_TITLE },
@@ -63,7 +63,7 @@ const compare = [
   { label: "What happens to the yard", trench: "A ditch and a dirt pile the length of the run", bore: "Two small pits, one at each end" },
   { label: "Driveways and sidewalks", trench: "Saw-cut, removed, and repoured", bore: "We go under them" },
   { label: "Restoration", trench: "Backfill, topsoil, seed, and weeks of watering", bore: "Fill two small holes" },
-  { label: "Typical cost", trench: "$2,300 to $6,000 once restoration is counted", bore: "$3,000 for a bore up to 150 ft" },
+  { label: "Typical cost", trench: "$2,300 to $6,000 plus the pipe, once the yard is put back", bore: "$3,000 plus the pipe, for a bore up to 150 ft" },
   { label: "Time", trench: "Days of digging, then months of regrowth", bore: "A day or less" },
 ];
 
@@ -76,7 +76,7 @@ const faqs = [
   {
     question: "Is boring more expensive than trenching?",
     answer:
-      "Often it isn't, once you count everything. A trencher quote covers the digging. Then come driveway cuts, sprinkler repairs, backfill, topsoil, and seed. A realistic trench total runs $2,300 to $6,000. A typical bore up to 150 feet is $3,000 in normal ground, and the yard between the two pits is left alone.",
+      "Often it isn't, once you count everything. A trencher quote covers the digging. Then come driveway cuts, sprinkler repairs, backfill, topsoil, and seed. A realistic trench total runs $2,300 to $6,000. A typical bore up to 150 feet is $3,000 in normal ground, and the pipe is extra either way. The yard between the two pits is left alone.",
   },
   {
     question: "How deep can you put a water or electric line?",
@@ -159,7 +159,7 @@ export default function TrenchingPage() {
             Once you pay to fix the yard, a trench often costs about what drilling does. Sometimes more.
           </p>
           <p className="mt-3 text-sm text-primary font-semibold uppercase tracking-wider">
-            Typical bore up to 150 ft: $3,000, done in a day or less. Free estimates.
+            Typical bore up to 150 ft: $3,000 plus the pipe, done in a day or less. Free estimates.
           </p>
           <div className="mt-8 flex flex-col sm:flex-row gap-4">
             <Link
@@ -186,8 +186,8 @@ export default function TrenchingPage() {
             driveway cut, the sprinkler repairs, backfill, topsoil, seed, and
             weeks of watering. For a typical 100-foot run through an
             established lawn, that lands between $2,300 and $6,000. A typical bore
-            up to 150 feet is $3,000 in normal ground, and the yard between the
-            two pits is left alone.
+            up to 150 feet is $3,000 in normal ground. The pipe is extra either
+            way. The yard between the two pits is left alone.
           </p>
           <div className="border border-border rounded-lg overflow-hidden">
             <div className="hidden sm:grid grid-cols-[1fr_1fr_1fr] gap-4 p-4 bg-muted/40 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
@@ -253,11 +253,11 @@ export default function TrenchingPage() {
             <p className="text-sm text-muted-foreground leading-relaxed">
               MISS DIG marks the public lines and our locating specialist
               traces the private lines we cross, if they have a wire to
-              follow. We dig a small pit at each end, steer the drill
+              follow. If we have to cross a line, we dig down to it by hand
+              first. We dig a small pit at each end, steer the drill
               underground from one to the other, and pull your pipe or
               conduit back through. Then we fill the pits and go home. We
-              run five directional drills and our own hydrovac, so
-              there&apos;s a machine sized for a backyard or a long
+              run five directional drills, so there&apos;s a machine sized for a backyard or a long
               commercial run.
             </p>
             <Link

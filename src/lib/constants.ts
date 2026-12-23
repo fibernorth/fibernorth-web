@@ -53,12 +53,13 @@ export const FLEET = [
   { year: 2024, manufacturer: "Vermeer", model: "10x15", capability: "Small residential bores in tight spaces" },
   { year: 2018, manufacturer: "Vermeer", model: "20x22", capability: "Mid-size utility and residential boring" },
   { year: 2019, manufacturer: "Vermeer", model: "20x22", capability: "Mid-size utility and residential boring" },
-  { year: 2018, manufacturer: "Vermeer", model: "23x30", capability: "Large utility and commercial boring" },
+  { year: 2017, manufacturer: "Vermeer", model: "23x30", capability: "Large utility and commercial boring" },
   { year: 2024, manufacturer: "Vermeer", model: "23x30", capability: "Large utility and commercial boring" },
   { year: 0, manufacturer: "Vermeer", model: "1250", capability: "Vibratory plow for direct-bury installations" },
   { year: 0, manufacturer: "Kubota", model: "KX057", capability: "Excavation, bore pits, and restoration" },
   { year: 0, manufacturer: "Kubota", model: "KX040", capability: "Compact excavation and site work" },
-  { year: 0, manufacturer: "Yanmar", model: "SVL-40", capability: "Track loader for material handling and site prep" },
+  { year: 0, manufacturer: "Yanmar", model: "SV40", capability: "Compact excavation and site work" },
+  { year: 0, manufacturer: "Kubota", model: "SVL75-3", capability: "Track loader for material handling and site prep" },
   { year: 0, manufacturer: "Vermeer", model: "Hydrovac Trailer", capability: "Hydro excavation" },
 ] as const;
 

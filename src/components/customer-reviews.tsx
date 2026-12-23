@@ -8,7 +8,7 @@ const MAX_LENGTH = 420;
 
 export async function CustomerReviews({ count = 3 }: { count?: number }) {
   const reviews = (await getVisibleTestimonials())
-    .filter((t) => t.text.length <= MAX_LENGTH)
+    .filter((t) => t.text && t.text.length <= MAX_LENGTH)
     .sort((a, b) => b.text.length - a.text.length)
     .slice(0, count);
   if (reviews.length === 0) return null;

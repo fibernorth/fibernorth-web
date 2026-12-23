@@ -254,11 +254,13 @@ export default function TrenchingPage() {
             <h2 className="text-xl font-bold mb-3">How we do it instead</h2>
             <p className="text-sm text-muted-foreground leading-relaxed">
               MISS DIG marks the public lines and our locating specialist
-              finds the private ones. We dig a small pit at each end, steer
-              the drill underground from one to the other, and pull your pipe
-              or conduit back through. Then we fill the pits and go home. We
-              run five directional drills and our own hydrovac, so there&apos;s
-              a machine sized for a backyard or a long commercial run.
+              traces the private lines we cross, if they have a wire to
+              follow. We dig a small pit at each end, steer the drill
+              underground from one to the other, and pull your pipe or
+              conduit back through. Then we fill the pits and go home. We
+              run five directional drills and our own hydrovac, so
+              there&apos;s a machine sized for a backyard or a long
+              commercial run.
             </p>
             <Link
               href="/directional-drilling"

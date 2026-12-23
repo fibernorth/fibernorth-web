@@ -47,7 +47,7 @@ const work = [
   {
     icon: Radar,
     title: "Hydrovac and locating",
-    text: "MISS DIG on every job, a locating specialist on staff for private lines, and our own hydrovac to expose what we cross.",
+    text: "MISS DIG on every job, a locating specialist on staff to trace the private lines we cross, if they have a wire to follow, and our own hydrovac to expose what we cross.",
   },
   {
     icon: FileCheck,
@@ -125,7 +125,7 @@ const faqs = [
   {
     question: "How do you avoid hitting existing utilities?",
     answer:
-      "MISS DIG marks the public lines. Our locating specialist finds the private ones and double-checks the marks. Where we have to cross something, the hydrovac exposes it first.",
+      "MISS DIG marks the public lines. Our locating specialist traces the private lines we cross, if they have a wire to follow, and double-checks the marks. Where we have to cross something, the hydrovac exposes it first.",
   },
   {
     question: "How big a job can you take?",

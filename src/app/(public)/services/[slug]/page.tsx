@@ -235,9 +235,8 @@ export default async function ServiceDetailPage({
           <p className="mt-2 text-muted-foreground max-w-2xl mx-auto">
             Free estimates, no obligation. Most jobs are bored within a week
             of MISS DIG marking, and most jobs are done in a day or less.
-            Ground work in Michigan stops when the ground freezes, so if
-            this is on your list for the year, the schedule fills front to
-            back.
+            Frozen ground doesn&apos;t stop a directional drill, so we bore all
+            winter.
           </p>
           <div className="mt-6 flex flex-col sm:flex-row gap-4 justify-center">
             <Link

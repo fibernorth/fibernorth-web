@@ -44,7 +44,7 @@ const faqJsonLd = {
       name: "Is directional boring cheaper than digging a trench?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Often, yes — and almost always once you count restoration. Add driveway cuts, sprinkler repairs, backfill, topsoil, and seed, and the trench total lands between $2,300 and $6,000. A typical bore up to 150 feet is $3,000 in normal ground, and the yard between the two pits is left alone.",
+        text: "Often, yes, once you count fixing the yard. Add driveway cuts, sprinkler repairs, backfill, topsoil, and seed, and the trench total lands between $2,300 and $6,000. A typical bore up to 150 feet is $3,000 in normal ground, and the yard between the two pits is left alone.",
       },
     },
     {
@@ -101,7 +101,7 @@ const trenchCosts = [
   },
   {
     item: "Irrigation line repairs",
-    detail: "Trenchers find sprinkler lines the hard way, usually more than once",
+    detail: "If there are sprinklers in the lawn, the trencher usually hits them more than once",
     range: "$150 – $500",
   },
   {
@@ -134,7 +134,7 @@ const timeline = {
     { period: "Morning", event: "We show up, dig two small pits, set up the drill" },
     { period: "Midday", event: "Bore the path underground, pull your line back through" },
     { period: "Afternoon", event: "Pits filled, site cleaned up, crew gone" },
-    { period: "That evening", event: "Mow your lawn if you feel like it. You'd never know we were there." },
+    { period: "That evening", event: "You can mow if you feel like it." },
   ],
 };
 
@@ -156,17 +156,17 @@ const comparison = [
   {
     category: "Trees & Landscaping",
     trench: "The trencher cuts roots as it goes. A mature tree doesn't always survive that",
-    bore: "We pass underneath the roots. The tree never knows",
+    bore: "We drill under the roots",
   },
   {
     category: "Driveways & Sidewalks",
     trench: "Gets saw-cut, hauled off, and repoured, and the patch never quite matches",
-    bore: "We go under it. The concrete stays whole",
+    bore: "We go under it, so there's nothing to patch",
   },
   {
     category: "Restoration Needed",
     trench: "Backfill, compaction, topsoil, seed, and months of regrowth",
-    bore: "None. Fill two small holes and you're done",
+    bore: "We fill the two pits before we leave",
   },
   {
     category: "Time on Your Property",
@@ -175,13 +175,13 @@ const comparison = [
   },
   {
     category: "Irrigation Risk",
-    trench: "Trenchers find sprinkler lines the hard way, and then you pay to fix them",
+    trench: "The trencher cuts the sprinkler lines and you pay to fix them",
     bore: "We run below the sprinkler lines and never touch them",
   },
   {
     category: "Depth",
     trench: "Deeper lines mean a wider, costlier trench and more spoil to haul",
-    bore: "Nearly any depth for the same price — depth doesn't change the bill",
+    bore: "About the same price at nearly any depth",
   },
   {
     category: "Weather Dependence",
@@ -195,7 +195,7 @@ const steps = [
     num: "1",
     title: "Call & Schedule",
     description:
-      "You call us, describe the job. We schedule after MISS DIG markings are complete — usually 3 business days.",
+      "You call us, describe the job. We schedule after MISS DIG has marked the lines, which takes at least 3 business days.",
   },
   {
     num: "2",
@@ -207,7 +207,7 @@ const steps = [
     num: "3",
     title: "Bore",
     description:
-      "The drill head goes underground at a shallow angle, follows a precise path at the right depth, and surfaces at the exit point.",
+      "The drill head goes in at a shallow angle. We steer it underground and bring it up in the other pit.",
   },
   {
     num: "4",
@@ -235,13 +235,10 @@ export default function WhyTrenchlessPage() {
         <div className="text-center mb-16">
           <h1 className="text-4xl sm:text-5xl font-black tracking-tight">
             Need a Line Buried?{" "}
-            <span className="text-primary">Skip the Trench.</span>
+            Skip the Trench.
           </h1>
           <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-            Most people don&apos;t know you can bury a water, power, gas, or
-            internet line without digging up the yard. It&apos;s called
-            directional boring, and here&apos;s the honest math on why it beats
-            an open trench.
+            You can bury a water, power, gas, or internet line without digging up the yard. It&apos;s called directional boring. Here&apos;s what it costs next to a trench.
           </p>
         </div>
 
@@ -249,13 +246,10 @@ export default function WhyTrenchlessPage() {
         <section className="mb-20">
           <div className="bg-card border border-border rounded-lg p-8 sm:p-10">
             <h2 className="text-2xl sm:text-3xl font-bold mb-4">
-              Think Trenching Is Cheaper?{" "}
-              <span className="text-primary">Actually Add It Up.</span>
+              What a 100-Foot Trench Costs
             </h2>
             <p className="text-muted-foreground text-lg mb-8">
-              The trencher quote is only the first line item. Here&apos;s what a
-              typical 100-foot open trench through an established lawn really
-              involves, start to finish:
+              Digging is only part of the bill. Here&apos;s what usually goes into 100 feet of open trench across an established lawn.
             </p>
 
             <div className="border border-border rounded-lg overflow-hidden mb-6">
@@ -280,7 +274,7 @@ export default function WhyTrenchlessPage() {
               <div className="grid sm:grid-cols-[1fr_auto] gap-2 sm:gap-6 p-4 sm:p-5 border-t-2 border-destructive/30 bg-destructive/5">
                 <p className="font-bold">The real trench total</p>
                 <p className="font-bold text-destructive sm:text-right whitespace-nowrap">
-                  $2,300 – $6,000, plus months of looking at it
+                  $2,300 to $6,000, and months for the grass to come back
                 </p>
               </div>
             </div>
@@ -303,13 +297,11 @@ export default function WhyTrenchlessPage() {
             </div>
 
             <p className="text-lg font-medium mt-6">
-              That lands right in the middle of what the trench really costs.
-              And you skip the torn-up yard entirely.
+              That&apos;s toward the low end of the trench price, and the yard doesn&apos;t get torn up.
             </p>
             <p className="text-xs text-muted-foreground mt-4">
               Trench figures are illustrative, based on typical Northern
-              Michigan costs. Every property is different — that&apos;s why the
-              estimate is free.
+              Michigan costs. Your yard will be different, so we look at it before we give you a price.
             </p>
           </div>
         </section>
@@ -317,7 +309,7 @@ export default function WhyTrenchlessPage() {
         {/* Comparison Table */}
         <section className="mb-20">
           <h2 className="text-2xl sm:text-3xl font-bold text-center mb-10">
-            Trench vs. Bore — Side by Side
+            Trench and Bore, Side by Side
           </h2>
           <div className="space-y-4">
             {comparison.map((item) => (
@@ -346,12 +338,10 @@ export default function WhyTrenchlessPage() {
         {/* Timeline Comparison */}
         <section className="mb-20">
           <h2 className="text-2xl sm:text-3xl font-bold text-center mb-3">
-            Your Next Three Months,{" "}
-            <span className="text-primary">Two Ways</span>
+            How Long Your Yard Is Torn Up
           </h2>
           <p className="text-center text-muted-foreground mb-10 max-w-2xl mx-auto">
-            There&apos;s one cost nobody puts on the invoice: how long your yard
-            looks like a construction site.
+            The invoice won&apos;t say how long your yard is going to look like a construction site.
           </p>
           <div className="grid md:grid-cols-2 gap-8">
             <div className="bg-destructive/5 border-2 border-destructive/20 rounded-xl p-6 sm:p-8">
@@ -387,9 +377,6 @@ export default function WhyTrenchlessPage() {
                   </li>
                 ))}
               </ol>
-              <p className="mt-6 pt-4 border-t border-primary/20 text-sm font-semibold text-primary">
-                One day, and your yard is yours again.
-              </p>
             </div>
           </div>
         </section>
@@ -400,18 +387,13 @@ export default function WhyTrenchlessPage() {
             <div className="grid lg:grid-cols-2 gap-8 items-center">
               <div>
                 <h2 className="text-2xl sm:text-3xl font-bold mb-4">
-                  A Trench Has to Go <span className="text-primary">Around</span>.
-                  We Go <span className="text-primary">Under</span>.
+                  What We Drill Under
                 </h2>
                 <p className="text-muted-foreground mb-4">
-                  An open trench needs a clear path from point A to point B, and
-                  in a real yard that path almost never exists. So the trench
-                  winds around things, and every detour adds footage, labor,
-                  and risk. Or it goes straight through them.
+                  Most yards have something in the way. A trench either goes around it, which means more digging, or goes right through it.
                 </p>
                 <p className="font-medium">
-                  We just go underneath all of it, in a straight line. The run is
-                  shorter and nothing on the surface gets touched.
+                  We can usually drill underneath in a straight line, so the run is shorter.
                 </p>
               </div>
               <ul className="grid sm:grid-cols-2 gap-3">
@@ -469,23 +451,18 @@ export default function WhyTrenchlessPage() {
               <source src="/videos/bore-day-27s.mp4" type="video/mp4" />
             </video>
             <p className="mt-3 text-sm text-muted-foreground text-center">
-              27 seconds of an actual bore: the drill works from one spot, the
-              head steers underground, and it surfaces exactly where it was
-              aimed — in a small pit at the house.
+              This is 27 seconds of one of our bores. The drill sits in one spot, and we steer the head underground to a small pit at the house.
             </p>
           </div>
           <p className="text-muted-foreground text-center max-w-2xl mx-auto mb-10">
-            A recent one: a failing water line from the well to the house,
-            replaced by boring under a side hill — past the gas line, the old
-            water line, and the deck. This is all the &ldquo;digging&rdquo; the
-            yard ever saw.
+            This was a bad water line from the well to the house. We replaced it by boring under a side hill, past the gas line, the old water line, and the deck. The pictures show where we dug.
           </p>
           <div className="grid sm:grid-cols-2 gap-6">
             <figure className="bg-card border border-border rounded-lg overflow-hidden">
               <div className="relative aspect-[4/3]">
                 <Image
                   src="/images/jobs/waterline-exit-yard.jpg"
-                  alt="Yard with the wellhead circled near the driveway and the bore exit point in the lawn — no trench between them"
+                  alt="Yard with the wellhead circled near the driveway and the spot in the lawn where the bore came out"
                   fill
                   className="object-cover"
                   sizes="(max-width: 640px) 100vw, 50vw"
@@ -493,37 +470,35 @@ export default function WhyTrenchlessPage() {
               </div>
               <figcaption className="p-4 text-sm text-muted-foreground">
                 The run started at the well (circled) and ended at the house.
-                Everything between stayed exactly as you see it.
+                We didn&apos;t dig in between.
               </figcaption>
             </figure>
             <figure className="bg-card border border-border rounded-lg overflow-hidden">
               <div className="relative aspect-[4/3]">
                 <Image
                   src="/images/jobs/waterline-pullback-slot.jpg"
-                  alt="New water line emerging through a narrow slot in an otherwise untouched lawn"
+                  alt="New black water line coming up out of a narrow slot in the lawn"
                   fill
                   className="object-cover"
                   sizes="(max-width: 640px) 100vw, 50vw"
                 />
               </div>
               <figcaption className="p-4 text-sm text-muted-foreground">
-                The new line comes up through a slot you could cover with a
-                boot. That&apos;s the whole excavation.
+                This is where the new line comes up.
               </figcaption>
             </figure>
             <figure className="bg-card border border-border rounded-lg overflow-hidden">
               <div className="relative aspect-[4/3]">
                 <Image
                   src="/images/jobs/waterline-pit-at-house.jpg"
-                  alt="Small connection pit beside the house foundation with the deck protected by a tarp"
+                  alt="Pit dug beside the house with the new line in it and dirt piled on a tarp"
                   fill
                   className="object-cover"
                   sizes="(max-width: 640px) 100vw, 50vw"
                 />
               </div>
               <figcaption className="p-4 text-sm text-muted-foreground">
-                One small pit at the house to make the connection — spoil on a
-                tarp, deck untouched.
+                The pit at the house, where the new line gets connected.
               </figcaption>
             </figure>
             <figure className="bg-card border border-border rounded-lg overflow-hidden">
@@ -537,8 +512,7 @@ export default function WhyTrenchlessPage() {
                 />
               </div>
               <figcaption className="p-4 text-sm text-muted-foreground">
-                The bore ran under this hillside. The plantings, boulder, and
-                ground cover never knew we were there.
+                The bore ran under this hillside.
               </figcaption>
             </figure>
           </div>
@@ -559,16 +533,14 @@ export default function WhyTrenchlessPage() {
               <TreePine className="h-10 w-10 text-primary mx-auto mb-4" />
               <h3 className="text-lg font-bold mb-2">No Torn-Up Yard</h3>
               <p className="text-sm text-muted-foreground">
-                The lawn, the trees, the driveway, the sprinkler lines — all of
-                it stays exactly where it was.
+                We don&apos;t dig between the pits, so there&apos;s not much yard to fix.
               </p>
             </div>
             <div className="bg-card border border-border rounded-lg p-6 text-center">
               <DollarSign className="h-10 w-10 text-primary mx-auto mb-4" />
-              <h3 className="text-lg font-bold mb-2">The Math Holds Up</h3>
+              <h3 className="text-lg font-bold mb-2">Often About the Same Money</h3>
               <p className="text-sm text-muted-foreground">
-                No topsoil to haul in, no seed, no sprinkler repairs. Add up
-                what a trench really costs and boring often comes out ahead.
+                You aren&apos;t paying for topsoil, seed, or sprinkler repairs afterward, and that&apos;s a big part of what a trench costs.
               </p>
             </div>
           </div>
@@ -577,11 +549,10 @@ export default function WhyTrenchlessPage() {
         {/* CTA */}
         <section className="text-center bg-card border border-border rounded-lg p-10">
           <h2 className="text-2xl font-bold">
-            Ready to Keep Your Yard Intact?
+            Got a Line to Bury?
           </h2>
           <p className="mt-2 text-muted-foreground">
-            Free estimates, no obligation. We&apos;ll show you exactly how your
-            line goes in without a trench.
+            Estimates are free. Tell us where it starts and where it needs to end up.
           </p>
           <Link
             href="/contact"

@@ -3,31 +3,31 @@ export const SERVICES = [
     name: "Water Lines",
     slug: "water-lines",
     icon: "Droplets",
-    shortDescription: "Water line installation to garages, pole barns, outbuildings, and new construction without disturbing your yard.",
+    shortDescription: "Water out to the garage, the pole barn, or a new house.",
   },
   {
     name: "Septic Lines",
     slug: "septic",
     icon: "Container",
-    shortDescription: "Septic line boring and pump-up system installations with minimal ground disturbance.",
+    shortDescription: "Septic lines and pump-up systems, drilled under the lawn.",
   },
   {
     name: "Drainage",
     slug: "drainage",
     icon: "CloudRain",
-    shortDescription: "Underground drainage solutions to move water away from buildings and prevent flooding.",
+    shortDescription: "Downspouts, French drains, and foundation drains, run underground and away from the building.",
   },
   {
     name: "Power Lines",
     slug: "power",
     icon: "Zap",
-    shortDescription: "Underground power conduit to outbuildings, pole barns, shops, and new construction.",
+    shortDescription: "Conduit out to the barn, shop, or garage. Your electrician pulls the wire.",
   },
   {
     name: "Gas Lines",
     slug: "gas",
     icon: "Flame",
-    shortDescription: "Gas line boring for residential and commercial propane and natural gas installations.",
+    shortDescription: "Propane and natural gas lines, for a house or a business.",
   },
   {
     name: "Irrigation",
@@ -39,13 +39,13 @@ export const SERVICES = [
     name: "Fiber & Cable to Outbuildings",
     slug: "fiber",
     icon: "Wifi",
-    shortDescription: "Run fiber optic or cable to your pole barn, shop, or outbuilding without trenching.",
+    shortDescription: "Internet from the house out to the pole barn or shop.",
   },
   {
     name: "Culvert & Driveway Boring",
     slug: "culvert-driveway",
     icon: "Route",
-    shortDescription: "Bore under driveways, roads, and culverts without cutting or patching surfaces.",
+    shortDescription: "A pipe or wire under the driveway or road, without cutting it.",
   },
 ] as const;
 

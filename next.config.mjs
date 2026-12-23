@@ -49,6 +49,8 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // Older blog posts link here for a free estimate.
+      { source: "/quote", destination: "/contact", permanent: true },
       { source: "/careers", destination: "/employment", permanent: true },
       { source: "/jobs", destination: "/employment", permanent: true },
       // Thin, orphaned page whose proof points live on /fiber-construction.

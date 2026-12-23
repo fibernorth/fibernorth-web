@@ -1,6 +1,7 @@
 import { jsonLdScript } from "@/lib/json-ld";
 import Link from "next/link";
 import Image from "next/image";
+import { CustomerReviews } from "@/components/customer-reviews";
 import { COMPANY, SERVICE_COUNTIES, SERVICES, TRUST_SIGNALS } from "@/lib/constants";
 
 const jsonLd = {
@@ -82,6 +83,44 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   FileText,
 };
 
+const WHO = [
+  {
+    title: "Homeowners",
+    text: "Water, power, gas, or internet out to the garage or pole barn.",
+    src: "/images/home/fiber-box-pole-barn.jpg",
+    alt: "Fiber box and conduit on the side of a pole barn",
+    href: "/services",
+    link: "Lines we bury",
+  },
+  {
+    title: "Builders & Contractors",
+    text: "If you need a boring sub, call us. We usually bore within a week of the go-ahead.",
+    src: "/images/home/pedestal-open.jpg",
+    alt: "Open fiber pedestal with orange conduits coming up and cable coiled inside",
+    href: "/for-contractors",
+    link: "For contractors",
+  },
+  {
+    title: "Farmers",
+    text: "We bore irrigation lines under your fields, so you can keep working while we're there.",
+    src: "/images/home/handhole-farm.jpg",
+    alt: "Marker post and buried access box in a rural yard with sheds behind it",
+    href: "/services/irrigation",
+    link: "Irrigation lines",
+  },
+  {
+    title: "ISPs & Telecom",
+    text: "This is where we started. Mainline, FTTP drops, blowing, and splicing.",
+    src: "/images/home/conduit-reels.jpg",
+    alt: "Reels of orange conduit on a trailer, paying out along a road",
+    href: "/fiber-construction",
+    link: "Fiber construction",
+  },
+];
+
+// The reviews come from the site admin, so pick up new ones without a deploy.
+export const revalidate = 60;
+
 export default function HomePage() {
   return (
     <>
@@ -89,27 +128,14 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdScript(jsonLd) }}
       />
-      {/* Hero */}
-      <section className="relative py-24 sm:py-32 lg:py-44 overflow-hidden">
-        <Image
-          src="/images/hero-estate.jpg"
-          alt="Northern Michigan home with an untouched lawn after underground utility installation by directional boring"
-          fill
-          className="object-cover object-bottom"
-          priority
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/40 to-transparent" />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <p className="mb-4 text-sm font-semibold uppercase tracking-wider text-primary">
-              Directional Drilling in Northern Michigan
-            </p>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white">
-              Bury a New Line Without
-              <br />
-              <span className="text-primary">Digging Up Your Yard</span>
+      {/* Hero: words on a solid panel, our own drill beside them */}
+      <section className="bg-foreground text-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-20 grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+          <div>
+            <h1 className="text-4xl sm:text-5xl font-black tracking-tight">
+              Bury a New Line Without Digging Up Your Yard
             </h1>
-            <p className="mt-6 text-lg sm:text-xl text-white/80">
+            <p className="mt-5 text-lg sm:text-xl text-white/85">
               We use{" "}
               <Link
                 href="/directional-drilling"
@@ -117,28 +143,39 @@ export default function HomePage() {
               >
                 directional drilling
               </Link>{" "}
-              to go underneath your lawn, trees, and driveway and pull the
-              line through. Water, power, gas, septic, or internet. Two small
-              holes and we&apos;re gone. Serving Northern Michigan from
-              Williamsburg.
+              to go under your lawn, trees, and driveway and pull the line
+              through. Water, power, gas, septic, or internet. We work all over
+              Northern Michigan out of our shop in Williamsburg.
             </p>
-            <p className="mt-3 text-sm text-primary font-semibold uppercase tracking-wider">
-              Typical bore up to 150 ft: $3,000, done in a day or less. Free estimates.
+            <p className="mt-4 text-lg font-semibold text-white">
+              A typical bore up to 150 ft is $3,000 and takes a day or less.
+              Estimates are free.
             </p>
-            <div className="mt-8 flex flex-col sm:flex-row items-start gap-4">
+            <div className="mt-7 flex flex-col sm:flex-row items-stretch sm:items-start gap-3 sm:gap-4">
+              <a
+                href={`tel:+1${COMPANY.phone.replace(/[^0-9]/g, "")}`}
+                className="inline-flex items-center justify-center gap-2 px-8 py-3 bg-white text-foreground font-semibold rounded-lg hover:bg-white/90 transition-colors text-lg"
+              >
+                <Phone className="h-5 w-5" />
+                Call {COMPANY.phone}
+              </a>
               <Link
                 href="/contact"
-                className="px-8 py-3 bg-primary text-primary-foreground font-semibold rounded-lg hover:bg-primary/90 transition-colors text-lg shadow-lg"
+                className="text-center px-8 py-3 bg-primary text-primary-foreground font-semibold rounded-lg hover:bg-primary/90 transition-colors text-lg"
               >
                 Ask About Your Project
               </Link>
-              <Link
-                href="/why-trenchless"
-                className="px-8 py-3 bg-white/10 backdrop-blur text-white font-medium rounded-lg hover:bg-white/20 transition-colors text-lg border border-white/20"
-              >
-                Why Trenchless?
-              </Link>
             </div>
+          </div>
+          <div className="relative w-full aspect-[3/2] rounded-lg overflow-hidden">
+            <Image
+              src="/images/home/drill-set-up.jpg"
+              alt="Directional drill set up at the corner of a road, with two crew members in safety vests and utility flags in the grass"
+              fill
+              className="object-cover"
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              priority
+            />
           </div>
         </div>
       </section>
@@ -168,87 +205,52 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-3xl sm:text-4xl font-black">
-              Think Trenching Is <span className="text-primary">Cheaper?</span>
+              What a Trench Costs Next to a Bore
             </h2>
             <p className="mt-3 text-lg text-muted-foreground max-w-2xl mx-auto">
-              A trench for the same run typically costs $2,300&ndash;$6,000
-              before you touch the restoration. Add it up, then compare.
+              By the time the yard is put back, a trench for the same run
+              usually costs $2,300 to $6,000.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-8 mb-12">
-            {/* Trenching column */}
-            <div className="bg-destructive/5 border-2 border-destructive/20 rounded-xl p-6 sm:p-8">
-              <div className="flex items-center gap-3 mb-6">
-                <div className="w-10 h-10 bg-destructive/10 rounded-full flex items-center justify-center">
-                  <span className="text-destructive font-black text-lg">✕</span>
-                </div>
-                <h3 className="text-xl font-bold">Open Trench</h3>
-              </div>
-              <ul className="space-y-3">
+          <div className="grid md:grid-cols-2 gap-8 mb-10">
+            <div className="bg-background border border-border rounded-lg p-6 sm:p-8">
+              <h3 className="text-xl font-bold mb-4">Open trench</h3>
+              <ul className="list-disc pl-5 space-y-2 text-muted-foreground">
                 {[
-                  "Trencher rental or excavator hire",
-                  "Labor to dig the trench",
-                  "Labor to backfill and compact",
-                  "New topsoil delivery and spreading",
-                  "Grass seed or sod installation",
-                  "Risk of cutting irrigation lines",
-                  "Risk of damaging tree root systems",
-                  "Driveway or sidewalk cut and repatch",
-                  "Weeks or months waiting for regrowth",
+                  "A trencher or an excavator",
+                  "Labor to dig it, fill it back in, and pack it down",
+                  "Topsoil, then seed or sod",
+                  "Cutting and patching the driveway, if it's in the way",
+                  "Fixing sprinkler lines the trencher hit",
+                  "Cut tree roots",
+                  "Weeks of waiting on the grass",
                 ].map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-sm">
-                    <span className="text-destructive mt-0.5 font-bold">+</span>
-                    <span className="text-muted-foreground">{item}</span>
-                  </li>
+                  <li key={item}>{item}</li>
                 ))}
               </ul>
-              <div className="mt-6 pt-4 border-t border-destructive/20">
-                <p className="text-sm font-semibold text-destructive">
-                  Typically $2,300&ndash;$6,000, plus restoration, plus weeks
-                  of waiting for grass
-                </p>
-              </div>
+              <p className="mt-6 pt-4 border-t border-border font-semibold">
+                Usually $2,300 to $6,000 with the yard put back
+              </p>
             </div>
 
-            {/* Boring column */}
-            <div className="bg-primary/5 border-2 border-primary/20 rounded-xl p-6 sm:p-8">
-              <div className="flex items-center gap-3 mb-6">
-                <div className="w-10 h-10 bg-accent/10 rounded-full flex items-center justify-center">
-                  <span className="text-accent font-black text-lg">✓</span>
-                </div>
-                <h3 className="text-xl font-bold">Directional Bore</h3>
-              </div>
-              <ul className="space-y-3">
+            <div className="bg-background border-2 border-primary rounded-lg p-6 sm:p-8">
+              <h3 className="text-xl font-bold mb-4">Directional bore</h3>
+              <ul className="list-disc pl-5 space-y-2">
                 {[
-                  "Two small holes — entry and exit",
-                  "In and out in a day or less",
-                  "The yard in between stays put",
-                  "Only the two pits to fill back in",
-                  "Irrigation lines stay untouched",
-                  "Trees and landscaping stay intact",
-                  "Driveways and sidewalks stay whole",
-                  "Same price at nearly any depth",
-                  "The lawn between the pits is left alone",
+                  "A small pit at each end, filled back in before we leave",
+                  "We go under the driveway, tree roots, and sprinkler lines",
+                  "Going deeper costs about the same",
+                  "Most jobs done in a day or less",
                 ].map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-sm">
-                    <span className="text-accent mt-0.5 font-bold">✓</span>
-                    <span>{item}</span>
-                  </li>
+                  <li key={item}>{item}</li>
                 ))}
               </ul>
-              <div className="mt-6 pt-4 border-t border-primary/20">
-                <p className="text-sm font-semibold text-primary">
-                  Typical bore up to 150 ft: $3,000. One price, done in a day or less.
-                </p>
-              </div>
+              <p className="mt-6 pt-4 border-t border-border font-semibold">
+                $3,000 for a typical bore up to 150 ft in normal ground
+              </p>
             </div>
           </div>
-
-          <p className="text-center text-muted-foreground mb-8">
-            One more thing: a deeper trench costs more. A deeper bore
-            doesn&apos;t.
-          </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
@@ -268,39 +270,38 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Your Yard Stays Intact - Image Section */}
-      <section className="relative py-20 sm:py-28 overflow-hidden">
-        <Image
-          src="/images/yard-pristine.jpg"
-          alt="Home landscaping left intact after a trenchless underground line installation"
-          fill
-          className="object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-transparent" />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-xl">
-            <h2 className="text-3xl sm:text-4xl font-black text-white">
-              Your Yard Stays <span className="text-primary">Your Yard</span>
-            </h2>
-            <p className="mt-4 text-white/80 text-lg">
-              A trench takes the lawn with it, and sometimes the sprinkler
-              lines and tree roots too. A bore takes two small holes. Everything
-              between them stays where it is.
+      <CustomerReviews />
+
+      {/* What gets dug: a real job */}
+      <section className="py-16 sm:py-20 bg-card">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+          <div className="relative w-full aspect-[4/3] rounded-lg overflow-hidden">
+            <Image
+              src="/images/home/waterline-slot.jpg"
+              alt="New black water line coming up out of a narrow slot in the lawn"
+              fill
+              className="object-cover"
+              sizes="(max-width: 1024px) 100vw, 50vw"
+            />
+          </div>
+          <div>
+            <h2 className="text-3xl sm:text-4xl font-black">What Gets Dug</h2>
+            <p className="mt-4 text-lg text-muted-foreground">
+              A small pit at each end. We drill from one to the other and pull
+              your line back through, so the lawn in between doesn&apos;t get
+              dug. This is one end of a water line we replaced from the well to
+              the house.
             </p>
-            <div className="mt-6 flex flex-wrap gap-4">
-              <div className="bg-white/10 backdrop-blur rounded-lg px-4 py-3 border border-white/20">
-                <p className="text-2xl font-black text-primary">$3,000</p>
-                <p className="text-xs text-white/70">Typical bore up to 150 ft, normal ground</p>
-              </div>
-              <div className="bg-white/10 backdrop-blur rounded-lg px-4 py-3 border border-white/20">
-                <p className="text-2xl font-black text-primary">1 Day</p>
-                <p className="text-xs text-white/70">Most jobs done in a day or less</p>
-              </div>
-              <div className="bg-white/10 backdrop-blur rounded-lg px-4 py-3 border border-white/20">
-                <p className="text-2xl font-black text-primary">1 Week</p>
-                <p className="text-xs text-white/70">Usual time from go-ahead to bore</p>
-              </div>
-            </div>
+            <p className="mt-4 text-lg text-muted-foreground">
+              We usually bore within a week of your go-ahead, and most jobs
+              take a day or less.
+            </p>
+            <Link
+              href="/why-trenchless"
+              className="mt-5 inline-block text-primary font-semibold text-lg hover:underline"
+            >
+              See the whole job, with video
+            </Link>
           </div>
         </div>
       </section>
@@ -311,8 +312,7 @@ export default function HomePage() {
           <div className="text-center mb-12">
             <h2 className="text-3xl sm:text-4xl font-bold">What We Install</h2>
             <p className="mt-3 text-muted-foreground text-lg">
-              Underground utility installations without the mess. Most of
-              these go in by{" "}
+              These are the lines we put in. Most of them go in by{" "}
               <Link href="/directional-drilling" className="text-primary hover:underline">
                 directional drilling
               </Link>
@@ -364,73 +364,44 @@ export default function HomePage() {
       <section className="py-16 sm:py-20 bg-card">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-3xl sm:text-4xl font-bold text-center mb-12">
-            Who We <span className="text-primary">Work With</span>
+            Who We Work With
           </h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            <div className="text-center">
-              <div className="relative w-full aspect-[4/3] rounded-xl overflow-hidden mb-4">
-                <Image src="/images/house-garage.jpg" alt="Detached garage with buried power and water lines run without trenching" fill className="object-cover" />
-              </div>
-              <h3 className="text-lg font-bold">Homeowners</h3>
-              <p className="text-sm text-muted-foreground mt-2">
-                Running water, power, gas, or internet to your garage, pole
-                barn, or outbuilding — without tearing up your yard.
-              </p>
-            </div>
-            <div className="text-center">
-              <div className="relative w-full aspect-[4/3] rounded-xl overflow-hidden mb-4">
-                <Image src="/images/construction-crew.jpg" alt="FiberNorth boring crew working with a contractor on a utility installation" fill className="object-cover" />
-              </div>
-              <h3 className="text-lg font-bold">Builders &amp; Contractors</h3>
-              <p className="text-sm text-muted-foreground mt-2">
-                Need a boring sub? We show up on time with the right rig and
-                get it done. No drama, no delays.
-              </p>
-            </div>
-            <div className="text-center">
-              <div className="relative w-full aspect-[4/3] rounded-xl overflow-hidden mb-4">
-                <Image src="/images/pole-barn.jpg" alt="Pole barn with underground power and water lines installed by directional boring" fill className="object-cover" />
-              </div>
-              <h3 className="text-lg font-bold">Farmers</h3>
-              <p className="text-sm text-muted-foreground mt-2">
-                Irrigation lines installed across fields with minimal
-                disruption to your land and operation.
-              </p>
-            </div>
-            <div className="text-center">
-              <div className="relative w-full aspect-[4/3] rounded-xl overflow-hidden mb-4">
-                <Image src="/images/construction-crew.jpg" alt="FiberNorth crew boring underground fiber optic mainline for an ISP build" fill className="object-cover" />
-              </div>
-              <h3 className="text-lg font-bold">ISPs &amp; Telecom</h3>
-              <p className="text-sm text-muted-foreground mt-2">
-                Fiber construction is where we started — mainline, FTTP drops,
-                blowing, and splicing.{" "}
-                <Link href="/fiber-construction" className="text-primary font-medium hover:underline">
-                  Fiber construction →
+            {WHO.map((w) => (
+              <div key={w.title}>
+                <div className="relative w-full aspect-[4/3] rounded-lg overflow-hidden mb-4">
+                  <Image
+                    src={w.src}
+                    alt={w.alt}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  />
+                </div>
+                <h3 className="text-lg font-bold">{w.title}</h3>
+                <p className="text-sm text-muted-foreground mt-2">{w.text}</p>
+                <Link
+                  href={w.href}
+                  className="mt-2 inline-block text-sm text-primary font-medium hover:underline"
+                >
+                  {w.link}
                 </Link>
-              </p>
-            </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
       {/* CTA */}
-      <section className="relative py-20 sm:py-24 overflow-hidden">
-        <Image
-          src="/images/backyard-trees.jpg"
-          alt="Backyard with mature trees preserved by boring utilities underneath instead of trenching"
-          fill
-          className="object-cover"
-        />
-        <div className="absolute inset-0 bg-black/60" />
-        <div className="relative max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <section className="py-16 sm:py-20 bg-foreground">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl sm:text-4xl font-black text-white">
             Find Out What Your Job Would Cost
           </h2>
           <p className="mt-4 text-white/80 text-lg">
-            Free estimates, no obligation. Most jobs are scheduled within 3
-            days and done in a day or less. Tell us where the line needs to go
-            and we&apos;ll take it from there.
+            Estimates are free. We usually bore within a week of your go-ahead,
+            and most jobs take a day or less. Tell us where the line needs to
+            go.
           </p>
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link

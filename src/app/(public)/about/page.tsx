@@ -10,7 +10,7 @@ export const revalidate = 60;
 export const metadata: Metadata = {
   title: "Directional Drilling Contractor Since 2011",
   description:
-    "FiberNorth Underground — founded in 2011 by Bill Gaylord. Over a decade of directional drilling and underground utility expertise in Northern Michigan.",
+    "Bill Gaylord started FiberNorth in 2011. We're a directional drilling company in Williamsburg, MI. Meet the crew that shows up.",
 };
 
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -39,38 +39,21 @@ export default async function AboutPage() {
         {/* Story */}
         <div className="max-w-3xl mx-auto mb-20">
           <h1 className="text-4xl sm:text-5xl font-black tracking-tight text-center mb-10">
-            Who <span className="text-primary">Shows Up</span>
+            Who Shows Up
           </h1>
 
           <div className="prose prose-neutral prose-lg max-w-none space-y-4 text-muted-foreground">
             <p>
-              Letting a crew drill under your yard is a trust decision. Who are
-              they? Do they know where your gas and water lines run? Will the
-              lawn look like anything happened? Fair questions. Here are the
-              answers.
+              Before you let a crew drill under your yard, you ought to know who they are.
             </p>
             <p>
-              FiberNorth was founded in 2011 by Bill Gaylord while serving
-              as President of 186Networks. Bill saw fiber internet transforming
-              Northern Michigan and launched FiberNorth to build the underground
-              infrastructure to make it happen. When he stepped away from
-              186Networks in 2022, it was to focus on FiberNorth full time.
+              Bill Gaylord started FiberNorth in 2011, while he was President of 186Networks. Fiber internet was coming to Northern Michigan and somebody had to put it in the ground. He left 186Networks in 2022 to run FiberNorth full time.
             </p>
             <p>
-              That&apos;s more than a decade of boring thousands of feet beneath
-              Northern Michigan — under driveways, tree lines, and septic fields
-              — built on Bill&apos;s more than 20 years in the trade. When the
-              crew pulls into your driveway, it&apos;s a local company from
-              Williamsburg, not a franchise passing through. We work where we
-              live, and our reputation rides on every yard we leave behind.
+              We&apos;ve been boring under driveways, tree lines, and septic fields up here ever since. Bill has more than 20 years in the trade, and we&apos;re from Williamsburg.
             </p>
             <p>
-              We also own our equipment — five directional drills plus a
-              hydrovac. That means the machine that fits your job, a compact
-              rig for a tight backyard or a bigger one for a long run, and
-              before we drill near your existing utilities, the hydrovac
-              exposes them so we see them instead of guessing. Nothing is
-              rented, so your job never waits on a rental yard.
+              We own five directional drills and a hydrovac. The small rig fits in a tight backyard, and the bigger ones handle the long runs. If we have to drill close to your gas or water line, we uncover it with the hydrovac first so we can see it.
             </p>
             <p className="text-foreground font-medium">
               We started out in fiber optic internet service. Today we
@@ -82,8 +65,7 @@ export default async function AboutPage() {
               <Link href="/business-internet" className="text-primary hover:underline">
                 business internet service
               </Link>{" "}
-              only. From a water line to your new garage to a multi-mile fiber
-              build, it&apos;s the same crews and the same standard.
+              only. The same crews do the water line to your garage and the multi-mile fiber builds.
             </p>
           </div>
         </div>
@@ -97,11 +79,7 @@ export default async function AboutPage() {
                 Directional Drilling &amp; Trenchless Installations
               </h3>
               <p className="text-muted-foreground">
-                Our directional drilling and advanced plowing equipment installs
-                water lines, electric lines, sewer lines, drainage, septic,
-                irrigation, and conduit with minimal ground disturbance. Faster,
-                cleaner, and often more cost-effective than open trenching — and
-                our equipment runs in any weather, year-round.
+                We drill or plow in water, electric, sewer, drainage, septic, and irrigation lines, and conduit. We work year-round.
               </p>
             </div>
             <div>
@@ -121,14 +99,11 @@ export default async function AboutPage() {
                 Utility Location
               </h3>
               <p className="text-muted-foreground">
-                We locate existing underground utilities before any work
-                begins, with a locating specialist on staff.
+                MISS DIG marks the public lines. We trace the private lines we cross, if they have a wire to follow.
               </p>
             </div>
             <p className="text-sm text-muted-foreground italic">
-              We also offer network design, troubleshooting, and wireless
-              installations for clients who need connectivity work alongside
-              the underground portion.
+              We can also design and troubleshoot a network, or put in wireless, if your job needs it.
             </p>
           </div>
         </div>

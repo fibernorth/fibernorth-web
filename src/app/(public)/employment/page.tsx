@@ -18,7 +18,7 @@ export const revalidate = 60;
 export const metadata: Metadata = {
   title: "Careers: Drill Operators & Crew",
   description:
-    "Join FiberNorth Underground — hiring directional drill operators, plow operators, laborers, and crew foremen in Northern Michigan.",
+    "Work on a directional drilling crew out of Williamsburg, MI. See open jobs or send us your information.",
 };
 
 const benefits = [
@@ -53,9 +53,9 @@ const benefits = [
       "Bring us somebody good and we'll pay you for it. Just ask.",
   },
   {
-    title: "No Egos, No Politics",
+    title: "Treat People Right",
     description:
-      "Clear expectations, mutual respect. We do the work and treat people right.",
+      "You'll know what's expected of you, and we'll treat you right.",
   },
   {
     title: "Steady Seasonal Work",
@@ -72,19 +72,17 @@ export default async function EmploymentPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <h1 className="text-4xl sm:text-5xl font-black tracking-tight">
-            Join <span className="text-primary">Our Crew</span>
+            Join Our Crew
           </h1>
           <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-            FiberNorth Underground is growing. We need good people who want
-            steady work, fair pay, and a crew that respects their time. We work
-            hard and go home — no egos, no politics.
+            We hire people who want steady work and fair pay. We work hard during the week and go home at night.
           </p>
         </div>
 
         {/* Benefits */}
         <div className="mb-12">
           <h2 className="text-2xl font-bold mb-6">
-            What We <span className="text-primary">Offer</span>
+            What We Offer
           </h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {benefits.map((benefit) => (
@@ -247,7 +245,7 @@ export default async function EmploymentPage() {
             </a>
           </div>
           <p className="text-xs text-muted-foreground mt-4">
-            Know someone who&apos;d be a good fit? Referral bonus available — ask us.
+            Know someone who&apos;d be a good fit? There&apos;s a referral bonus. Ask us.
           </p>
 
           <div className="mt-8 pt-8 border-t border-border">

@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const description =
     post.metaDescription ||
     post.excerpt ||
-    `${post.title} — plain answers from a Northern Michigan directional boring contractor.`;
+    `${post.title}. From FiberNorth, a directional drilling company in Williamsburg, MI.`;
   const url = `https://fibernorth.com/blog/${post.slug}`;
 
   return {

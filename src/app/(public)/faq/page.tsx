@@ -23,8 +23,8 @@ const faqs = [
     question: "How much does it cost to bury a water or power line?",
     answer: [
       "A typical bore up to 150 feet runs $3,000 in normal ground with a standard-size line, and most are done in a day or less. That covers drilling the path and pulling your pipe or conduit through. Rock or cobble, larger pipe, and entry and exit pits that are hard to dig cost more, and we tell you before we start.",
-      "An open trench might quote cheap, but once you add obstacle detours, driveway cuts, sprinkler repairs, backfill, topsoil, and seed, a 100-foot trench realistically lands between $2,300 and $6,000. Then you water dirt all summer.",
-      "Every property is different, which is why estimates are free.",
+      "An open trench might quote cheap, but once you add obstacle detours, driveway cuts, sprinkler repairs, backfill, topsoil, and seed, a 100-foot trench realistically lands between $2,300 and $6,000. Then you're watering all summer.",
+      "We look at your place before we give you a price.",
     ],
     cta: "Ask about your run",
   },
@@ -33,7 +33,7 @@ const faqs = [
     question: "How deep are lines buried in Michigan?",
     answer: [
       "It depends on what's in the pipe. Water lines have to sit below the frost line, and up here that's serious: figure around 42 inches minimum in Northern Michigan, with many local codes calling for 48 inches or more. Your local building department has the final word. Electrical is usually shallower, commonly 18 to 24 inches depending on whether it's in conduit, per code and your inspector.",
-      "A deeper trench means a wider cut, more spoil, and more money. A deeper bore costs about the same as a shallow one. Frost depth doesn't scare us.",
+      "A deeper trench means a wider cut, more spoil, and more money. A deeper bore costs about the same as a shallow one.",
     ],
     cta: "Ask us about depth for your project",
   },
@@ -42,7 +42,6 @@ const faqs = [
     question: "Does boring damage the yard?",
     answer: [
       "No. The only digging is two small pits, one where the drill enters and one where it exits. Everything in between stays exactly as it is: lawn, trees, flower beds, irrigation. We fill the pits before we leave.",
-      "Our standard is simple: the lawn between the two pits is left alone, and the pits are filled back in.",
     ],
     cta: "See what your job would look like",
   },
@@ -50,8 +49,8 @@ const faqs = [
     id: "miss-dig",
     question: "Do I need to call MISS DIG?",
     answer: [
-      "Yes — Michigan law requires existing utilities to be marked before any digging or boring. MISS DIG is free, and we handle the coordination as part of the job. Marking usually takes about 3 business days, and we schedule your bore right behind it.",
-      "If we need to expose an existing utility to bore past it safely, our hydrovac truck does that without a shovel touching your lawn.",
+      "Yes, and we make the call for you. Michigan law says the lines have to be marked before anyone digs or bores. It's free. Marking usually takes about 3 business days, and we schedule your bore right behind it.",
+      "If we need to expose an existing utility to bore past it safely, we do that with our hydrovac.",
     ],
     cta: "Start the process with a free estimate",
   },
@@ -68,8 +67,7 @@ const faqs = [
     id: "obstacles",
     question: "Can you go under a driveway, septic field, or trees?",
     answer: [
-      "Yes. That's the whole reason directional boring exists. The drill head travels underneath driveways, sidewalks, mature tree roots, septic tanks and drain fields, decks, and landscaping in a straight line from pit to pit.",
-      "A trench has to go around those things or through them. We just go under.",
+      "Yes. That's what the drill is for. The drill head travels underneath driveways, sidewalks, mature tree roots, septic tanks and drain fields, decks, and landscaping in a straight line from pit to pit.",
     ],
     cta: "Tell us what's in the way",
   },
@@ -118,7 +116,7 @@ export default function FaqPage() {
         <div className="text-center mb-14">
           <h1 className="text-4xl sm:text-5xl font-black tracking-tight">
             Straight Answers About{" "}
-            <span className="text-primary">Burying a Line</span>
+            Burying a Line
           </h1>
           <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
             Cost, depth, MISS DIG, driveways, scheduling. If your question
@@ -157,7 +155,7 @@ export default function FaqPage() {
                   href="/contact"
                   className="text-primary font-semibold hover:underline"
                 >
-                  {faq.cta} &rarr;
+                  {faq.cta}
                 </Link>
               </p>
             </section>

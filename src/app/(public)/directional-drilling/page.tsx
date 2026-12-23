@@ -142,7 +142,7 @@ const faqs = [
   {
     question: "Can you drill under a driveway, septic field, or trees?",
     answer:
-      "Yes. That's the whole reason directional drilling exists. The drill head travels underneath driveways, sidewalks, mature tree roots, septic tanks and drain fields, decks, and landscaping from pit to pit. A trench has to go around those things or through them. We just go under.",
+      "Yes. That's what the drill is for. The drill head travels underneath driveways, sidewalks, mature tree roots, septic tanks and drain fields, decks, and landscaping from pit to pit.",
   },
   {
     question: "What size pipe can you install?",
@@ -367,7 +367,7 @@ export default function DirectionalDrillingPage() {
             <h2 className="text-xl font-bold mb-3">For homeowners</h2>
             <p className="text-sm text-muted-foreground leading-relaxed">
               Most of our home jobs are a line to a garage, pole barn, or
-              shop. You get a free estimate and a real number. Jobs are
+              shop. The estimate is free. Jobs are
               usually bored within a week of your go-ahead (MISS DIG needs at
               least 3 business days), and most are done in a day. The yard
               between the pits is left alone.
@@ -388,8 +388,7 @@ export default function DirectionalDrillingPage() {
               Electricians, excavators, plumbers, and builders sub their bores
               to us or hand them off for a 10% referral. Internet providers
               and telecoms use us for mainline and drops. Campgrounds have us
-              bore fiber, water, and power in the off-season. Same crews,
-              same care, any size of job.
+              bore fiber, water, and power in the off-season. It&apos;s the same crews either way.
             </p>
             <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm">
               <Link href="/for-contractors" className="inline-flex items-center gap-2 text-primary font-semibold hover:underline">

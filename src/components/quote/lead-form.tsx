@@ -373,7 +373,7 @@ export function CampgroundLeadForm() {
         ],
         successTitle: "Got it. We're on it.",
         successBody:
-          "We'll take a look at your park and reach out to set up a walk. Fall is walking season — the work itself waits for your off season.",
+          "We'll take a look at your park and reach out to set up a walk. The work itself waits for your off season.",
       }}
     />
   );

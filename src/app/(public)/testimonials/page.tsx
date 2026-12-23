@@ -27,12 +27,10 @@ export default async function TestimonialsPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <h1 className="text-4xl sm:text-5xl font-black tracking-tight">
-            Customer <span className="text-primary">Reviews</span>
+            Customer Reviews
           </h1>
           <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-            Our best work is invisible — the line&apos;s underground and the
-            lawn looks untouched. So judge us by what the people we&apos;ve
-            worked for say.
+            Here&apos;s what people we&apos;ve worked for have to say.
           </p>
         </div>
 
@@ -45,7 +43,7 @@ export default async function TestimonialsPage() {
             <p className="text-sm text-muted-foreground mt-2 max-w-xl mx-auto">
               FiberNorth has been putting utilities underground in Northern
               Michigan since 2011, but most of our word of mouth has stayed
-              exactly that — word of mouth. We&apos;re now asking customers to
+              that way. We&apos;re now asking customers to
               put it in writing.
             </p>
           </div>
@@ -94,7 +92,7 @@ export default async function TestimonialsPage() {
         <div className="mt-12 text-center">
           <p className="text-sm text-muted-foreground mb-8 max-w-xl mx-auto">
             Worked with us? A review on Google is the biggest favor you can do
-            a small local company — search for FiberNorth Underground and tell
+            a small local company. Search for FiberNorth Underground and tell
             your neighbors how it went.
           </p>
           <p className="text-muted-foreground mb-4">

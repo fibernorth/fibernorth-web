@@ -1,4 +1,5 @@
 import { jsonLdScript } from "@/lib/json-ld";
+import { ShowBand } from "@/components/show/show-band";
 import Link from "next/link";
 import Image from "next/image";
 import { COMPANY, SERVICE_COUNTIES, SERVICES, TRUST_SIGNALS } from "@/lib/constants";
@@ -304,6 +305,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <ShowBand />
 
       {/* Services */}
       <section className="py-16 sm:py-20">

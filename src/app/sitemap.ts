@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { SERVICES } from "@/lib/constants";
 import { TOWN_PAGES } from "@/lib/town-pages";
+import { SHOW_IS_LIVE, SHOW_PATH } from "@/lib/boring-show";
 import { getPublishedBlogPosts, getVisibleTestimonials } from "@/lib/server-data";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -28,6 +29,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/blog",
     "/contact",
     "/privacy",
+    ...(SHOW_IS_LIVE ? [SHOW_PATH] : []),
   ];
 
   const servicePages = SERVICES.map((s) => `/services/${s.slug}`);

@@ -48,7 +48,7 @@ const tel = `tel:+1${COMPANY.phone.replace(/[^0-9]/g, "")}`;
 const steps = [
   {
     title: "Find what's already buried",
-    text: "MISS DIG marks the public utilities. Our locating specialist finds the private lines they won't mark, and the hydrovac exposes anything we need to cross.",
+    text: "MISS DIG marks the public utilities. Our locating specialist traces the private lines we cross, if they have a wire to follow, and the hydrovac exposes anything we need to cross.",
   },
   {
     title: "Dig two small pits",

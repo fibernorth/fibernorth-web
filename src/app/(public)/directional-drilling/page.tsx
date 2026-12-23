@@ -93,7 +93,7 @@ const whatWeBore = [
 const steps = [
   {
     title: "Find what's already buried",
-    text: "MISS DIG marks the public utilities. Our own locating specialist finds the private lines MISS DIG won't mark. Where we need to cross something, the hydrovac exposes it first so we see it instead of guessing.",
+    text: "MISS DIG marks the public utilities. Our own locating specialist traces the private lines we cross, if they have a wire to follow. Where we need to cross something, the hydrovac exposes it first so we see it instead of guessing.",
   },
   {
     title: "Dig two small pits",

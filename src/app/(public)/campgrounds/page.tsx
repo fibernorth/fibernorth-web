@@ -71,7 +71,7 @@ const services = [
     icon: Radar,
     title: "We Find What's Already Buried",
     description:
-      "MISS DIG won't locate private lines, and a campground is mostly private lines. Decades of water, power, and septic runs nobody has a map for. Our own locating specialists find and mark them before any drill head moves. GPS mapping of what we cross comes with the work, and we can map the whole park if you want it.",
+      "MISS DIG won't locate private lines, and a campground is mostly private lines. Decades of water, power, and septic runs nobody has a map for. Our own locating specialists trace the private lines we cross, if they have a wire to follow, before any drill head moves. GPS mapping of what we cross comes with the work, and we can map the whole park if you want it.",
   },
   {
     icon: Droplets,
@@ -294,9 +294,9 @@ export default function CampgroundsPage() {
             A campground is a small job for a crew that builds at that scale.
           </p>
           <p className="text-muted-foreground max-w-3xl mt-4">
-            We call in MISS DIG on every bore, and we locate your private
-            water, power, and septic lines ourselves before the drill head
-            moves. When we&apos;re done, your sites look the way we found
+            We call in MISS DIG on every bore, and we trace the private
+            lines we cross, if they have a wire to follow, before the drill
+            head moves. When we&apos;re done, your sites look the way we found
             them, and the WiFi works at the back loop.
           </p>
         </div>

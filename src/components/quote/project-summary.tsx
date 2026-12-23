@@ -69,7 +69,7 @@ export function ProjectSummary({
         <p className="flex items-center gap-2">
           <Dot color={serviceColor(annotation.service)} />
           <span>
-            New {serviceName ? `${serviceName.toLowerCase()} ` : ""}line — about{" "}
+            New {serviceName ? `${serviceName.toLowerCase()} ` : ""}line, about{" "}
             <span className="font-semibold text-foreground">{feet} ft</span>
             {pipe ? `, ${pipe} pipe` : ""}
           </span>

@@ -83,7 +83,7 @@ export function ApplicationForm({ positions }: ApplicationFormProps) {
         <CheckCircle className="h-12 w-12 text-accent mx-auto mb-4" />
         <h3 className="text-2xl font-bold mb-2">Application Received!</h3>
         <p className="text-muted-foreground">
-          Application received &mdash; we&apos;ll be in touch.
+          Got your application. We&apos;ll be in touch.
         </p>
         <p className="text-sm text-muted-foreground mt-4">
           Want to talk sooner? Call us at{" "}

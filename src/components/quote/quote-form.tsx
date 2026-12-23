@@ -56,7 +56,7 @@ export function QuoteForm() {
       return;
     }
     if (!ALLOWED_TYPES.includes(file.type)) {
-      setAttachmentError("That file type won't work — use a photo (JPG, PNG) or a PDF.");
+      setAttachmentError("That file type won't work. Use a photo (JPG, PNG) or a PDF.");
       return;
     }
     if (file.size > 10 * 1024 * 1024) {

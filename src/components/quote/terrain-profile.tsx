@@ -125,7 +125,7 @@ export function TerrainProfile({
   if (state === "error") {
     return (
       <p className="text-xs text-muted-foreground">
-        Couldn&apos;t load the ground elevation right now — your line and quote aren&apos;t affected.
+        Couldn&apos;t load the ground elevation right now. Your line and quote aren&apos;t affected.
       </p>
     );
   }
@@ -244,7 +244,7 @@ export function TerrainProfile({
           ))}
           <span className="text-muted-foreground">
             Start {Math.round(samples[0].elev)} ft · end{" "}
-            {Math.round(samples[samples.length - 1].elev)} ft —{" "}
+            {Math.round(samples[samples.length - 1].elev)} ft,{" "}
             {Math.abs(Math.round(startEndDelta)) < 1
               ? "both ends level"
               : `end is ${Math.abs(Math.round(startEndDelta))} ft ${
@@ -318,11 +318,11 @@ export function TerrainProfile({
             </span>{" "}
             (dashed), holding {coverFt} ft of cover: deepest point{" "}
             {maxCover.toFixed(1)} ft below grade. Shallower only at the pits. Steer deeper
-            anytime — this is the minimum.
+            anytime. This is the minimum.
           </p>
         ) : (
           <p className="text-xs text-secondary">
-            ⚠ Run is too short for the {drill.label} to get in and back out — plan deeper
+            ⚠ Run is too short for the {drill.label} to get in and back out. Plan deeper
             pits or a longer run.
           </p>
         ))}

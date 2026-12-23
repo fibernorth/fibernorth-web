@@ -146,20 +146,20 @@ export default async function ProjectsPage() {
 
         {/* Year-to-date stats */}
         <div className="grid grid-cols-3 gap-4 mb-12 max-w-3xl mx-auto">
-          <div className="bg-card border border-border rounded-lg p-5 text-center">
-            <p className="text-2xl sm:text-3xl font-black text-primary">250,000+</p>
+          <div className="bg-card border border-border rounded-lg px-2 py-5 sm:p-5 text-center">
+            <p className="text-xl sm:text-3xl font-black text-primary">250,000+</p>
             <p className="text-xs sm:text-sm text-muted-foreground mt-1">
               Feet of product installed this year
             </p>
           </div>
-          <div className="bg-card border border-border rounded-lg p-5 text-center">
-            <p className="text-2xl sm:text-3xl font-black text-primary">150+</p>
+          <div className="bg-card border border-border rounded-lg px-2 py-5 sm:p-5 text-center">
+            <p className="text-xl sm:text-3xl font-black text-primary">150+</p>
             <p className="text-xs sm:text-sm text-muted-foreground mt-1">
               Fiber drops to homes
             </p>
           </div>
-          <div className="bg-card border border-border rounded-lg p-5 text-center">
-            <p className="text-2xl sm:text-3xl font-black text-primary">12</p>
+          <div className="bg-card border border-border rounded-lg px-2 py-5 sm:p-5 text-center">
+            <p className="text-xl sm:text-3xl font-black text-primary">12</p>
             <p className="text-xs sm:text-sm text-muted-foreground mt-1">
               Months a year we drill
             </p>

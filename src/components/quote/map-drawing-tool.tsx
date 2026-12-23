@@ -45,7 +45,7 @@ export function MapDrawingTool({ onAnnotationChange }: MapDrawingToolProps) {
 function MapUnavailable() {
   return (
     <div className="bg-muted border border-border rounded-lg p-6 text-center text-sm text-muted-foreground">
-      The property map isn&apos;t available right now — describe the run in the
+      The property map isn&apos;t available right now. Describe the run in the
       description above, or attach a photo or sketch of the property below, and
       we&apos;ll take it from there.
     </div>

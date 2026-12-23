@@ -85,7 +85,7 @@ export const PIPE_OPTIONS: Array<{ value: string; label: string }> = [
   { value: '5"', label: '5"' },
   { value: '6"', label: '6"' },
   { value: "other", label: "Other" },
-  { value: "not-sure", label: "Not sure — most people pick this" },
+  { value: "not-sure", label: "Not sure (most people pick this)" },
 ];
 
 /** "Other" with the size typed in is stored as "Other: 8 in". */

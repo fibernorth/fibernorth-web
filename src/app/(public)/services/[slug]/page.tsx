@@ -159,18 +159,13 @@ export default async function ServiceDetailPage({
           <div className="bg-card border border-border rounded-xl p-7">
             <h2 className="font-bold text-lg mb-4">Why not just dig a trench?</h2>
             <p className="text-sm text-muted-foreground mb-4">
-              A trench means digging up your lawn, backfilling, hauling topsoil,
-              reseeding, and months of waiting for grass to grow back — plus
-              cutting through anything in the path. We bore underneath instead:
-              two small holes, done in a day, and usually right in the same
-              price range once you add up what the trench really costs. And
-              where a deeper trench costs more, a deeper bore doesn&apos;t.
+              You can, but then you pay to put the yard back. We dig a small pit at each end and drill between them. Once you count the yard repair, it&apos;s usually about the same money.
             </p>
             <Link
               href="/why-trenchless"
               className="inline-flex items-center gap-2 text-primary font-semibold text-sm hover:underline"
             >
-              See the trench vs. bore math
+              See what a trench costs next to a bore
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
@@ -199,8 +194,7 @@ export default async function ServiceDetailPage({
             <p className="text-sm">
               <span className="font-semibold">ISP, telecom, or municipality?</span>{" "}
               <span className="text-muted-foreground">
-                Fiber construction is our founding trade — mainline, drops,
-                blowing, and splicing at project scale.
+                We build fiber for internet providers too. Mainline, drops, blowing, and splicing.
               </span>
             </p>
             <Link

@@ -1155,7 +1155,7 @@ export function MapQuoteTool({
         setGeoError(
           admin
             ? "Couldn't get your location. The browser may be blocking it. Search the address instead."
-            : "We couldn't get your location — your browser may be blocking it. Search your address instead."
+            : "We couldn't get your location. Your browser may be blocking it. Search your address instead."
         );
       },
       { enableHighAccuracy: true, timeout: 10000 }
@@ -1278,7 +1278,7 @@ export function MapQuoteTool({
       </div>
     ) : (
       <div className="w-full bg-card border border-border rounded-lg p-6 text-sm text-muted-foreground">
-        The map didn&apos;t load on this device. No problem — just describe where the line
+        The map didn&apos;t load on this device. Just describe where the line
         needs to go in the box above, or attach a photo of the yard below.
       </div>
     );

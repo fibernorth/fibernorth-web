@@ -33,7 +33,7 @@ export default async function BlogPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <h1 className="text-4xl sm:text-5xl font-black tracking-tight">
-            <span className="text-primary">Blog</span>
+            Blog
           </h1>
           <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
             What boring costs, how deep lines go, and what actually happens in
@@ -60,7 +60,7 @@ export default async function BlogPage() {
                 href={`/blog/${post.slug}`}
                 className="bg-card border border-border rounded-lg overflow-hidden group hover:border-primary/50 transition-colors"
               >
-                {post.coverImage ? (
+                {post.coverImage && (
                   <div className="relative aspect-video overflow-hidden">
                     <Image
                       src={post.coverImage}
@@ -69,10 +69,6 @@ export default async function BlogPage() {
                       className="object-cover group-hover:scale-105 transition-transform duration-300"
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     />
-                  </div>
-                ) : (
-                  <div className="aspect-video bg-muted flex items-center justify-center">
-                    <BookOpen className="h-8 w-8 text-muted-foreground/30" />
                   </div>
                 )}
                 <div className="p-5">

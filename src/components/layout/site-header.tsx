@@ -41,7 +41,7 @@ export function SiteHeader() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="px-2.5 2xl:px-3 py-2 text-sm whitespace-nowrap text-muted-foreground hover:text-foreground transition-colors"
+                className="px-2.5 py-2 text-sm whitespace-nowrap text-muted-foreground hover:text-foreground transition-colors"
               >
                 {link.label}
               </Link>
@@ -68,10 +68,20 @@ export function SiteHeader() {
             </Link>
           </div>
 
+          {/* Phone and tablet: calling is one tap, not two */}
+          <a
+            href={`tel:+1${COMPANY.phone.replace(/[^0-9]/g, "")}`}
+            aria-label={`Call ${COMPANY.phone}`}
+            className="xl:hidden ml-auto mr-2 inline-flex items-center gap-1.5 min-h-11 px-4 whitespace-nowrap bg-primary text-primary-foreground text-sm font-semibold rounded-md hover:bg-primary/90 transition-colors"
+          >
+            <Phone className="h-4 w-4" />
+            Call
+          </a>
+
           {/* Tablet and small laptop: the quote button stays out next to the menu */}
           <Link
             href="/contact"
-            className="hidden md:inline-flex xl:hidden ml-auto mr-2 px-4 py-2 whitespace-nowrap bg-primary text-primary-foreground text-sm font-medium rounded-md hover:bg-primary/90 transition-colors"
+            className="hidden md:inline-flex xl:hidden items-center min-h-11 mr-2 px-4 whitespace-nowrap border border-primary text-primary text-sm font-semibold rounded-md hover:bg-primary/10 transition-colors"
           >
             Ask About Your Project
           </Link>

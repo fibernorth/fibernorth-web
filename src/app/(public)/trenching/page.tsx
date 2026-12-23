@@ -149,15 +149,14 @@ export default function TrenchingPage() {
             Need a Trench Dug? We Bury the Line Without One.
           </h1>
           <p className="mt-5 text-lg text-muted-foreground leading-relaxed">
-            We&apos;ll be straight with you. We don&apos;t dig trenches. If
+            We don&apos;t dig trenches. If
             you need a water line, electric line, or gas line put in the
             ground, we do it by directional drilling. Two small pits, a drill
             that goes underneath, and your line gets pulled through. The lawn,
             the trees, and the driveway stay where they are.
           </p>
           <p className="mt-3 text-lg text-muted-foreground leading-relaxed">
-            Once you add up what a trench costs to fix afterward, drilling
-            often comes out about the same. Sometimes less.
+            Once you pay to fix the yard, a trench often costs about what drilling does. Sometimes more.
           </p>
           <p className="mt-3 text-sm text-primary font-semibold uppercase tracking-wider">
             Typical bore up to 150 ft: $3,000, done in a day or less. Free estimates.
@@ -215,8 +214,7 @@ export default function TrenchingPage() {
           </div>
           <p className="text-xs text-muted-foreground mt-4">
             Trench figures are illustrative, based on typical Northern
-            Michigan costs. Every property is different, which is why the
-            estimate is free.
+            Michigan costs. Yours will be different, so we look at it before we give you a price.
           </p>
           <Link
             href="/why-trenchless"

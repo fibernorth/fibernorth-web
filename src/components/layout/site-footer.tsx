@@ -80,6 +80,7 @@ export function SiteFooter() {
             <h3 className="text-sm font-semibold mb-4">Company</h3>
             <ul className="space-y-2">
               {[
+                { href: "/for-contractors", label: "For Contractors" },
                 { href: "/about", label: "About Us" },
                 { href: "/projects", label: "Projects" },
                 { href: "/fleet", label: "Our Fleet" },

@@ -26,13 +26,13 @@ const problems = [
     icon: Wifi,
     title: "Full Bars, Nothing Loads",
     description:
-      "Ask any camper: the signal shows full bars and pages still won't load. Another access point won't fix it, because the problem is usually bandwidth, not coverage. When access points are fed by radio links instead of cable, those links use the same channels your guests' phones need. The network is competing with itself.",
+      "Ask any camper: the signal shows full bars and pages still won't load. Another access point won't fix it, because the signal usually isn't the trouble. When access points are fed by radio links instead of cable, those links use the same channels your guests' phones need.",
   },
   {
     icon: TreePine,
     title: "Trees and Weather Eat Wireless Links",
     description:
-      "The point-to-point radios feeding your far buildings lose signal when the leaves come in and drop entirely in ice storms. The fix that holds is glass in the ground, where the weather can't reach it.",
+      "The point-to-point radios feeding your far buildings lose signal when the leaves come in and drop entirely in ice storms. Buried fiber doesn't have that problem.",
   },
   {
     icon: Network,
@@ -59,7 +59,7 @@ const services = [
     icon: Network,
     title: "The Internet Feed Itself",
     description:
-      "We're an authorized agent for multiple fiber carriers, and the carriers pay us, not you. One conversation covers the connection to your property and the construction to spread it across the park.",
+      "We're an authorized agent for multiple fiber carriers, and the carriers pay us, not you. We can line up the connection to your property and do the digging across the park.",
   },
   {
     icon: Snowflake,
@@ -135,7 +135,7 @@ export default function CampgroundsPage() {
         {/* Why campground WiFi fails */}
         <div className="mb-16">
           <h2 className="text-2xl font-bold mb-2">
-            Why Campground WiFi <span className="text-primary">Fails on Busy Weekends</span>
+            Why Campground WiFi Fails on Busy Weekends
           </h2>
           <p className="text-muted-foreground mb-8 max-w-2xl">
             Guests rank WiFi with clean bathrooms now, and bad WiFi shows up
@@ -160,12 +160,10 @@ export default function CampgroundsPage() {
         {/* What the reviews say */}
         <div className="mb-16">
           <h2 className="text-2xl font-bold mb-2">
-            Campers Put It <span className="text-primary">in the Reviews</span>
+            Campers Put It in the Reviews
           </h2>
           <p className="text-muted-foreground mb-8 max-w-2xl">
-            Don&apos;t take our word for it. The numbers first, then some real
-            reviews of Northern Michigan campgrounds. We left the park names
-            off on purpose.
+            Here are a few numbers, then some reviews of Northern Michigan campgrounds. We left the park names off on purpose.
           </p>
           <div className="grid sm:grid-cols-3 gap-6 mb-8">
             <div className="bg-card border border-border rounded-xl p-7">
@@ -228,8 +226,7 @@ export default function CampgroundsPage() {
                 they offered wifi and it worked!&quot;
               </p>
               <p className="text-xs text-muted-foreground mt-3">
-                Google review, 5 stars. Working WiFi is rare enough that
-                guests headline reviews with it.
+                Google review, 5 stars.
               </p>
             </div>
           </div>
@@ -238,7 +235,7 @@ export default function CampgroundsPage() {
         {/* What we do */}
         <div className="mb-16">
           <h2 className="text-2xl font-bold mb-2">
-            What We <span className="text-primary">Actually Do</span>
+            What We Actually Do
           </h2>
           <p className="text-muted-foreground mb-8 max-w-2xl">
             Networks and directional boring are both our trade, and a

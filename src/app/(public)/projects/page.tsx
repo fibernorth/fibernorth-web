@@ -10,7 +10,7 @@ export const revalidate = 60;
 export const metadata: Metadata = {
   title: { absolute: "Directional Boring Projects, Northern Michigan" },
   description:
-    "See our directional drilling and trenchless installation projects across Northern Michigan. Water lines, septic, drainage, power, and more.",
+    "Directional drilling jobs we've done around Northern Michigan, from fiber builds to lines under a driveway.",
 };
 
 const categoryLabels: Record<string, string> = {
@@ -28,14 +28,28 @@ const categoryLabels: Record<string, string> = {
 // completed FiberNorth work — edit or replace via /admin/projects.
 const fallbackProjects = [
   {
+    id: "fallback-well-line",
+    title: "New Water Line from the Well to the House",
+    description:
+      "The old line was failing. We replaced it by boring under a side hill, past the gas line, the old water line, and the deck.",
+    category: "water-lines",
+    images: ["/images/home/waterline-slot.jpg"] as string[],
+    location: "Northern Michigan",
+    date: "",
+    isPublished: true,
+    sortOrder: -1,
+    createdAt: "",
+    updatedAt: "",
+  },
+  {
     id: "fallback-mainline",
     title: "Mesick FTTH Fiber Build",
     description:
-      "145,000 feet of duct installed in three and a half months on a fiber-to-the-home build for a regional network contractor — plus 150+ individual home drops, every foot GPS-tracked with our Bore-ON system.",
+      "A fiber-to-the-home build for a regional network contractor. We put in 145,000 feet of duct in three and a half months, plus 150+ home drops. Every foot is GPS-tracked in our Bore-ON system.",
     category: "fiber",
-    images: ["/images/projects/mesick-m37.jpg"],
+    images: [] as string[],
     location: "Wexford County, MI",
-    date: "2026 — ongoing",
+    date: "2026",
     isPublished: true,
     sortOrder: 0,
     createdAt: "",
@@ -45,9 +59,9 @@ const fallbackProjects = [
     id: "fallback-winter-build",
     title: "Winter Fiber Build",
     description:
-      "110,000 feet of conduit installed through the winter months for a local internet provider. Frozen ground doesn't stop a directional drill — we kept crews boring all season.",
+      "110,000 feet of conduit for a local internet provider, all of it over the winter.",
     category: "fiber",
-    images: ["/images/projects/winter-forest-road.jpg"],
+    images: [] as string[],
     location: "Missaukee & Benzie Counties, MI",
     date: "Winter 2025–26",
     isPublished: true,
@@ -59,9 +73,9 @@ const fallbackProjects = [
     id: "fallback-manistee-lights",
     title: "Parking Lot Lighting Conduit",
     description:
-      "Bored electrical conduit for an electrical contractor's parking lot lighting project — under existing pavement with no asphalt cuts, keeping the drilling clear of areas with unknown private utilities.",
+      "Conduit for parking lot lights, bored under the pavement for an electrical contractor. Nobody had to cut the asphalt.",
     category: "power",
-    images: ["/images/projects/parking-lot-lights.jpg"],
+    images: [] as string[],
     location: "Manistee, MI",
     date: "2026",
     isPublished: true,
@@ -73,9 +87,9 @@ const fallbackProjects = [
     id: "fallback-driveway-irrigation",
     title: "Driveway Crossing for Irrigation",
     description:
-      "Irrigation lines bored under an existing driveway — no cutting, no patching, no seam that settles later. We cross driveways, sidewalks, and patios without breaking them.",
+      "Irrigation lines bored under a driveway that was already there.",
     category: "irrigation",
-    images: ["/images/projects/driveway-crossing.jpg"],
+    images: [] as string[],
     location: "Northern Michigan",
     date: "",
     isPublished: true,
@@ -87,9 +101,9 @@ const fallbackProjects = [
     id: "fallback-creek-crossing",
     title: "Creek Crossing for a Well Line",
     description:
-      "The well sits on one side of the creek, the house on the other. We bore beneath the creek bed — the water, the banks, and everything living in it stay untouched.",
+      "The well was on one side of the creek and the house was on the other, so we drilled under the creek.",
     category: "water-lines",
-    images: ["/images/projects/creek-crossing.jpg"],
+    images: [] as string[],
     location: "Northern Michigan",
     date: "",
     isPublished: true,
@@ -101,9 +115,9 @@ const fallbackProjects = [
     id: "fallback-septic-yard",
     title: "Septic Line Across the Yard",
     description:
-      "When the drain field sits a long way from the house, we bore the septic line under the lawn instead of trenching through it — one clean run, with the lawn between the pits left alone.",
+      "A septic line bored under the lawn, out to a drain field a long way from the house.",
     category: "septic",
-    images: ["/images/projects/septic-yard.jpg"],
+    images: [] as string[],
     location: "Northern Michigan",
     date: "",
     isPublished: true,
@@ -123,13 +137,10 @@ export default async function ProjectsPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <h1 className="text-4xl sm:text-5xl font-black tracking-tight">
-            Our <span className="text-primary">Projects</span>
+            Our Projects
           </h1>
           <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-            Real work across Northern Michigan, from multi-county fiber builds
-            for internet providers to a single line under a driveway. This is
-            what putting utilities underground looks like when it&apos;s done
-            right.
+            Some of the jobs we&apos;ve done around Northern Michigan.
           </p>
         </div>
 
@@ -150,7 +161,7 @@ export default async function ProjectsPage() {
           <div className="bg-card border border-border rounded-lg p-5 text-center">
             <p className="text-2xl sm:text-3xl font-black text-primary">12</p>
             <p className="text-xs sm:text-sm text-muted-foreground mt-1">
-              Months a year we drill — winter included
+              Months a year we drill
             </p>
           </div>
         </div>
@@ -173,7 +184,7 @@ export default async function ProjectsPage() {
                 key={project.id}
                 className="bg-card border border-border rounded-lg overflow-hidden group"
               >
-                {project.images?.[0] ? (
+                {project.images?.[0] && (
                   <div className="relative aspect-video overflow-hidden">
                     <Image
                       src={project.images[0]}
@@ -182,10 +193,6 @@ export default async function ProjectsPage() {
                       className="object-cover group-hover:scale-105 transition-transform duration-300"
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     />
-                  </div>
-                ) : (
-                  <div className="aspect-video bg-muted flex items-center justify-center">
-                    <FolderOpen className="h-8 w-8 text-muted-foreground/30" />
                   </div>
                 )}
                 <div className="p-5">
@@ -210,23 +217,6 @@ export default async function ProjectsPage() {
               </div>
             ))}
           </div>
-        )}
-
-        {projects === fallbackProjects && (
-          <p className="mt-8 text-xs text-muted-foreground/70 text-center">
-            Photos (cropped): Doug Kerr, The Bushranger, Jerrye &amp; Roy
-            Klotz, Pauline E, Nigel Mykura —{" "}
-            <a
-              href="https://creativecommons.org/licenses/by-sa/4.0/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline hover:text-muted-foreground"
-            >
-              CC BY-SA
-            </a>{" "}
-            &middot; U.S. Forest Service &amp; Leonhard Lenz, public
-            domain/CC0
-          </p>
         )}
 
         <div className="mt-12 text-center">

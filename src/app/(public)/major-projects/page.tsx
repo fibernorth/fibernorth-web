@@ -85,7 +85,7 @@ export default async function MajorProjectsPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <h1 className="text-4xl sm:text-5xl font-black tracking-tight">
-            Major <span className="text-primary">Projects</span>
+            Major Projects
           </h1>
           <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
             Beyond residential work, FiberNorth has built large-scale fiber

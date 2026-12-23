@@ -63,7 +63,7 @@ const projects = [
   {
     title: "8-Mile Dual Fiber Backbone",
     detail:
-      "Dual robust fiber networks connecting tribal complexes across the Grand Traverse region for the Grand Traverse Band.",
+      "Two fiber networks connecting the Grand Traverse Band's tribal complexes around the region.",
   },
   {
     title: "~25 Cell Tower Connections",
@@ -193,10 +193,10 @@ export default function FiberConstructionPage() {
         {/* From the field */}
         <div className="mb-16">
           <h2 className="text-2xl font-bold mb-2">
-            From the <span className="text-primary">Field</span>
+            From the Field
           </h2>
           <p className="text-muted-foreground mb-8 max-w-2xl">
-            Our crews, our equipment, our jobs. Mainline in the right-of-way
+            These are our own crews and our own jobs. Mainline in the right-of-way
             down to the box on the building.
           </p>
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
@@ -220,7 +220,7 @@ export default function FiberConstructionPage() {
         {/* Track record */}
         <div className="mb-16">
           <h2 className="text-2xl font-bold mb-2">
-            Fiber Work We&apos;ve <span className="text-primary">Put in the Ground</span>
+            Fiber Work We&apos;ve Put in the Ground
           </h2>
           <p className="text-muted-foreground mb-8 max-w-2xl">
             A few of the larger builds. More scopes, locations, and photos are
@@ -251,7 +251,7 @@ export default function FiberConstructionPage() {
             blow, and the splice.
           </p>
           <p className="text-muted-foreground max-w-3xl mt-4">
-            The unglamorous parts are handled too. Permit coordination with the
+            We take care of the rest of it too. Permit coordination with the
             road commission, MISS DIG tickets, easement work where the plat
             says one thing and the ground says another, and hydrovac potholing
             wherever the locate marks cross the bore path. You get production
@@ -263,8 +263,7 @@ export default function FiberConstructionPage() {
         <div className="text-center bg-card border border-border rounded-xl p-10">
           <h2 className="text-2xl font-bold">Have a build coming up?</h2>
           <p className="mt-2 text-muted-foreground">
-            Send us the scope and we&apos;ll get you a bid. Or just call — we
-            answer.
+            Send us the scope and we&apos;ll get you a bid. Or just call.
           </p>
           <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link

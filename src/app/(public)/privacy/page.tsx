@@ -5,7 +5,7 @@ import { COMPANY } from "@/lib/constants";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "How FiberNorth Underground collects, uses, and protects the information you share with us — quote requests, job applications, and site analytics.",
+    "How FiberNorth Underground collects, uses, and protects the information you share with us: project requests, job applications, and site analytics.",
   robots: { index: true, follow: true },
 };
 
@@ -42,7 +42,7 @@ export default function PrivacyPage() {
               <strong className="text-foreground">Quote requests.</strong> When
               you ask for an estimate, we collect what you enter: your name,
               phone number, email, the job address, a description of the
-              project, and anything optional you add — markings on the property
+              project, and anything optional you add, like markings on the property
               map or an uploaded photo, sketch, or site plan.
             </p>
             <p className="mb-2">
@@ -66,7 +66,7 @@ export default function PrivacyPage() {
             </h2>
             <ul className="list-disc pl-5 space-y-1">
               <li>To contact you about your quote and schedule your job</li>
-              <li>To plan the work — the map markings and uploads exist so we can see your property before we quote it</li>
+              <li>To plan the work. The map markings and uploads exist so we can see your property before we quote it</li>
               <li>To consider your job application</li>
               <li>To measure our advertising and improve the website</li>
             </ul>
@@ -85,17 +85,17 @@ export default function PrivacyPage() {
             </p>
             <ul className="list-disc pl-5 space-y-1">
               <li>
-                <strong className="text-foreground">Google</strong> — website
+                <strong className="text-foreground">Google</strong>: website
                 hosting, data storage (Firebase), Google Maps for the property
                 map, Google Analytics, and Google Ads measurement
               </li>
               <li>
-                <strong className="text-foreground">TikTok</strong> — the
+                <strong className="text-foreground">TikTok</strong>: the
                 TikTok pixel, to measure visits and form submissions from our
                 TikTok ads
               </li>
               <li>
-                <strong className="text-foreground">Meta</strong> — the Meta
+                <strong className="text-foreground">Meta</strong>: the Meta
                 pixel, to measure visits and form submissions from our
                 Facebook and Instagram ads
               </li>
@@ -103,7 +103,7 @@ export default function PrivacyPage() {
                 <strong className="text-foreground">
                   Notification services
                 </strong>{" "}
-                — when you submit a quote request, our team is alerted by
+                : when you submit a quote request, our team is alerted by
                 email, text message, and our internal Slack workspace so we can
                 respond quickly
               </li>
@@ -160,7 +160,7 @@ export default function PrivacyPage() {
             <h2 className="text-xl font-bold text-foreground mb-2">Security</h2>
             <p>
               The site runs over HTTPS, form data goes into access-controlled
-              storage, and uploads are private — not publicly listable. No
+              storage, and uploads are private and not publicly listed. No
               system is perfect, but we treat your information the way
               we&apos;d want ours treated.
             </p>

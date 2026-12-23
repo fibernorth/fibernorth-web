@@ -23,12 +23,10 @@ export default function ServicesPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <h1 className="text-4xl sm:text-5xl font-black tracking-tight">
-            What We <span className="text-primary">Bury</span>
+            What We Bury
           </h1>
           <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-            Water, power, gas, internet, drainage — if it belongs underground,
-            we put it there without digging a trench. Your yard, driveway, and
-            landscaping stay intact, and most jobs are done in a day.
+            Water, power, gas, internet, drainage. If it goes in the ground, we can usually drill it in, and most jobs take a day or less.
           </p>
           <p className="mt-3 text-muted-foreground max-w-2xl mx-auto">
             Most of these lines go in by directional drilling.{" "}
@@ -83,8 +81,7 @@ export default function ServicesPage() {
         <div className="mt-16 text-center bg-card border border-border rounded-xl p-10">
           <h2 className="text-2xl font-bold">Not sure what you need?</h2>
           <p className="mt-2 text-muted-foreground">
-            Tell us what you&apos;re trying to accomplish and we&apos;ll figure
-            out the best approach. Free estimates, no obligation.
+            Tell us what you&apos;re trying to get done and we&apos;ll tell you how we&apos;d do it. The estimate is free.
           </p>
           <Link
             href="/contact"

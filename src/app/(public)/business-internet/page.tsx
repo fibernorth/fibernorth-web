@@ -64,7 +64,7 @@ const services = [
     icon: Lock,
     title: "Network Security",
     description:
-      "Managed firewalls, protection against attacks, and somebody watching the network who isn't also running your front desk. Sized for real businesses, not Fortune 500 budgets.",
+      "Managed firewalls, protection against attacks, and somebody watching the network who isn't also running your front desk. Priced for a business your size.",
   },
 ];
 
@@ -177,7 +177,7 @@ export default function BusinessInternetPage() {
         {/* Services */}
         <div className="mb-16">
           <h2 className="text-2xl font-bold mb-2">
-            What We Can <span className="text-primary">Get You</span>
+            What We Can Get You
           </h2>
           <p className="text-muted-foreground mb-8 max-w-2xl">
             Dedicated internet is the big one. The rest rides along on the

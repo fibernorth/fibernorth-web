@@ -9,7 +9,7 @@ export const revalidate = 60;
 export const metadata: Metadata = {
   title: "Our Directional Drills & Equipment Fleet",
   description:
-    "5 directional drills sized for any business, utility, or homeowner project — pulling back product up to 6 inches in diameter. Plus a full support fleet.",
+    "The five Vermeer drills, hydrovac, plow, and excavators we own and run.",
 };
 
 export default async function FleetPage() {
@@ -43,12 +43,10 @@ export default async function FleetPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <h1 className="text-4xl sm:text-5xl font-black tracking-tight">
-            Our <span className="text-primary">Fleet</span>
+            Our Fleet
           </h1>
           <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-            We own and maintain every machine on this page. That means the
-            right drill for your job, ready when your job is — never waiting
-            on a rental yard.
+            We own every machine on this page and do the upkeep. If you&apos;re booked, we&apos;re not waiting on a rental yard.
           </p>
         </div>
 
@@ -59,15 +57,14 @@ export default async function FleetPage() {
             <p className="font-semibold mt-1">Directional Drills</p>
             <p className="text-sm text-muted-foreground mt-2">
               A compact rig for a tight backyard, bigger rigs for mainline
-              fiber and long utility runs. Not whatever happened to be free
-              that day.
+              fiber and long utility runs.
             </p>
           </div>
           <div className="bg-card border border-border rounded-lg p-6 text-center">
             <p className="text-4xl font-black text-primary">10&quot;</p>
             <p className="font-semibold mt-1">Max Product Diameter</p>
             <p className="text-sm text-muted-foreground mt-2">
-              Pipe and conduit up to 6 inches — big enough for water, sewer,
+              Pipe and conduit up to 6 inches, big enough for water, sewer,
               electric, or a full conduit bank
             </p>
           </div>
@@ -75,17 +72,14 @@ export default async function FleetPage() {
             <p className="text-4xl font-black text-primary">Any</p>
             <p className="font-semibold mt-1">Size of Project</p>
             <p className="text-sm text-muted-foreground mt-2">
-              A 50-foot run to your garage gets the same crew and care as a
-              145,000-foot fiber build. No job is too small to schedule, and
-              none has been too big.
+              We&apos;ll drill a line to your garage or a 145,000-foot fiber build. Call us either way.
             </p>
           </div>
           <div className="bg-card border border-border rounded-lg p-6 text-center">
             <p className="text-4xl font-black text-primary">Hydrovac</p>
             <p className="font-semibold mt-1">On Every Tough Job</p>
             <p className="text-sm text-muted-foreground mt-2">
-              Before we drill near your gas, water, or septic lines, the
-              hydrovac exposes them so we see them instead of guessing
+              It uncovers your gas, water, or septic line so we can see it before we drill close
             </p>
           </div>
         </div>
@@ -186,11 +180,10 @@ export default async function FleetPage() {
 
         <div className="mt-12 bg-card border border-border rounded-lg p-8 text-center">
           <p className="text-lg font-semibold">
-            The right machine for your job. One phone call.
+            You Don&apos;t Have to Pick the Rig
           </p>
           <p className="text-muted-foreground mt-2">
-            A 50-foot residential bore or a multi-mile fiber mainline — we
-            show up with the drill that fits.
+            Tell us about the run and we&apos;ll bring the one that fits.
           </p>
         </div>
       </div>

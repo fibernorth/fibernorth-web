@@ -91,7 +91,7 @@ export default async function TownDrillingPage({
     },
     {
       question: `How much does it cost to bury a line in ${t.name}?`,
-      answer: `A typical bore up to 150 feet runs $3,000 and is done in a day or less. That covers drilling, pulling your pipe or conduit through, and cleanup. Every property is different, so the estimate is free.`,
+      answer: `A typical bore up to 150 feet runs $3,000 and is done in a day or less. That covers drilling, pulling your pipe or conduit through, and cleanup. We look at the site before we give you a price.`,
     },
     {
       question: "How soon can you get here?",
@@ -225,13 +225,9 @@ export default async function TownDrillingPage({
 
         {/* What we drill for */}
         <section className="mb-14">
-          <h2 className="text-2xl sm:text-3xl font-bold mb-2">
+          <h2 className="text-2xl sm:text-3xl font-bold mb-6">
             Lines we bury in and around {t.name}
           </h2>
-          <p className="text-muted-foreground mb-6 max-w-3xl">
-            If it belongs underground, we can usually get it there without a
-            trench.
-          </p>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {SERVICES.map((s) => (
               <Link

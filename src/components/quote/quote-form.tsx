@@ -193,28 +193,28 @@ export function QuoteForm() {
         <div className="grid sm:grid-cols-2 gap-5">
           <div className="space-y-1.5">
             <label className="text-sm font-medium">Your Name <span className="text-destructive">*</span></label>
-            <input type="text" required autoComplete="name" value={formData.name} onChange={(e) => updateField("name", e.target.value)} className="w-full px-3 py-2 bg-muted border border-border rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
+            <input type="text" required autoComplete="name" value={formData.name} onChange={(e) => updateField("name", e.target.value)} className="w-full px-3 py-2 bg-muted border border-border rounded-md text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
           </div>
           <div className="space-y-1.5">
             <label className="text-sm font-medium">Phone <span className="text-destructive">*</span></label>
-            <input type="tel" required autoComplete="tel" value={formData.phone} onChange={(e) => updateField("phone", e.target.value)} className="w-full px-3 py-2 bg-muted border border-border rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
+            <input type="tel" required autoComplete="tel" value={formData.phone} onChange={(e) => updateField("phone", e.target.value)} className="w-full px-3 py-2 bg-muted border border-border rounded-md text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
             <p className="text-xs text-muted-foreground">So we can call you back.</p>
           </div>
         </div>
 
         <div className="space-y-1.5">
           <label className="text-sm font-medium">Email <span className="text-xs font-normal text-muted-foreground">(optional)</span></label>
-          <input type="email" autoComplete="email" value={formData.email} onChange={(e) => updateField("email", e.target.value)} placeholder="name@example.com" className="w-full px-3 py-2 bg-muted border border-border rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
+          <input type="email" autoComplete="email" value={formData.email} onChange={(e) => updateField("email", e.target.value)} placeholder="name@example.com" className="w-full px-3 py-2 bg-muted border border-border rounded-md text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
         </div>
 
         <div className="space-y-1.5">
           <label className="text-sm font-medium">Where&apos;s the Project? <span className="text-destructive">*</span></label>
-          <input type="text" required value={formData.address} onChange={(e) => updateField("address", e.target.value)} className="w-full px-3 py-2 bg-muted border border-border rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Address, or just the town" />
+          <input type="text" required value={formData.address} onChange={(e) => updateField("address", e.target.value)} className="w-full px-3 py-2 bg-muted border border-border rounded-md text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Address, or just the town" />
         </div>
 
         <div className="space-y-1.5">
           <label className="text-sm font-medium">What Needs to Go Underground? <span className="text-xs font-normal text-muted-foreground">(optional)</span></label>
-          <select value={formData.serviceType} onChange={(e) => updateField("serviceType", e.target.value)} className="w-full px-3 py-2 bg-muted border border-border rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-primary">
+          <select value={formData.serviceType} onChange={(e) => updateField("serviceType", e.target.value)} className="w-full px-3 py-2 bg-muted border border-border rounded-md text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-primary">
             <option value="">Not sure yet</option>
             {SERVICES.map((s) => <option key={s.slug} value={s.slug}>{s.name}</option>)}
             <option value="other">Something else</option>
@@ -223,7 +223,7 @@ export function QuoteForm() {
 
         <div className="space-y-1.5">
           <label className="text-sm font-medium">Anything We Should Know? <span className="text-xs font-normal text-muted-foreground">(optional)</span></label>
-          <textarea rows={3} value={formData.description} onChange={(e) => updateField("description", e.target.value)} className="w-full px-3 py-2 bg-muted border border-border rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-primary resize-none" placeholder="Like: water line from the well to the house, about 100 feet, under the driveway." />
+          <textarea rows={3} value={formData.description} onChange={(e) => updateField("description", e.target.value)} className="w-full px-3 py-2 bg-muted border border-border rounded-md text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-primary resize-none" placeholder="Like: water line from the well to the house, about 100 feet, under the driveway." />
         </div>
 
         {/* Optional: show us on a map or send a photo */}
@@ -317,19 +317,17 @@ export function QuoteForm() {
           <p className="text-sm text-muted-foreground mb-3">
             Here&apos;s a real example to work from: a water line up to 150
             feet, well to house, in normal ground runs about{" "}
-            <span className="text-foreground font-semibold">$3,000</span> for
+            <span className="text-foreground font-semibold">$3,000</span>{" "}
+            for
             drilling and pulling your line through. Longer runs, rock or
             cobble, larger pipe, and hard-to-dig pits cost more. Going deeper
             doesn&apos;t.
           </p>
           <p className="text-sm text-muted-foreground mb-3">
-            That number is what it takes to do this right: a drill rig,
-            locating gear, and a trained crew — half a million dollars of
-            equipment rolling to your driveway.
+            That pays for a drill rig, locating gear, and a trained crew. It&apos;s about half a million dollars of equipment showing up in your driveway.
           </p>
           <p className="text-sm text-muted-foreground">
-            If that&apos;s outside the budget, we&apos;d rather say so here
-            than in your driveway. Before you decide, look at{" "}
+            Before you decide, look at{" "}
             <Link href="/why-trenchless" className="text-primary hover:underline">
               what trenching really costs
             </Link>{" "}

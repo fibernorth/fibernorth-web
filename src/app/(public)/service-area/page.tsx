@@ -19,7 +19,7 @@ export default function ServiceAreaPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <h1 className="text-4xl sm:text-5xl font-black tracking-tight">
-            Service <span className="text-primary">Area</span>
+            Service Area
           </h1>
           <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
             Based in Williamsburg, MI. Most of our directional drilling is in{" "}
@@ -54,8 +54,7 @@ export default function ServiceAreaPage() {
               </h2>
             </div>
             <p className="text-sm text-muted-foreground mb-4">
-              Standard pricing. This is our sweet spot — we can mobilize
-              quickly and handle any issues same-day.
+              Standard pricing. These towns are close to the shop, so we can get to you fast and come right back if something needs fixing.
             </p>
             <div className="flex flex-wrap gap-2">
               {primaryAreas.map((area) => {

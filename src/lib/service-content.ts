@@ -27,7 +27,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
       "Run a water line to a garage, pole barn or outbuilding without trenching. Directional drilling, no torn-up yard, done in a day. Free Northern MI quotes.",
     headline: "Bury a Water Line Without the Trench",
     description:
-      "Need water at your new garage, pole barn, or outbuilding? We bore the line underground instead of digging a trench across your yard. The lawn between the two pits is left alone.",
+      "We bore water lines from the well to the house, and out to garages, pole barns, and new houses. If the line you have is failing, we can put a new one in. There's a small pit at each end and no trench in between.",
     features: [
       "Residential water line extensions",
       "Well line connections to new structures",
@@ -38,7 +38,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
       {
         question: "How deep does the water line go?",
         answer:
-          "Below the frost line, so it won't freeze in a Northern Michigan winter. And depth doesn't raise the price: a deeper trench costs more, a deeper bore doesn't.",
+          "Below the frost line, so it won't freeze in a Northern Michigan winter. Going that deep doesn't change our price much.",
       },
       {
         question: "What does it cost?",
@@ -58,7 +58,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
       "Septic lines and pump-up systems put in by directional drilling, with no open trench across your property. We work with your septic installer. Northern MI.",
     headline: "Septic Lines Without a Trench Across the Property",
     description:
-      "Septic lines and pump-up systems, bored underground with precision. We work with your septic installer to put the line exactly where the design calls for, without an open trench through your yard.",
+      "We bore septic lines and pump-up lines. Your septic installer tells us where the line goes and we put it there.",
     features: [
       "Septic tank to drain field connections",
       "Pump-up system installations",
@@ -69,7 +69,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
       {
         question: "Will you hit my tank, drain field, or other buried lines?",
         answer:
-          "No. MISS DIG marks the public utilities before we start, we keep a locating specialist on staff, and our hydrovac exposes existing lines before the drill gets near them.",
+          "We take care not to. MISS DIG marks the public lines before we start. We trace the private lines we cross, if they have a wire to follow, and we use the hydrovac to uncover what we have to drill close to.",
       },
       {
         question: "Do you work with my septic installer?",
@@ -89,10 +89,10 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
       "Buried downspouts, foundation drains and yard drainage installed by directional drilling, not trenching. Water moves away and your lawn stays untouched.",
     headline: "Bury Downspouts and Drain Lines Without a Trench",
     description:
-      "Water pooling against your foundation or standing in the yard? We bury downspouts, French drains, and foundation drains underground so water goes where it should. We bore instead of trench, so we don't wreck the lawn we're there to protect.",
+      "Water pooling against your foundation or standing in the yard? We bury downspouts, French drains, and foundation drains underground so water goes where it should. We bore them, so the lawn doesn't get dug up.",
     features: [
       "Foundation drainage systems",
-      "Yard drainage solutions",
+      "Yard drains",
       "Downspout underground routing",
       "French drain installations",
     ],
@@ -100,7 +100,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
       {
         question: "Will buried downspouts freeze or clog?",
         answer:
-          "A properly pitched line keeps water moving, and moving water doesn't freeze or collect debris. We bore at a consistent depth and grade instead of hand-digging a shallow run that settles.",
+          "If the line has enough fall, the water keeps moving and it's less likely to freeze or plug up. We bore at a consistent depth and grade instead of hand-digging a shallow run that settles.",
       },
       {
         question: "Where does the water actually go?",
@@ -110,7 +110,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
       {
         question: "Will you dig up my yard to fix my yard?",
         answer:
-          "No, that would defeat the purpose. We bore the lines from a small pit at each end. The wet spot gets fixed and the rest of the lawn never knows we were there.",
+          "No. We dig a small pit at each end and bore between them.",
       },
     ],
   },
@@ -149,7 +149,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
     seoTitle: "Bury a Gas or Propane Line, No Trench | Northern MI",
     metaDescription:
       "Gas and propane lines run to garages, pole barns, generators and pool heaters by directional drilling, with no open trench. Northern Michigan, free estimates.",
-    headline: "Gas and Propane Lines, Buried Without the Backhoe",
+    headline: "Gas and Propane Lines Without a Trench",
     description:
       "Propane or natural gas to a garage, pole barn, generator, or pool heater. We bore the line underground from your meter or tank to wherever you need it, without an open trench through the yard.",
     features: [
@@ -179,10 +179,10 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
   irrigation: {
     seoTitle: "Irrigation Line Installation, No Trench | Northern MI",
     metaDescription:
-      "Irrigation mains for farms, golf courses, and large properties installed by directional boring. Long runs, minimal disruption to turf and operations.",
+      "Irrigation mains for farms, golf courses, and large properties installed by directional boring. Long runs, with no trench across the field or fairway.",
     headline: "Long Irrigation Runs Without Tearing Up the Ground",
     description:
-      "Irrigation mains for farms, golf courses, sports fields, and large properties. With five directional drills we handle long runs efficiently, and the line goes in under the surface, so your operation keeps running while we work.",
+      "Irrigation mains for farms, golf courses, sports fields, and large properties. We have five drills and can handle long runs. You can keep working while we're there.",
     features: [
       "Agricultural irrigation mains",
       "Golf course irrigation",
@@ -198,7 +198,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
       {
         question: "Will you disrupt my operation?",
         answer:
-          "Minimally. We bore between small entry and exit pits, so fields stay farmable and fairways stay playable. No open trench cutting the property in half for weeks.",
+          "Not much. We need room for the drill and a pit at each end. The ground in between stays open to work or play on.",
       },
       {
         question: "What does it cost?",
@@ -224,7 +224,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
       {
         question: "Why not just use a Wi-Fi extender?",
         answer:
-          "Distance and walls beat Wi-Fi every time. A buried hardline gives the outbuilding the same speed as the house, in any weather, permanently. Bore it once and stop thinking about it.",
+          "Wi-Fi gets weak over distance and through walls. With a buried line, the internet in the barn is as fast as it is in the house.",
       },
       {
         question: "What does it cost?",
@@ -242,9 +242,9 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
     seoTitle: "Bore Under a Driveway or Road | Northern Michigan",
     metaDescription:
       "Get a pipe, wire, or conduit under your driveway, sidewalk, or road without saw-cutting it. Directional boring goes underneath and leaves it untouched.",
-    headline: "Under the Driveway, Without Touching the Driveway",
+    headline: "Boring Under a Driveway or Road",
     description:
-      "Need a pipe, wire, or conduit on the other side of a driveway, road, or sidewalk? We bore underneath it. No saw-cutting, no cold patch that never quite matches.",
+      "Need a pipe, wire, or conduit on the other side of a driveway, road, or sidewalk? We bore underneath it, so nobody has to cut the pavement and patch it.",
     features: [
       "Driveway crossings",
       "Road crossings",

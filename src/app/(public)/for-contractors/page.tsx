@@ -25,7 +25,7 @@ const money = [
     icon: Timer,
     title: "Longer Runs Can Pay Better Bored",
     description:
-      "On longer runs, a bore can sometimes carry more margin for you than excavating the same footage, and it's done quicker with almost no restoration. You finish sooner, the yard survives, and the customer remembers you for it.",
+      "On longer runs, a bore can sometimes carry more margin for you than excavating the same footage, and it's done quicker with almost no restoration. You finish sooner, and there's less yard to fix.",
   },
 ];
 
@@ -83,7 +83,7 @@ export default function ForContractorsPage() {
         {/* Money */}
         <div className="mb-16">
           <h2 className="text-2xl font-bold mb-2">
-            Three Ways the Call <span className="text-primary">Pays You</span>
+            Three Ways the Call Pays You
           </h2>
           <p className="text-muted-foreground mb-8 max-w-2xl">
             Mark us up, take the commission, or both. We&apos;re not picky
@@ -143,8 +143,7 @@ export default function ForContractorsPage() {
           <h2 className="text-2xl font-bold">Save the number</h2>
           <p className="mt-2 text-muted-foreground max-w-2xl mx-auto">
             Call the next time a bid needs a bore. You&apos;ll get a number
-            you can mark up, or hand the job off and take 10%. Either way,
-            we&apos;re after an ongoing relationship, not a one-time job.
+            you can mark up, or hand the job off and take 10%. Either way, we&apos;d like to do the next one too.
           </p>
           <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-4">
             <a

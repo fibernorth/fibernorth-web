@@ -6,7 +6,7 @@ import { getVisibleTestimonials } from "@/lib/server-data";
 // are picked. The long ones stay on /testimonials.
 const MAX_LENGTH = 420;
 
-export async function CustomerReviews({ count = 3 }: { count?: number }) {
+export async function CustomerReviews({ count = 2 }: { count?: number }) {
   const reviews = (await getVisibleTestimonials())
     .filter((t) => t.text && t.text.length <= MAX_LENGTH)
     .sort((a, b) => b.text.length - a.text.length)
@@ -19,7 +19,7 @@ export async function CustomerReviews({ count = 3 }: { count?: number }) {
         <h2 className="text-3xl sm:text-4xl font-bold mb-8">
           From People We&apos;ve Worked For
         </h2>
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-2 gap-8">
           {reviews.map((t) => (
             <figure key={t.id} className="border-l-4 border-primary pl-5">
               <div className="flex gap-0.5 mb-2" role="img" aria-label={`${t.rating} out of 5 stars`}>

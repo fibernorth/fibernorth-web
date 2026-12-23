@@ -228,7 +228,7 @@ export default async function ServiceDetailPage({
           <h2 className="text-2xl font-bold">Tell us where the line goes.</h2>
           <p className="mt-2 text-muted-foreground max-w-2xl mx-auto">
             Free estimates, no obligation. Most jobs are bored within a week
-            of MISS DIG marking, and most jobs are done in a day or less.
+            of your go-ahead, and most jobs are done in a day or less.
             Frozen ground doesn&apos;t stop a directional drill, so we bore all
             winter.
           </p>

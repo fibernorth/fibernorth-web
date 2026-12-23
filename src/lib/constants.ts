@@ -59,7 +59,7 @@ export const FLEET = [
   { year: 0, manufacturer: "Kubota", model: "KX057", capability: "Excavation, bore pits, and restoration" },
   { year: 0, manufacturer: "Kubota", model: "KX040", capability: "Compact excavation and site work" },
   { year: 0, manufacturer: "Yanmar", model: "SVL-40", capability: "Track loader for material handling and site prep" },
-  { year: 0, manufacturer: "Vermeer", model: "Hydrovac Trailer", capability: "Hydro excavation for safe utility exposure" },
+  { year: 0, manufacturer: "Vermeer", model: "Hydrovac Trailer", capability: "Hydro excavation" },
 ] as const;
 
 export const TEAM = [

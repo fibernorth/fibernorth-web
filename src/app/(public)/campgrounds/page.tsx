@@ -293,8 +293,8 @@ export default function CampgroundsPage() {
           <p className="text-muted-foreground max-w-3xl mt-4">
             We call in MISS DIG on every bore, and we trace the private
             lines we cross, if they have a wire to follow, before the drill
-            head moves. When we&apos;re done, your sites look the way we found
-            them, and the WiFi works at the back loop.
+            head moves. We fill the pits before we leave, and the WiFi works at
+            the back loop.
           </p>
         </div>
 

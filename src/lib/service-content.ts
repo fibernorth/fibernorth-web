@@ -2,7 +2,7 @@
 // the customer's language (trench/dig/bury), not industry jargon — these pages
 // are the landing targets for search ads.
 //
-// Offer facts (do not embellish): typical bore up to 150 ft ~$3,000, done in a day
+// Offer facts (do not embellish): typical bore up to 150 ft ~$3,000, pipe always extra, done in a day
 // or less; trench equivalent realistically $2,300–$6,000 plus restoration;
 // bore price is roughly the same at nearly any depth; free estimates, usually
 // usually bored within a week of the go-ahead (MISS DIG needs 3+ business days); fully licensed & insured.
@@ -38,12 +38,12 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
       {
         question: "How deep does the water line go?",
         answer:
-          "Below the frost line, so it won't freeze in a Northern Michigan winter. Going that deep doesn't change our price much.",
+          "Below the frost line, so it won't freeze in a Northern Michigan winter. Up here that's 42 to 72 inches deep. Going that deep doesn't change our price much.",
       },
       {
         question: "What does it cost?",
         answer:
-          "A typical bore up to 150 ft is about $3,000, done in a day or less. Trenching the same run realistically lands between $2,300 and $6,000 once you count hauling, backfill, and restoration. Free estimates, no obligation.",
+          "A typical bore up to 150 ft is about $3,000 plus the pipe, done in a day or less. Trenching the same run realistically lands between $2,300 and $6,000 once you count hauling, backfill, and putting the yard back, and the pipe is extra there too. Free estimates, no obligation.",
       },
       {
         question: "Will it tear up my lawn?",
@@ -69,7 +69,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
       {
         question: "Will you hit my tank, drain field, or other buried lines?",
         answer:
-          "We take care not to. MISS DIG marks the public lines before we start. We trace the private lines we cross, if they have a wire to follow, and we use the hydrovac to uncover what we have to drill close to.",
+          "We take care not to. MISS DIG marks the public lines before we start. We trace the private lines we cross, if they have a wire to follow, and we dig down by hand to uncover what we have to drill close to.",
       },
       {
         question: "Do you work with my septic installer?",
@@ -79,7 +79,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
       {
         question: "What does it cost?",
         answer:
-          "A typical bore up to 150 ft is about $3,000, done in a day or less. Trenching the same run realistically runs $2,300 to $6,000 plus weeks of restoration. Free estimates, no obligation.",
+          "A typical bore up to 150 ft is about $3,000 plus the pipe, done in a day or less. Trenching the same run realistically lands between $2,300 and $6,000 once the yard is put back, and the pipe is extra there too. Free estimates, no obligation.",
       },
     ],
   },
@@ -136,7 +136,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
       {
         question: "What does it cost?",
         answer:
-          "A typical bore up to 150 ft runs about $3,000, done in a day or less. That's usually in the same range as trenching once you add excavation, backfill, and reseeding, minus the months of regrowth.",
+          "A typical bore up to 150 ft runs about $3,000 plus the conduit, done in a day or less. That's usually in the same range as trenching once you add excavation, backfill, and reseeding, minus the months of regrowth.",
       },
       {
         question: "Do I still need an electrician?",
@@ -162,7 +162,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
       {
         question: "Is boring safe near my other buried lines?",
         answer:
-          "Safer than blind digging. MISS DIG 811 marks the utilities before any job starts, we keep a locating specialist on staff, and our hydrovac exposes existing lines with water and suction instead of steel.",
+          "Safer than blind digging. MISS DIG 811 marks the utilities before any job starts, we keep a locating specialist on staff, and we dig down by hand to see any line we have to cross.",
       },
       {
         question: "Who makes the gas connections?",
@@ -172,7 +172,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
       {
         question: "What does it cost?",
         answer:
-          "A typical bore up to 150 ft is about $3,000, done in a day or less. A bore costs about the same at nearly any depth, so the line goes as deep as it should without the price climbing.",
+          "A typical bore up to 150 ft is about $3,000 plus the pipe, done in a day or less. A bore costs about the same at nearly any depth, so the line goes as deep as it should without the price climbing.",
       },
     ],
   },
@@ -193,7 +193,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
       {
         question: "Can you handle long runs and large pipe?",
         answer:
-          "Yes. Long runs are what directional drills are built for, and we run five of them with pullback up to 6-inch product diameter. Mains for farms and courses are routine work for us.",
+          "Yes. Long runs are what directional drills are built for, and we run five of them. 6 inch is commonly the largest pipe we pull, and we can do bigger. Mains for farms and courses are routine work for us.",
       },
       {
         question: "Will you disrupt my operation?",
@@ -229,7 +229,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
       {
         question: "What does it cost?",
         answer:
-          "A typical bore up to 150 ft is about $3,000, done in a day or less. Ask us about adding a spare conduit in the same bore for future runs.",
+          "A typical bore up to 150 ft is about $3,000 plus the conduit or cable, done in a day or less. Ask us about adding a spare conduit in the same bore for future runs.",
       },
       {
         question: "Will my lawn or driveway be torn up?",

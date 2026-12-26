@@ -11,6 +11,7 @@ import {
   isPastExpiry,
   isQuoteExpiredOn,
   leadQuoteRollup,
+  pipeNotPriced,
   proposalLines,
   proposalPreviewUrl,
   proposalSubject,
@@ -18,7 +19,9 @@ import {
   quoteLastValidDay,
   sentTotalOf,
   statusOn,
+  STANDARD_TERMS,
   unsentChanges,
+  zeroLineLabel,
 } from "./proposal";
 
 describe("isDefaultScope", () => {
@@ -26,6 +29,11 @@ describe("isDefaultScope", () => {
     expect(isDefaultScope(defaultScope("water-line", 150), "water-line")).toBe(true);
     expect(isDefaultScope(defaultScope("water-line"), "water-line")).toBe(true);
     expect(isDefaultScope("", "water-line")).toBe(true);
+  });
+  it("still knows the old generated scope on quotes saved before the wording changed", () => {
+    const old =
+      "Directional drill approximately 150 feet for water line, as drawn on the map below. Install the line, locate known utilities before drilling, and restore the entry and exit pits.";
+    expect(isDefaultScope(old, "water-line")).toBe(true);
   });
   it("treats anything the estimator typed as his", () => {
     expect(isDefaultScope("Bore under the driveway to the barn.", "water-line")).toBe(false);
@@ -189,5 +197,26 @@ describe("leadQuoteRollup: the lead badge from all of its quotes", () => {
   it("no quotes: no badge; a draft badge carries no undefined fields", () => {
     expect(leadQuoteRollup([], today)).toEqual({ quoteId: "", quote: null, quoteCount: 0 });
     expect(leadQuoteRollup([draftB], today).quote).toEqual({ quoteId: "QB", status: "draft", total: null, version: 0 });
+  });
+});
+
+describe("pipe is always extra", () => {
+  const bore: QuoteLine = { description: "Directional bore, ~150 ft", kind: "work", qty: 1, unitPrice: 3000 };
+  const freePipe: QuoteLine = { description: "2 in HDPE", kind: "material", qty: 150, unitPrice: 0 };
+  it("never calls unpriced pipe Included on a new quote", () => {
+    expect(zeroLineLabel(freePipe, 2)).toBe("Not included");
+    expect(zeroLineLabel({ kind: "work" }, 2)).toBe("Included");
+  });
+  it("leaves quotes sent before the change as the customer saw them", () => {
+    expect(zeroLineLabel(freePipe)).toBe("Included");
+  });
+  it("says the pipe is extra only when no material has a price", () => {
+    expect(pipeNotPriced([bore])).toBe(true);
+    expect(pipeNotPriced([bore, freePipe])).toBe(true);
+    expect(pipeNotPriced([bore, { ...freePipe, unitPrice: 2 }])).toBe(false);
+  });
+  it("promises no seed in the terms", () => {
+    expect(STANDARD_TERMS.join(" ")).not.toMatch(/topsoil and seed/i);
+    expect(STANDARD_TERMS.join(" ")).toMatch(/pipe, conduit.*extra unless/i);
   });
 });

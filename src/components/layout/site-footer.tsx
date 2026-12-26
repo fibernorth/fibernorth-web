@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Logo } from "@/components/icons/logo";
 import { COMPANY, SERVICES } from "@/lib/constants";
+import { SHOW_IS_LIVE, SHOW_PATH } from "@/lib/boring-show";
 import { Phone, Mail, MapPin } from "lucide-react";
 
 export function SiteFooter() {
@@ -88,6 +89,9 @@ export function SiteFooter() {
                 { href: "/faq", label: "FAQ" },
                 { href: "/service-area", label: "Service Area" },
                 { href: "/testimonials", label: "Testimonials" },
+                ...(SHOW_IS_LIVE
+                  ? [{ href: SHOW_PATH, label: "A Very Boring Show" }]
+                  : []),
                 { href: "/employment", label: "Careers" },
                 { href: "/blog", label: "Blog" },
               ].map((link) => (

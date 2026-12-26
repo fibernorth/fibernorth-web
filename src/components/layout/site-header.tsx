@@ -6,6 +6,7 @@ import { Logo } from "@/components/icons/logo";
 import { Menu, X, Phone } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { COMPANY } from "@/lib/constants";
+import { SHOW_IS_LIVE, SHOW_PATH } from "@/lib/boring-show";
 
 const navLinks: { href: string; label: string; menuOnly?: boolean }[] = [
   { href: "/services", label: "Services" },
@@ -15,6 +16,9 @@ const navLinks: { href: string; label: string; menuOnly?: boolean }[] = [
   { href: "/projects", label: "Projects" },
   // Menu button only: the one-line header has no room for a ninth link at 1280px.
   { href: "/testimonials", label: "Testimonials", menuOnly: true },
+  ...(SHOW_IS_LIVE
+    ? [{ href: SHOW_PATH, label: "A Very Boring Show", menuOnly: true }]
+    : []),
   { href: "/fleet", label: "Fleet" },
   { href: "/about", label: "About" },
   { href: "/blog", label: "Blog" },

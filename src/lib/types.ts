@@ -290,6 +290,8 @@ export interface Proposal {
   billPhone?: string;
   scopeText: string;
   terms: string[];
+  /** Wording the customer was sent (PROPOSAL_COPY_VERSION). Missing: before the pipe-is-extra wording. */
+  copyVersion?: number;
   lines: QuoteLine[];
   totals: { work: number; materials: number; tax: number; total: number };
   annotation: MapAnnotation | null;

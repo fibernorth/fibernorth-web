@@ -125,18 +125,35 @@ export const money = (n: number): string =>
  * grade. Edit here to change them everywhere.
  */
 export const STANDARD_TERMS: string[] = [
-  "Price covers the work and materials listed above. Hardware such as wire, fittings, and terminations is not included unless it is listed. We are glad to talk through it at no charge.",
-  "Before drilling we locate all known utilities: public lines marked through MISS DIG, plus private lines the owner points out or that we find with our own locating equipment. We are not responsible for private lines that are not disclosed and cannot be located.",
+  "Price covers the work and materials listed above with a price. Pipe, conduit, wire, fittings, and terminations are extra unless they are listed with a price. We are glad to talk through it at no charge.",
+  "Before drilling we locate known utilities: public lines marked through MISS DIG, plus the private lines we cross, if they have a wire to follow. Show us any other private lines you know about, like sprinklers or septic. We are not responsible for private lines that are not disclosed and cannot be located.",
   "Pricing assumes normal soil. If we hit rock, cobble, or other conditions that stop the drill, we stop and talk with you before going any further.",
-  "Entry and exit pits are backfilled and restored with topsoil and seed, brought to grade. In frozen ground, final restoration is done after the thaw.",
+  "Entry and exit pits are backfilled and brought back to grade as best we can. We do not seed. In frozen ground, final grading is done after the thaw.",
   "Permits and road agency fees are not included unless they are listed.",
   "Payment is due on completion unless we agree otherwise in writing.",
 ];
 
+/**
+ * The wording a proposal was sent with. Proposals without copyVersion were
+ * sent before the pipe-is-extra wording: they keep what the customer saw,
+ * accepted ones above all.
+ */
+export const PROPOSAL_COPY_VERSION = 2;
+
+/** What a $0 line says in the price table. Pipe and other materials are never included for free. */
+export function zeroLineLabel(line: Pick<QuoteLine, "kind">, copyVersion?: number): string {
+  return line.kind === "material" && (copyVersion || 1) >= 2 ? "Not included" : "Included";
+}
+
+/** True when no material on the quote has a price, so the total can't cover the pipe. */
+export function pipeNotPriced(lines: QuoteLine[]): boolean {
+  return !lines.some((l) => l.kind === "material" && lineAmount(l) > 0);
+}
+
 export function defaultScope(serviceType: string, feet?: number): string {
   const svc = (serviceType || "").replace(/-/g, " ").trim();
   const run = feet && feet > 0 ? `approximately ${Math.round(feet)} feet` : "the run shown on the map";
-  return `Directional drill ${run}${svc ? ` for ${svc}` : ""}, as drawn on the map below. Install the line, locate known utilities before drilling, and restore the entry and exit pits.`;
+  return `Directional drill ${run}${svc ? ` for ${svc}` : ""}, as drawn on the map below. Pull the line through, locate known utilities before drilling, and backfill the entry and exit pits.`;
 }
 
 /**
@@ -147,7 +164,12 @@ export function isDefaultScope(text: string | null | undefined, serviceType: str
   const t = (text || "").trim();
   if (!t) return true;
   const m = /approximately (\d+) feet/.exec(t);
-  return t === defaultScope(serviceType, m ? Number(m[1]) : undefined).trim();
+  const now = defaultScope(serviceType, m ? Number(m[1]) : undefined).trim();
+  // Quotes saved before the wording changed still hold the old default.
+  const before = now
+    .replace("Pull the line through,", "Install the line,")
+    .replace("backfill the entry", "restore the entry");
+  return t === now || t === before;
 }
 
 /**

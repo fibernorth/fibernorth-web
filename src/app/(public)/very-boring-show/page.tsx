@@ -17,8 +17,8 @@ export default function VeryBoringShowPage() {
   const posted = postedEpisodes();
   if (posted.length === 0) notFound();
 
-  const newestFirst = [...posted].reverse();
-  const [latest, ...earlier] = newestFirst;
+  // The story runs in order, so Episode 1 leads.
+  const [first, ...more] = posted;
   const coming = SHOW_EPISODES.filter(
     (e) => !posted.some((p) => p.number === e.number)
   );
@@ -37,43 +37,24 @@ export default function VeryBoringShowPage() {
         </p>
 
         <section className="mt-10 grid md:grid-cols-[320px_1fr] gap-8 md:gap-12">
-          <EpisodePlayer episode={latest} />
-          <div className="md:py-4">
+          <EpisodePlayer episode={first} />
+          <div className="md:self-center">
             <p className="text-sm font-semibold text-primary">
-              Episode {latest.number}
-              {latest.length ? `, ${latest.length}` : ""}
+              Episode {first.number}
+              {first.length ? `, ${first.length}` : ""}
             </p>
-            <h2 className="mt-1 text-3xl font-bold">{latest.title}</h2>
+            <h2 className="mt-1 text-3xl font-bold">{first.title}</h2>
             <p className="mt-3 text-muted-foreground max-w-prose">
-              {latest.lesson}
+              {first.lesson}
             </p>
-
-            {coming.length > 0 && (
-              <div className="mt-8 border-t border-border pt-6">
-                <h3 className="font-semibold">Still to come</h3>
-                <ol className="mt-3 space-y-2">
-                  {coming.map((e) => (
-                    <li key={e.number} className="flex gap-3 text-sm">
-                      <span className="w-4 shrink-0 font-semibold text-muted-foreground">
-                        {e.number}
-                      </span>
-                      <span>
-                        <span className="font-medium">{e.title}.</span>{" "}
-                        <span className="text-muted-foreground">{e.lesson}</span>
-                      </span>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            )}
           </div>
         </section>
 
-        {earlier.length > 0 && (
+        {more.length > 0 && (
           <section className="mt-14">
-            <h2 className="text-2xl font-bold">Earlier episodes</h2>
+            <h2 className="text-2xl font-bold">More episodes</h2>
             <div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-              {earlier.map((e) => (
+              {more.map((e) => (
                 <div key={e.number}>
                   <EpisodePlayer episode={e} />
                   <h3 className="mt-3 font-semibold">
@@ -83,6 +64,22 @@ export default function VeryBoringShowPage() {
                 </div>
               ))}
             </div>
+          </section>
+        )}
+
+        {coming.length > 0 && (
+          <section className="mt-14">
+            <h2 className="text-2xl font-bold">Still to come</h2>
+            <ol className="mt-4 space-y-2">
+              {coming.map((e) => (
+                <li key={e.number}>
+                  <span className="font-medium">
+                    {e.number}. {e.title}.
+                  </span>{" "}
+                  <span className="text-muted-foreground">{e.lesson}</span>
+                </li>
+              ))}
+            </ol>
           </section>
         )}
 

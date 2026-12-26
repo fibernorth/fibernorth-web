@@ -93,15 +93,15 @@ const whatWeBore = [
 const steps = [
   {
     title: "Find what's already buried",
-    text: "MISS DIG marks the public utilities. Our own locating specialist traces the private lines we cross, if they have a wire to follow. Where we need to cross something, the hydrovac exposes it first so we see it instead of guessing.",
+    text: "MISS DIG marks the public utilities. Our own locating specialist traces the private lines we cross, if they have a wire to follow. Where we need to cross something, we dig down to it by hand first so we see it instead of guessing.",
   },
   {
     title: "Dig two small pits",
-    text: "One where the drill goes in and one where it comes out. That's all the digging there is.",
+    text: "One where the drill goes in and one where it comes out. We don't trench between them.",
   },
   {
     title: "Drill the path",
-    text: "The drill steers a head underground from pit to pit, under the lawn, trees, driveway, or road. Nothing in between gets touched.",
+    text: "The drill steers a head underground from pit to pit, under the lawn, trees, driveway, or road. The yard in between doesn't get trenched.",
   },
   {
     title: "Pull the line back",
@@ -132,12 +132,12 @@ const faqs = [
   {
     question: "How much does directional drilling cost?",
     answer:
-      "A typical bore up to 150 feet runs $3,000 in normal ground with a standard-size line, and most are done in a day or less. That covers drilling the path and pulling your pipe or conduit through. Rock or cobble, larger pipe, and entry and exit pits that are hard to dig cost more, and we tell you before we start. Every property is different, which is why estimates are free.",
+      "A typical bore up to 150 feet runs $3,000 in normal ground with a standard-size line, and most are done in a day or less. That covers drilling the path and pulling your pipe or conduit through. The pipe or conduit itself is extra. Rock or cobble, larger pipe, and entry and exit pits that are hard to dig cost more, and we tell you before we start. Every property is different, which is why estimates are free.",
   },
   {
     question: "Does directional drilling damage the yard?",
     answer:
-      "No. The only digging is two small pits, one where the drill enters and one where it exits. Everything in between stays as it is: lawn, trees, flower beds, irrigation. We fill the pits back in before we leave.",
+      "No. We dig two small pits, one where the drill enters and one where it exits, and we don't trench between them. If we have to cross an existing line, we dig down to it by hand so we can see it. We fill the holes back in before we leave.",
   },
   {
     question: "Can you drill under a driveway, septic field, or trees?",
@@ -147,7 +147,7 @@ const faqs = [
   {
     question: "What size pipe can you install?",
     answer:
-      "We pull product up to 6 inches in diameter, from a half-inch water service up to irrigation mains and large casings. We run five directional drills, so there's a right-size machine for a backyard water line or a long commercial run.",
+      "Anything from a half-inch water service up to irrigation mains. 6 inch is commonly the largest pipe we pull, and we can do bigger. We run five directional drills, so there's a right-size machine for a backyard water line or a long commercial run.",
   },
   {
     question: "What area do you serve?",
@@ -234,7 +234,7 @@ export default function DirectionalDrillingPage() {
             .
           </p>
           <p className="mt-3 text-sm text-primary font-semibold uppercase tracking-wider">
-            Typical bore up to 150 ft: $3,000, done in a day or less. Free estimates.
+            Typical bore up to 150 ft: $3,000 plus the pipe, done in a day or less. Free estimates.
           </p>
           <div className="mt-8 flex flex-col sm:flex-row gap-4">
             <Link
@@ -327,9 +327,8 @@ export default function DirectionalDrillingPage() {
           <p className="text-muted-foreground mb-6 max-w-3xl">
             We own five Vermeer directional drills, so the machine fits the
             job. A compact rig for a tight backyard, bigger rigs for long
-            utility and fiber runs. We pull back pipe and conduit up to 10
-            inches in diameter, and our own hydrovac exposes existing lines
-            before we drill near them.
+            utility and fiber runs. 6 inch is commonly the largest pipe or
+            conduit we pull, and we can do bigger.
           </p>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {drills.map((d, i) => (

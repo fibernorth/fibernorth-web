@@ -149,8 +149,8 @@ export default function HomePage() {
               Northern Michigan out of our shop in Williamsburg.
             </p>
             <p className="mt-4 text-lg font-semibold text-white">
-              A typical bore up to 150 ft is $3,000 and takes a day or less.
-              Estimates are free.
+              A typical bore up to 150 ft is $3,000 plus the pipe, and takes a
+              day or less. Estimates are free.
             </p>
             <div className="mt-7 flex flex-col sm:flex-row items-stretch sm:items-start gap-3 sm:gap-4">
               <a
@@ -231,7 +231,7 @@ export default function HomePage() {
                 ))}
               </ul>
               <p className="mt-6 pt-4 border-t border-border font-semibold">
-                Usually $2,300 to $6,000 with the yard put back
+                Usually $2,300 to $6,000 plus the pipe, with the yard put back
               </p>
             </div>
 
@@ -248,7 +248,7 @@ export default function HomePage() {
                 ))}
               </ul>
               <p className="mt-6 pt-4 border-t border-border font-semibold">
-                $3,000 for a typical bore up to 150 ft in normal ground
+                $3,000 plus the pipe for a typical bore up to 150 ft in normal ground
               </p>
             </div>
           </div>

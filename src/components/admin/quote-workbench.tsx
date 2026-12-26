@@ -896,7 +896,7 @@ export function QuoteWorkbench({
                 aria-label="Unit price"
               />
               <span className="text-sm text-right font-medium tabular-nums">
-                {lineTotal > 0 ? money(lineTotal) : l.description.trim() ? "Included" : ""}
+                {lineTotal > 0 ? money(lineTotal) : l.description.trim() ? (l.kind === "material" ? "Not included" : "Included") : ""}
               </span>
               <button
                 type="button"
@@ -910,7 +910,7 @@ export function QuoteWorkbench({
           );
         })}
         {lines.some((l) => l.description.trim() && toNum(l.qty) * toNum(l.unitPrice) === 0) && (
-          <p className="text-xs text-muted-foreground">$0 lines show on the customer&apos;s quote as Included.</p>
+          <p className="text-xs text-muted-foreground">On the customer&apos;s quote, $0 work shows as Included and $0 material shows as Not included.</p>
         )}
         <div className="flex flex-wrap gap-2">
           {priceItems.length > 0 && (

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import { loadProposal, isExpired } from "@/lib/proposal-server";
-import { formatCustomerDate, goodThroughText, money } from "@/lib/proposal";
+import { formatCustomerDate, goodThroughText, money, pipeNotPriced, zeroLineLabel } from "@/lib/proposal";
 import { getVisibleTestimonials } from "@/lib/server-data";
 import type { Testimonial } from "@/lib/types";
 import { OFFICE_PHONE } from "@/lib/bill-phone";
@@ -64,6 +64,8 @@ export default async function ProposalPage({
   const reviews = pickReviews(await getVisibleTestimonials());
   const work = p.lines.filter((l) => l.kind !== "material");
   const materials = p.lines.filter((l) => l.kind === "material");
+  // Quotes sent before this wording keep the words the customer saw.
+  const newCopy = (p.copyVersion || 1) >= 2;
 
   return (
     <main className="min-h-screen bg-[#f6f5f2] text-[#1b1b1b] py-8 px-4 print:bg-white print:py-0">
@@ -176,7 +178,7 @@ export default async function ProposalPage({
                       <td className="py-2 text-right tabular-nums">{money(l.qty * l.unitPrice)}</td>
                     </>
                   ) : (
-                    <td colSpan={3} className="py-2 text-right text-black/60">Included</td>
+                    <td colSpan={3} className="py-2 text-right text-black/60">{zeroLineLabel(l, p.copyVersion)}</td>
                   )}
                 </tr>
               ))}
@@ -194,6 +196,9 @@ export default async function ProposalPage({
               <span>Total</span><span className="text-[#E8672A]">{money(p.totals.total)}</span>
             </div>
           </div>
+          {newCopy && pipeNotPriced(p.lines) && (
+            <p className="mt-3 text-sm text-right font-semibold">The pipe or conduit is extra. It is not in this total.</p>
+          )}
         </section>
 
         {status !== "superseded" && reviews.length > 0 && (
@@ -230,10 +235,18 @@ export default async function ProposalPage({
             <h2 className="text-lg font-bold">What happens next</h2>
             <ol className="mt-2 space-y-2 text-sm leading-relaxed list-decimal pl-5 text-black/80">
               <li>Bill calls you to set a date.</li>
-              <li>
-                We call in MISS DIG to mark the public lines, which takes about three working days. Show us any
-                private lines you know about, like sprinklers or a line to the barn, and we locate those too.
-              </li>
+              {newCopy ? (
+                <li>
+                  We call in MISS DIG to mark the public lines, which takes at least 3 business days. We trace the
+                  private lines we cross, if they have a wire to follow. Show us any others you know about, like
+                  sprinklers or septic.
+                </li>
+              ) : (
+                <li>
+                  We call in MISS DIG to mark the public lines, which takes about three working days. Show us any
+                  private lines you know about, like sprinklers or a line to the barn, and we locate those too.
+                </li>
+              )}
               <li>Most jobs are one day on site. If yours will take longer, we&apos;ll tell you when we set the date.</li>
               <li>We backfill the pits, bring them back to grade as best we can (no seed), and clean up before we leave.</li>
             </ol>

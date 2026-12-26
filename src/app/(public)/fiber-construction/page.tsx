@@ -15,7 +15,7 @@ const capabilities = [
     icon: Cable,
     title: "Mainline & Backbone",
     description:
-      "Long-run directional boring in the public right-of-way for backbone and distribution, with pullback up to 6\" product. Five drills, including rigs sized for multi-mile builds, so mainline and drops run at the same time.",
+      "Long-run directional boring in the public right-of-way for backbone and distribution. 6 inch is commonly the largest product we pull, and we can do bigger. Five drills, including rigs sized for multi-mile builds, so mainline and drops run at the same time.",
   },
   {
     icon: Wifi,
@@ -37,9 +37,9 @@ const capabilities = [
   },
   {
     icon: Building2,
-    title: "Locating & Hydrovac",
+    title: "Locating",
     description:
-      "MISS DIG 811 compliant on every bore, with a locating specialist on staff. Where existing utilities cross the bore path, our hydrovac exposes them before the drill head gets there.",
+      "MISS DIG 811 compliant on every bore, with a locating specialist on staff. Where existing utilities cross the bore path, we dig down to them by hand before the drill head gets there.",
   },
   {
     icon: Snowflake,
@@ -168,7 +168,7 @@ export default function FiberConstructionPage() {
             </span>
             <span className="flex items-center gap-2">
               <Check className="h-4 w-4 text-accent" />
-              5 drills + hydrovac, owned not rented
+              5 drills, owned not rented
             </span>
           </div>
         </div>
@@ -253,7 +253,7 @@ export default function FiberConstructionPage() {
           <p className="text-muted-foreground max-w-3xl mt-4">
             We take care of the rest of it too. Permit coordination with the
             road commission, MISS DIG tickets, easement work where the plat
-            says one thing and the ground says another, and hydrovac potholing
+            says one thing and the ground says another, and digging down by hand
             wherever the locate marks cross the bore path. You get production
             footage without the damage claims.
           </p>

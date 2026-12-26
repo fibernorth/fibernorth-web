@@ -16,6 +16,7 @@ import {
   money,
   proposalLines,
   proposalUrl,
+  PROPOSAL_COPY_VERSION,
   STANDARD_TERMS,
   workContentKey,
 } from "@/lib/proposal";
@@ -538,7 +539,7 @@ async function deliverProposal(
       throw new Error("This quote is waiting for approval. An approver sends it.");
     }
 
-    // $0 lines with a description stay on the customer's copy as "Included".
+    // $0 lines with a description stay on the customer's copy: work as "Included", materials as "Not included".
     const lines: QuoteLine[] = proposalLines(quote.quoteLines, quote.quotedPrice).map((l) => ({
       description: l.description,
       kind: l.kind,
@@ -575,6 +576,7 @@ async function deliverProposal(
       billPhone: billPhoneFor(leadSnap?.exists ? leadSnap.get("source") : ""),
       scopeText,
       terms: STANDARD_TERMS,
+      copyVersion: PROPOSAL_COPY_VERSION,
       lines,
       totals,
       annotation: quote.mapAnnotation ?? null,

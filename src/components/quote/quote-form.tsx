@@ -318,10 +318,9 @@ export function QuoteForm() {
             Here&apos;s a real example to work from: a water line up to 150
             feet, well to house, in normal ground runs about{" "}
             <span className="text-foreground font-semibold">$3,000</span>{" "}
-            for
-            drilling and pulling your line through. Longer runs, rock or
-            cobble, larger pipe, and hard-to-dig pits cost more. Going deeper
-            doesn&apos;t.
+            for drilling and pulling your line through. The pipe is extra.
+            Longer runs, rock or cobble, larger pipe, and hard-to-dig pits
+            cost more. Going deeper doesn&apos;t.
           </p>
           <p className="text-sm text-muted-foreground mb-3">
             That pays for a drill rig, locating gear, and a trained crew. It&apos;s about half a million dollars of equipment showing up in your driveway.
